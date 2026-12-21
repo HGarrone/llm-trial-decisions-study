@@ -168,7 +168,8 @@ own actions on the partner's state.
 \draw[->] (fc) -- node[lab, right]{predicted $s^{k}_{f}$\\and uncertainty} (dec);
 \draw[->] (dec) -- node[lab, above]{action $k$} (world);
 \draw[->] (world) -- node[lab, left]{measured $s_f$} (obs);
-\draw[->, dashed] (world.south east) to[bend right=18] node[lab, below]{trial $(s_i, k, s_f)$: corroborate or refute, recalibrate} (fc.south east);
+\coordinate (r) at ([xshift=8mm]dec.east);
+\draw[->, dashed] (world.south) -- ++(0,-6mm) -| node[lab, below, pos=0.25]{trial $(s_i, k, s_f)$: corroborate or refute, recalibrate} (r) |- (fc.east);
 \end{tikzpicture}
 \caption{Deciding by trial. The LLM conjectures the effects once per partner; every trial updates the forecaster in
 closed form; the decision uses the forecaster's prediction (Thompson sampling) or gives it to \dkv{} as evidence. The
