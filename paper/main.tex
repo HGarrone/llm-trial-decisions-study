@@ -48,7 +48,10 @@ the situation and the trials refute the wrong guesses: the agent reaches $63.8 \
 actions on purpose, and growing the pairs that work into longer packets, finds them: on new tasks, success in the last 30 of 100 attempts rises from
 $65.7 \pm 14.5\%$ to $87.3 \pm 7.7\%$, at the same 8\ms{} per decision. Where actions need alternative or double
 preparations, conditions learned as nodes from the LLM's first guess add $11.7 \pm 9.4$ points over packets when the
-guess is right, and nothing with the guess of the LLM we used.
+guess is right, and nothing with the guess of the LLM we used. On a real case, a grid room of joint tasks whose world
+was not changed (PAI-Society), refutation and packets with the LLM's guess win $92.7 \pm 5.6\%$ of the attempts where
+a heavy boulder must be moved together, against $35.0 \pm 1.7\%$ for the bandit, at 4--8\ms{} per decision; in a new
+task where a boulder blocks a lever they win at most half, because the observed quantities do not show the block.
 \end{abstract}
 
 \section{Introduction}
@@ -981,6 +984,79 @@ Chain with conditions & Nodes that only guard the action or raise the planner's 
 \end{table}
 
 \clearpage
+\section{A real case: PAI-Society}\label{sec:society}
+
+PAI-Society, the laboratory that motivated this work, is a grid room with two agents, levers, doors, boulders and a
+prize, built on joint tasks of the kind studied by Tomasello and colleagues~\cite{tomasello2009}. Its world was written
+for other purposes and was not changed. One agent, Ada, learns by trial; the other, Bruno, always plays the
+hand-written policy of PAI-Society, which goes by itself to a lever or to a boulder and waits there.
+
+\paragraph{The decision problem.} An adapter turns the world into the problem of the previous sections. Ada chooses
+among 8 macro-actions: go to the nearest free lever, pull it, go next to the boulder, push it out of the way, go to the
+prize, call the partner, wait, go next to the partner. A macro-action plays one or more turns of the world (at most
+12). After each one Ada sees 5 quantities on a 0--10 scale: distance to the prize, distance to the tool (lever or
+boulder), me at the tool, partner at the tool, prize taken. An attempt ends when the prize is taken, after 16
+macro-actions or after 80 turns. Three scenarios: \emph{double lever} (two far levers held in the same turn open the
+door), \emph{heavy boulder} (a boulder that moves only if both push it the same way) and \emph{boulder on the lever}, a
+new one in which a light boulder blocks Ada's lever and must be pushed away first; the hand-written policy does not
+handle it. Ada starts within two cells of her usual place, at random. Each method plays 24 series of 100 attempts;
+series and starting cells are the same for every method, so the differences are paired. Qwen4 guessed the rules and the
+effects of the macro-actions from a one-paragraph description of the room (3 answers, 182\,s in all, once); its first
+links are the expected ones (go to the boulder, then push; go to the lever, then pull; push, then go to the prize).
+The methods are those that worked in the synthetic worlds, with the settings used there and no tuning on this world.
+
+\paragraph{Two goals.} With the goal ``prize taken'' the distance to the goal changes only at the last step, so a
+learner of usefulness gets almost no signal. To keep the comparison fair we also give the goal ``prize taken and
+distance to the prize 0'', which a person would naturally state and which also rewards opening the way.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{3pt}\footnotesize
+\caption{PAI-Society: success of Ada in \% $\pm U$ ($k=2$, bootstrap over 24 series), all 100 attempts of each series;
+median milliseconds per decision. Bruno always plays the hand-written policy. ``No guess'': the same method without
+Qwen4's guess.}\label{tab:society}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Goal: prize taken} & \multicolumn{3}{c}{Goal: prize taken, way open} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & double lever & heavy boulder & boulder on lever & double lever & heavy boulder & boulder on lever & ms \\
+\midrule
+Random macro-action & $82.6 \pm 1.5$ & $36.1 \pm 2.1$ & $17.7 \pm 1.4$ & $82.6 \pm 1.5$ & $36.1 \pm 2.1$ & $17.7 \pm 1.4$ & $<$0.01 \\
+LinUCB & $87.3 \pm 3.9$ & $35.0 \pm 1.7$ & $22.5 \pm 1.4$ & $77.2 \pm 6.1$ & $77.2 \pm 3.4$ & $18.8 \pm 1.4$ & 0.2 \\
+Conjecture-ucb & $90.4 \pm 2.9$ & $37.1 \pm 3.8$ & $23.8 \pm 2.2$ & $73.0 \pm 3.8$ & $81.2 \pm 3.7$ & $21.0 \pm 1.8$ & 0.2 \\
+Refutation, no guess & $99.9 \pm 0.2$ & $53.8 \pm 13.0$ & $22.2 \pm 8.1$ & $99.9 \pm 0.1$ & $99.2 \pm 0.3$ & $52.1 \pm 9.9$ & 3--8 \\
+Refutation & $99.0 \pm 1.6$ & $91.5 \pm 6.7$ & $27.5 \pm 6.3$ & $99.8 \pm 0.2$ & $100.0 \pm 0.1$ & $\mathbf{51.3 \pm 6.0}$ & 4--8 \\
+Packets, no guess & $99.9 \pm 0.2$ & $76.4 \pm 8.6$ & $23.2 \pm 5.1$ & $99.9 \pm 0.1$ & $98.2 \pm 1.5$ & $29.7 \pm 7.0$ & 3--8 \\
+Packets & $99.7 \pm 0.3$ & $\mathbf{92.7 \pm 5.6}$ & $\mathbf{33.4 \pm 7.0}$ & $99.8 \pm 0.2$ & $100.0 \pm 0.1$ & $36.0 \pm 5.3$ & 4--8 \\
+Hand-written policy & $100.0$ & $100.0$ & $0.0$ & & & & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Results.} Table~\ref{tab:society}. The double lever is easy: Bruno does most of the work and even random
+macro-actions win 82.6\% of the attempts; refutation and packets win almost always, like the hand-written policy.
+The heavy boulder separates the methods. With the goal ``prize taken'', packets with Qwen4's guess win $92.7 \pm
+5.6\%$, $57.6 \pm 6.2$ points more than LinUCB and $7.3 \pm 5.6$ points less than the hand-written policy, which was
+written for this task. Here the LLM's guess matters: without it the refutation loses $37.7 \pm 10.4$ points and the
+packets $16.2 \pm 10.0$. With the goal that also rewards opening the way, every rule-based method reaches 98--100\% and
+LinUCB rises from 35.0 to 77.2\%: its failure with the first goal came from the missing signal more than from the method.
+The new scenario, where the hand-written policy never succeeds, is hard for every method: the best is the refutation
+with the second goal, $51.3 \pm 6.0\%$, $15.2 \pm 7.2$ points above the packets and $30.2 \pm 5.5$ above
+conjecture-ucb. Within a series the methods learn little: refutation and packets reach most of their success in the
+first ten attempts, through the guess and the refutation inside each attempt. Decisions take 3--8\ms{} for the
+refutation and the packets and 0.2\ms{} for the bandits.
+
+\paragraph{Why the new scenario is hard.} The sequences played show two causes. The first is in the test: none of the
+5 quantities says that Ada's lever is closed by the boulder, so ``go to the lever'' looks useful (the tool is close)
+and is tried again and again. A sixth quantity, ``my lever can be reached'', would show it; the refutation as written
+here has five state variables, so this test needs a small change to the method and is left for later. The second is in
+the method: a macro-action that changes nothing (going to the prize while the door is closed) leaves the state as it
+was, and a planner without chance chooses it again until the 16 decisions are used up. In the synthetic worlds every
+action changed the state and this did not happen. Remembering, within an attempt, which actions changed nothing is
+the obvious remedy.
+
+\clearpage
 \section{Discussion}\label{sec:discussion}
 
 \emph{A division of labour.} Across both worlds the LLM is useful for one thing: guessing, before any trial, what
@@ -1018,7 +1094,9 @@ without planning over several steps. The first world turned out to be strongly b
 every goal in 84--100\% of the episodes), which favours learners of usefulness; Section~\ref{sec:chain} adds
 a world where this does not work. There the agent still knows which kinds of rules can exist. The packets
 (Section~\ref{sec:packets}) assume that a preparation counts only for the very next action and that an action has a single prerequisite; the nodes
-(Section~\ref{sec:nodes}) lift the second limit but not the first. All three chain worlds were written by the same author.
+(Section~\ref{sec:nodes}) lift the second limit but not the first. All three chain worlds were written by the same author. PAI-Society (Section~\ref{sec:society}) is a program written
+for other purposes, but by the same author, and its macro-actions and observed quantities were chosen by us; the
+partner there always follows fixed rules.
 
 \section{Future work}
 
@@ -1049,9 +1127,16 @@ When an action needs one of several preparations, or two at once, conditions lea
 beat packets by about twelve points if the guess is right, and only match them with the guess of the model we used:
 what limits the agent there is the quality of its first guess.
 
+On a real case, PAI-Society, the same methods with the same settings carry over: where two agents must move a boulder
+together, the LLM's guess and the refutation bring the agent within a few points of a policy written by hand for the
+task. Where a boulder blocks a lever, no method goes beyond half of the attempts, and the reason is instructive: what the
+agent observes must contain what the task depends on, and an agent should remember which actions changed nothing.
+
 \paragraph{Code and data.} The experiments (worlds, effects tables, learners, policies, runners, the LLM guesses and
 the raw results) are in the \texttt{experiments/action} folder of
 \url{https://github.com/HGarrone/llm-trial-decisions-study}, and in the archive published with this paper on Zenodo.
+The real case is in \texttt{experiments/society} (adapter, runner, Qwen4's guess and raw results); the PAI-Society
+world itself is not included.
 \dkv{} is at \url{https://github.com/HGarrone/decidekv}.
 
 \paragraph{AI assistance.} The design, the experiments and the text were developed with the help of an AI assistant
