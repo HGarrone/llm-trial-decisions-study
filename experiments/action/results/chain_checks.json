@@ -1,0 +1,241 @@
+{
+ "args": {
+  "partners": 120,
+  "depth": 6,
+  "width": 10,
+  "effects": "effects_chain.json",
+  "out": "results/chain_checks.json"
+ },
+ "results": {
+  "none": {
+   "repeat": 0.8791666666666667,
+   "greedy": 1.0,
+   "plan": 1.0,
+   "plan_ms_median": 0.1269999993382953,
+   "episodes": 480,
+   "excluded": 0,
+   "per_goal": {
+    "0": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 95
+    },
+    "1": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 70
+    },
+    "2": {
+     "repeat": 0.5057471264367817,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 87
+    },
+    "3": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 76
+    },
+    "4": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 74
+    },
+    "5": {
+     "repeat": 0.8076923076923077,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 78
+    }
+   }
+  },
+  "chains": {
+   "repeat": 0.24375,
+   "greedy": 0.22083333333333333,
+   "plan": 0.98125,
+   "plan_ms_median": 1.3519999993150122,
+   "episodes": 480,
+   "excluded": 0,
+   "per_goal": {
+    "0": {
+     "repeat": 0.0,
+     "greedy": 0.0,
+     "plan": 1.0,
+     "episodes": 95
+    },
+    "1": {
+     "repeat": 0.08571428571428572,
+     "greedy": 0.0,
+     "plan": 1.0,
+     "episodes": 70
+    },
+    "2": {
+     "repeat": 0.022988505747126436,
+     "greedy": 0.04597701149425287,
+     "plan": 0.9195402298850575,
+     "episodes": 87
+    },
+    "3": {
+     "repeat": 0.5263157894736842,
+     "greedy": 0.2631578947368421,
+     "plan": 0.9868421052631579,
+     "episodes": 76
+    },
+    "4": {
+     "repeat": 0.08108108108108109,
+     "greedy": 0.10810810810810811,
+     "plan": 1.0,
+     "episodes": 74
+    },
+    "5": {
+     "repeat": 0.8076923076923077,
+     "greedy": 0.9487179487179487,
+     "plan": 0.9871794871794872,
+     "episodes": 78
+    }
+   }
+  },
+  "habituation": {
+   "repeat": 0.6,
+   "greedy": 0.9979166666666667,
+   "plan": 1.0,
+   "plan_ms_median": 0.14405000183614902,
+   "episodes": 480,
+   "excluded": 0,
+   "per_goal": {
+    "0": {
+     "repeat": 0.9368421052631579,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 95
+    },
+    "1": {
+     "repeat": 0.8,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 70
+    },
+    "2": {
+     "repeat": 0.3793103448275862,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 87
+    },
+    "3": {
+     "repeat": 0.6578947368421053,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 76
+    },
+    "4": {
+     "repeat": 0.7162162162162162,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 74
+    },
+    "5": {
+     "repeat": 0.08974358974358974,
+     "greedy": 0.9871794871794872,
+     "plan": 1.0,
+     "episodes": 78
+    }
+   }
+  },
+  "costly": {
+   "repeat": 0.90625,
+   "greedy": 1.0,
+   "plan": 1.0,
+   "plan_ms_median": 0.15469999925699085,
+   "episodes": 480,
+   "excluded": 0,
+   "per_goal": {
+    "0": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 95
+    },
+    "1": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 70
+    },
+    "2": {
+     "repeat": 0.5057471264367817,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 87
+    },
+    "3": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 76
+    },
+    "4": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 74
+    },
+    "5": {
+     "repeat": 0.9743589743589743,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 78
+    }
+   }
+  },
+  "all": {
+   "repeat": 0.18958333333333333,
+   "greedy": 0.18333333333333332,
+   "plan": 0.9895833333333334,
+   "plan_ms_median": 1.6971500008367002,
+   "episodes": 480,
+   "excluded": 0,
+   "per_goal": {
+    "0": {
+     "repeat": 0.0,
+     "greedy": 0.0,
+     "plan": 1.0,
+     "episodes": 95
+    },
+    "1": {
+     "repeat": 0.08571428571428572,
+     "greedy": 0.0,
+     "plan": 1.0,
+     "episodes": 70
+    },
+    "2": {
+     "repeat": 0.011494252873563218,
+     "greedy": 0.09195402298850575,
+     "plan": 0.9655172413793104,
+     "episodes": 87
+    },
+    "3": {
+     "repeat": 0.39473684210526316,
+     "greedy": 0.0,
+     "plan": 0.9736842105263158,
+     "episodes": 76
+    },
+    "4": {
+     "repeat": 0.08108108108108109,
+     "greedy": 0.10810810810810811,
+     "plan": 1.0,
+     "episodes": 74
+    },
+    "5": {
+     "repeat": 0.6153846153846154,
+     "greedy": 0.9230769230769231,
+     "plan": 1.0,
+     "episodes": 78
+    }
+   }
+  }
+ }
+}

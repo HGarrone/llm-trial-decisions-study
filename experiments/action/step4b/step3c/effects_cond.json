@@ -1,0 +1,486 @@
+{
+ "about": "Third world (2026-12-16): the second one (effects_chain.json, same actions, effects, needs, fades and penalties) with conditions between the actions instead of fixed chains. A condition is produced by any of its `from` actions done in order, and holds for the next `lasts` actions. An action in `requires` works only when ALL its conditions hold; otherwise it harms (a2_wrong or a3_wrong, by `wrong`). It adds alternative preparations (watching, relaxed), a double prerequisite (start_game) and preparations that last. `chains` is kept only for the report of the single links.",
+ "variables": [
+  "hunger",
+  "trust",
+  "calm",
+  "attention",
+  "cooperation"
+ ],
+ "noise_sd": 0.4,
+ "drift": {
+  "hunger_per_step": 0.3,
+  "cooperation_pull": 0.15,
+  "calm_from_hunger": -0.1,
+  "note": "cooperation += 0.15 * ((trust + calm) / 2 - cooperation); calm += -0.1 * (hunger - 5); hunger += 0.3"
+ },
+ "start": {
+  "hunger": [
+   5,
+   9
+  ],
+  "trust": [
+   1,
+   5
+  ],
+  "calm": [
+   3,
+   7
+  ],
+  "attention": [
+   1,
+   5
+  ],
+  "cooperation": [
+   0,
+   3
+  ]
+ },
+ "chains": [
+  [
+   "eye_contact",
+   "demo_lever",
+   "guide_hand"
+  ],
+  [
+   "sit_near",
+   "offer_treat",
+   "groom"
+  ],
+  [
+   "say_name",
+   "show_object",
+   "start_game"
+  ],
+  [
+   "lower_voice",
+   "calm_gesture",
+   "quiet_corner"
+  ]
+ ],
+ "rules": {
+  "a2_wrong": -0.5,
+  "a3_wrong": -1.0,
+  "loss_factor": 2.0,
+  "max_errors": 3,
+  "error_margin": 0.5,
+  "recency": [
+   0.0,
+   0.25,
+   0.5,
+   0.75
+  ],
+  "context_wrong": -0.5,
+  "fade_factor": 0.3,
+  "repeat_annoy": 0.5
+ },
+ "actions": [
+  {
+   "id": "eye_contact",
+   "text": "make eye contact with the partner",
+   "a": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "B": []
+  },
+  {
+   "id": "demo_lever",
+   "text": "show how you pull the lever yourself",
+   "a": [
+    0,
+    0,
+    0,
+    1.0,
+    1.0
+   ],
+   "B": [],
+   "fades": [
+    "cooperation",
+    ">=",
+    5
+   ]
+  },
+  {
+   "id": "guide_hand",
+   "text": "guide the partner's hand to pull the lever",
+   "a": [
+    0,
+    0,
+    0,
+    0,
+    3.0
+   ],
+   "B": [],
+   "needs": [
+    "attention",
+    ">=",
+    4
+   ]
+  },
+  {
+   "id": "sit_near",
+   "text": "sit down quietly near the partner",
+   "a": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "B": []
+  },
+  {
+   "id": "offer_treat",
+   "text": "offer a small treat from your open hand",
+   "a": [
+    -1.0,
+    1.0,
+    0,
+    0,
+    0
+   ],
+   "B": [],
+   "fades": [
+    "hunger",
+    "<=",
+    3
+   ]
+  },
+  {
+   "id": "groom",
+   "text": "groom the partner gently",
+   "a": [
+    0,
+    3.0,
+    1.0,
+    0,
+    0
+   ],
+   "B": [],
+   "needs": [
+    "calm",
+    ">=",
+    4
+   ]
+  },
+  {
+   "id": "say_name",
+   "text": "say the partner's name softly",
+   "a": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "B": []
+  },
+  {
+   "id": "show_object",
+   "text": "show the partner an interesting object",
+   "a": [
+    0,
+    0,
+    0,
+    1.5,
+    0
+   ],
+   "B": [],
+   "fades": [
+    "attention",
+    ">=",
+    6
+   ]
+  },
+  {
+   "id": "start_game",
+   "text": "start a game with the object",
+   "a": [
+    0,
+    0,
+    0,
+    3.0,
+    0.5
+   ],
+   "B": [],
+   "needs": [
+    "calm",
+    ">=",
+    3
+   ],
+   "fades": [
+    "attention",
+    ">=",
+    7
+   ]
+  },
+  {
+   "id": "lower_voice",
+   "text": "lower your voice",
+   "a": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "B": []
+  },
+  {
+   "id": "calm_gesture",
+   "text": "make a slow calming gesture",
+   "a": [
+    0,
+    0,
+    1.0,
+    0,
+    0
+   ],
+   "B": [],
+   "fades": [
+    "calm",
+    ">=",
+    6
+   ]
+  },
+  {
+   "id": "quiet_corner",
+   "text": "let the partner rest in a quiet corner",
+   "a": [
+    0,
+    0,
+    3.0,
+    -1.5,
+    0
+   ],
+   "B": [],
+   "needs": [
+    "trust",
+    ">=",
+    3
+   ]
+  },
+  {
+   "id": "share_food",
+   "text": "share your food with the partner",
+   "a": [
+    -2.0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "B": []
+  },
+  {
+   "id": "shout",
+   "text": "shout at the partner",
+   "a": [
+    0,
+    -2.0,
+    -3.0,
+    2.0,
+    -1.0
+   ],
+   "B": []
+  },
+  {
+   "id": "take_food",
+   "text": "take the partner's food away",
+   "a": [
+    2.0,
+    -2.5,
+    -2.0,
+    1.0,
+    -1.5
+   ],
+   "B": []
+  },
+  {
+   "id": "ignore",
+   "text": "ignore the partner",
+   "a": [
+    0,
+    -0.5,
+    0.5,
+    -2.0,
+    -1.0
+   ],
+   "B": []
+  },
+  {
+   "id": "insist",
+   "text": "insist loudly that the partner pulls the lever",
+   "a": [
+    0,
+    -1.0,
+    -1.5,
+    1.0,
+    0.5
+   ],
+   "B": []
+  }
+ ],
+ "goals": [
+  {
+   "text": "the partner trusts you",
+   "conds": [
+    [
+     "trust",
+     ">=",
+     6.5
+    ]
+   ]
+  },
+  {
+   "text": "the partner is willing to cooperate",
+   "conds": [
+    [
+     "cooperation",
+     ">=",
+     6
+    ]
+   ]
+  },
+  {
+   "text": "the partner is attentive and calm",
+   "conds": [
+    [
+     "attention",
+     ">=",
+     7
+    ],
+    [
+     "calm",
+     ">=",
+     5
+    ]
+   ]
+  },
+  {
+   "text": "the partner is very calm",
+   "conds": [
+    [
+     "calm",
+     ">=",
+     7.5
+    ]
+   ]
+  },
+  {
+   "text": "the partner trusts you and is willing to cooperate",
+   "conds": [
+    [
+     "trust",
+     ">=",
+     5.5
+    ],
+    [
+     "cooperation",
+     ">=",
+     5
+    ]
+   ]
+  },
+  {
+   "text": "the partner is fed and calm",
+   "conds": [
+    [
+     "hunger",
+     "<=",
+     3
+    ],
+    [
+     "calm",
+     ">=",
+     7
+    ]
+   ]
+  }
+ ],
+ "rhos": [
+  0.0
+ ],
+ "max_steps": 16,
+ "conditions": {
+  "watching": {
+   "from": [
+    "eye_contact",
+    "say_name"
+   ],
+   "lasts": 2
+  },
+  "near": {
+   "from": [
+    "sit_near"
+   ],
+   "lasts": 4
+  },
+  "lever_seen": {
+   "from": [
+    "demo_lever"
+   ],
+   "lasts": 1
+  },
+  "object_seen": {
+   "from": [
+    "show_object"
+   ],
+   "lasts": 1
+  },
+  "relaxed": {
+   "from": [
+    "offer_treat",
+    "calm_gesture"
+   ],
+   "lasts": 2
+  },
+  "quiet": {
+   "from": [
+    "lower_voice"
+   ],
+   "lasts": 1
+  }
+ },
+ "requires": {
+  "demo_lever": [
+   "watching"
+  ],
+  "show_object": [
+   "watching"
+  ],
+  "offer_treat": [
+   "near"
+  ],
+  "calm_gesture": [
+   "quiet"
+  ],
+  "guide_hand": [
+   "lever_seen"
+  ],
+  "groom": [
+   "relaxed"
+  ],
+  "quiet_corner": [
+   "relaxed"
+  ],
+  "start_game": [
+   "object_seen",
+   "near"
+  ]
+ },
+ "wrong": {
+  "demo_lever": "a2_wrong",
+  "show_object": "a2_wrong",
+  "offer_treat": "a2_wrong",
+  "calm_gesture": "a2_wrong",
+  "guide_hand": "a3_wrong",
+  "groom": "a3_wrong",
+  "quiet_corner": "a3_wrong",
+  "start_game": "a3_wrong"
+ }
+}

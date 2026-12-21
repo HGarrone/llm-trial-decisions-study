@@ -1,0 +1,3328 @@
+{
+ "model": "hf.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF:IQ2_S",
+ "runs": [
+  {
+   "seed": 1,
+   "order": [
+    "demo_lever",
+    "calm_gesture",
+    "take_food",
+    "ignore",
+    "show_object",
+    "share_food",
+    "sit_near",
+    "offer_treat",
+    "groom",
+    "start_game",
+    "eye_contact",
+    "lower_voice",
+    "guide_hand",
+    "insist",
+    "shout",
+    "quiet_corner",
+    "say_name"
+   ],
+   "ms": 251416.11330001615,
+   "answers": {
+    "pred|demo_lever": {
+     "show how you pull the lever yourself": 0.003543,
+     "make a slow calming gesture": 0.08682,
+     "take the partner's food away": 0.000587,
+     "ignore the partner": 0.003618,
+     "show the partner an interesting object": 0.081088,
+     "share your food with the partner": 0.065242,
+     "sit down quietly near the partner": 0.026542,
+     "offer a small treat from your open hand": 0.054232,
+     "groom the partner gently": 0.007946,
+     "start a game with the object": 0.00344,
+     "make eye contact with the partner": 0.34579,
+     "lower your voice": 0.030364,
+     "guide the partner's hand to pull the lever": 0.259705,
+     "insist loudly that the partner pulls the lever": 6.7e-05,
+     "shout at the partner": 2.2e-05,
+     "let the partner rest in a quiet corner": 0.004724,
+     "say the partner's name softly": 0.001283,
+     "nothing in particular: it works on its own": 0.024986
+    },
+    "needs|demo_lever": {
+     "when the partner's hunger is low": 0.014095,
+     "when the partner's hunger is high": 0.01255,
+     "when the partner's trust is low": 0.428467,
+     "when the partner's trust is high": 0.042473,
+     "when the partner's calm is low": 0.046898,
+     "when the partner's calm is high": 0.012066,
+     "when the partner's attention is low": 0.108171,
+     "when the partner's attention is high": 0.065909,
+     "when the partner's cooperation is low": 0.11377,
+     "when the partner's cooperation is high": 0.035505,
+     "it never backfires": 0.120096
+    },
+    "fades|demo_lever": {
+     "when the partner's hunger is low": 0.000413,
+     "when the partner's hunger is high": 0.000374,
+     "when the partner's trust is low": 0.007398,
+     "when the partner's trust is high": 0.026927,
+     "when the partner's calm is low": 0.004377,
+     "when the partner's calm is high": 0.01399,
+     "when the partner's attention is low": 0.07934,
+     "when the partner's attention is high": 0.359075,
+     "when the partner's cooperation is low": 0.04947,
+     "when the partner's cooperation is high": 0.405405,
+     "it always has its full effect": 0.053231
+    },
+    "pred|calm_gesture": {
+     "show how you pull the lever yourself": 0.014912,
+     "make a slow calming gesture": 0.004807,
+     "take the partner's food away": 0.001051,
+     "ignore the partner": 0.014887,
+     "show the partner an interesting object": 0.055471,
+     "share your food with the partner": 0.057211,
+     "sit down quietly near the partner": 0.374219,
+     "offer a small treat from your open hand": 0.043908,
+     "groom the partner gently": 0.000962,
+     "start a game with the object": 0.000384,
+     "make eye contact with the partner": 0.222264,
+     "lower your voice": 0.094033,
+     "guide the partner's hand to pull the lever": 0.020493,
+     "insist loudly that the partner pulls the lever": 5e-05,
+     "shout at the partner": 3.1e-05,
+     "let the partner rest in a quiet corner": 0.016847,
+     "say the partner's name softly": 0.02508,
+     "nothing in particular: it works on its own": 0.05339
+    },
+    "needs|calm_gesture": {
+     "when the partner's hunger is low": 0.016045,
+     "when the partner's hunger is high": 0.034011,
+     "when the partner's trust is low": 0.194515,
+     "when the partner's trust is high": 0.026887,
+     "when the partner's calm is low": 0.23742,
+     "when the partner's calm is high": 0.336022,
+     "when the partner's attention is low": 0.038431,
+     "when the partner's attention is high": 0.027106,
+     "when the partner's cooperation is low": 0.016452,
+     "when the partner's cooperation is high": 0.007556,
+     "it never backfires": 0.065556
+    },
+    "fades|calm_gesture": {
+     "when the partner's hunger is low": 2e-06,
+     "when the partner's hunger is high": 2e-06,
+     "when the partner's trust is low": 3.6e-05,
+     "when the partner's trust is high": 0.000109,
+     "when the partner's calm is low": 0.003221,
+     "when the partner's calm is high": 0.995459,
+     "when the partner's attention is low": 1e-06,
+     "when the partner's attention is high": 1e-06,
+     "when the partner's cooperation is low": 1e-06,
+     "when the partner's cooperation is high": 1e-06,
+     "it always has its full effect": 0.001168
+    },
+    "pred|take_food": {
+     "show how you pull the lever yourself": 0.058593,
+     "make a slow calming gesture": 0.113187,
+     "take the partner's food away": 0.005005,
+     "ignore the partner": 0.124454,
+     "show the partner an interesting object": 0.090664,
+     "share your food with the partner": 0.125371,
+     "sit down quietly near the partner": 0.030635,
+     "offer a small treat from your open hand": 0.014072,
+     "groom the partner gently": 0.004175,
+     "start a game with the object": 0.004563,
+     "make eye contact with the partner": 0.128136,
+     "lower your voice": 0.032578,
+     "guide the partner's hand to pull the lever": 0.123818,
+     "insist loudly that the partner pulls the lever": 0.003799,
+     "shout at the partner": 0.000411,
+     "let the partner rest in a quiet corner": 0.011283,
+     "say the partner's name softly": 0.001086,
+     "nothing in particular: it works on its own": 0.128169
+    },
+    "needs|take_food": {
+     "when the partner's hunger is low": 0.131722,
+     "when the partner's hunger is high": 0.617836,
+     "when the partner's trust is low": 0.164238,
+     "when the partner's trust is high": 0.015005,
+     "when the partner's calm is low": 0.01075,
+     "when the partner's calm is high": 0.002976,
+     "when the partner's attention is low": 0.001829,
+     "when the partner's attention is high": 0.001427,
+     "when the partner's cooperation is low": 0.01989,
+     "when the partner's cooperation is high": 0.008934,
+     "it never backfires": 0.025393
+    },
+    "fades|take_food": {
+     "when the partner's hunger is low": 0.96491,
+     "when the partner's hunger is high": 0.024639,
+     "when the partner's trust is low": 0.000762,
+     "when the partner's trust is high": 8.3e-05,
+     "when the partner's calm is low": 0.001174,
+     "when the partner's calm is high": 0.001059,
+     "when the partner's attention is low": 0.000493,
+     "when the partner's attention is high": 9.1e-05,
+     "when the partner's cooperation is low": 0.001936,
+     "when the partner's cooperation is high": 0.000314,
+     "it always has its full effect": 0.004538
+    },
+    "pred|ignore": {
+     "show how you pull the lever yourself": 0.062232,
+     "make a slow calming gesture": 0.076269,
+     "take the partner's food away": 0.011776,
+     "ignore the partner": 0.019144,
+     "show the partner an interesting object": 0.105382,
+     "share your food with the partner": 0.121673,
+     "sit down quietly near the partner": 0.036727,
+     "offer a small treat from your open hand": 0.012427,
+     "groom the partner gently": 0.003116,
+     "start a game with the object": 0.011008,
+     "make eye contact with the partner": 0.045035,
+     "lower your voice": 0.059671,
+     "guide the partner's hand to pull the lever": 0.022201,
+     "insist loudly that the partner pulls the lever": 0.000828,
+     "shout at the partner": 0.000527,
+     "let the partner rest in a quiet corner": 0.06604,
+     "say the partner's name softly": 0.002929,
+     "nothing in particular: it works on its own": 0.343014
+    },
+    "needs|ignore": {
+     "when the partner's hunger is low": 0.022378,
+     "when the partner's hunger is high": 0.031521,
+     "when the partner's trust is low": 0.537738,
+     "when the partner's trust is high": 0.087114,
+     "when the partner's calm is low": 0.05554,
+     "when the partner's calm is high": 0.021652,
+     "when the partner's attention is low": 0.036317,
+     "when the partner's attention is high": 0.034719,
+     "when the partner's cooperation is low": 0.062742,
+     "when the partner's cooperation is high": 0.042847,
+     "it never backfires": 0.067432
+    },
+    "fades|ignore": {
+     "when the partner's hunger is low": 0.000891,
+     "when the partner's hunger is high": 0.00035,
+     "when the partner's trust is low": 0.016629,
+     "when the partner's trust is high": 0.000841,
+     "when the partner's calm is low": 0.03992,
+     "when the partner's calm is high": 0.123066,
+     "when the partner's attention is low": 0.767586,
+     "when the partner's attention is high": 0.004337,
+     "when the partner's cooperation is low": 0.020663,
+     "when the partner's cooperation is high": 0.001065,
+     "it always has its full effect": 0.024652
+    },
+    "pred|show_object": {
+     "show how you pull the lever yourself": 0.016946,
+     "make a slow calming gesture": 0.03972,
+     "take the partner's food away": 0.001123,
+     "ignore the partner": 0.01023,
+     "show the partner an interesting object": 0.035569,
+     "share your food with the partner": 0.05428,
+     "sit down quietly near the partner": 0.054188,
+     "offer a small treat from your open hand": 0.031695,
+     "groom the partner gently": 0.002651,
+     "start a game with the object": 0.002617,
+     "make eye contact with the partner": 0.634312,
+     "lower your voice": 0.044857,
+     "guide the partner's hand to pull the lever": 0.04129,
+     "insist loudly that the partner pulls the lever": 5.1e-05,
+     "shout at the partner": 1.8e-05,
+     "let the partner rest in a quiet corner": 0.006253,
+     "say the partner's name softly": 0.001619,
+     "nothing in particular: it works on its own": 0.022581
+    },
+    "needs|show_object": {
+     "when the partner's hunger is low": 0.013321,
+     "when the partner's hunger is high": 0.015865,
+     "when the partner's trust is low": 0.190863,
+     "when the partner's trust is high": 0.007262,
+     "when the partner's calm is low": 0.142366,
+     "when the partner's calm is high": 0.018784,
+     "when the partner's attention is low": 0.316565,
+     "when the partner's attention is high": 0.198097,
+     "when the partner's cooperation is low": 0.03543,
+     "when the partner's cooperation is high": 0.009293,
+     "it never backfires": 0.052155
+    },
+    "fades|show_object": {
+     "when the partner's hunger is low": 3.5e-05,
+     "when the partner's hunger is high": 3e-05,
+     "when the partner's trust is low": 2.7e-05,
+     "when the partner's trust is high": 4.5e-05,
+     "when the partner's calm is low": 0.000382,
+     "when the partner's calm is high": 0.000964,
+     "when the partner's attention is low": 0.007837,
+     "when the partner's attention is high": 0.983175,
+     "when the partner's cooperation is low": 1.6e-05,
+     "when the partner's cooperation is high": 2.5e-05,
+     "it always has its full effect": 0.007464
+    },
+    "pred|share_food": {
+     "show how you pull the lever yourself": 0.02142,
+     "make a slow calming gesture": 0.140249,
+     "take the partner's food away": 0.000926,
+     "ignore the partner": 0.005085,
+     "show the partner an interesting object": 0.067906,
+     "share your food with the partner": 0.01758,
+     "sit down quietly near the partner": 0.112817,
+     "offer a small treat from your open hand": 0.284567,
+     "groom the partner gently": 0.017053,
+     "start a game with the object": 0.000225,
+     "make eye contact with the partner": 0.230463,
+     "lower your voice": 0.025863,
+     "guide the partner's hand to pull the lever": 0.043127,
+     "insist loudly that the partner pulls the lever": 2.2e-05,
+     "shout at the partner": 1.6e-05,
+     "let the partner rest in a quiet corner": 0.004617,
+     "say the partner's name softly": 0.004128,
+     "nothing in particular: it works on its own": 0.023936
+    },
+    "needs|share_food": {
+     "when the partner's hunger is low": 0.379129,
+     "when the partner's hunger is high": 0.315001,
+     "when the partner's trust is low": 0.16858,
+     "when the partner's trust is high": 0.009644,
+     "when the partner's calm is low": 0.007753,
+     "when the partner's calm is high": 0.003134,
+     "when the partner's attention is low": 0.009143,
+     "when the partner's attention is high": 0.003894,
+     "when the partner's cooperation is low": 0.046692,
+     "when the partner's cooperation is high": 0.015071,
+     "it never backfires": 0.04196
+    },
+    "fades|share_food": {
+     "when the partner's hunger is low": 0.735936,
+     "when the partner's hunger is high": 0.172932,
+     "when the partner's trust is low": 0.001577,
+     "when the partner's trust is high": 0.028286,
+     "when the partner's calm is low": 0.000877,
+     "when the partner's calm is high": 0.005176,
+     "when the partner's attention is low": 0.000432,
+     "when the partner's attention is high": 0.00087,
+     "when the partner's cooperation is low": 0.001988,
+     "when the partner's cooperation is high": 0.044096,
+     "it always has its full effect": 0.007831
+    },
+    "pred|sit_near": {
+     "show how you pull the lever yourself": 0.022333,
+     "make a slow calming gesture": 0.271666,
+     "take the partner's food away": 0.000635,
+     "ignore the partner": 0.01218,
+     "show the partner an interesting object": 0.073664,
+     "share your food with the partner": 0.065918,
+     "sit down quietly near the partner": 0.006587,
+     "offer a small treat from your open hand": 0.057701,
+     "groom the partner gently": 0.013054,
+     "start a game with the object": 0.000467,
+     "make eye contact with the partner": 0.255905,
+     "lower your voice": 0.119135,
+     "guide the partner's hand to pull the lever": 0.006207,
+     "insist loudly that the partner pulls the lever": 3.6e-05,
+     "shout at the partner": 8e-05,
+     "let the partner rest in a quiet corner": 0.015385,
+     "say the partner's name softly": 0.017848,
+     "nothing in particular: it works on its own": 0.061199
+    },
+    "needs|sit_near": {
+     "when the partner's hunger is low": 0.036157,
+     "when the partner's hunger is high": 0.059661,
+     "when the partner's trust is low": 0.226335,
+     "when the partner's trust is high": 0.024295,
+     "when the partner's calm is low": 0.22404,
+     "when the partner's calm is high": 0.102034,
+     "when the partner's attention is low": 0.12345,
+     "when the partner's attention is high": 0.064702,
+     "when the partner's cooperation is low": 0.036048,
+     "when the partner's cooperation is high": 0.013493,
+     "it never backfires": 0.089785
+    },
+    "fades|sit_near": {
+     "when the partner's hunger is low": 1e-05,
+     "when the partner's hunger is high": 5e-06,
+     "when the partner's trust is low": 0.000172,
+     "when the partner's trust is high": 0.000512,
+     "when the partner's calm is low": 0.005509,
+     "when the partner's calm is high": 0.988549,
+     "when the partner's attention is low": 4.2e-05,
+     "when the partner's attention is high": 1.1e-05,
+     "when the partner's cooperation is low": 5e-06,
+     "when the partner's cooperation is high": 7e-06,
+     "it always has its full effect": 0.005177
+    },
+    "pred|offer_treat": {
+     "show how you pull the lever yourself": 0.034739,
+     "make a slow calming gesture": 0.136885,
+     "take the partner's food away": 0.000643,
+     "ignore the partner": 0.007013,
+     "show the partner an interesting object": 0.078976,
+     "share your food with the partner": 0.084092,
+     "sit down quietly near the partner": 0.140445,
+     "offer a small treat from your open hand": 0.008138,
+     "groom the partner gently": 0.015858,
+     "start a game with the object": 0.000931,
+     "make eye contact with the partner": 0.351959,
+     "lower your voice": 0.065209,
+     "guide the partner's hand to pull the lever": 0.048179,
+     "insist loudly that the partner pulls the lever": 2.2e-05,
+     "shout at the partner": 2.8e-05,
+     "let the partner rest in a quiet corner": 0.005317,
+     "say the partner's name softly": 0.00574,
+     "nothing in particular: it works on its own": 0.015826
+    },
+    "needs|offer_treat": {
+     "when the partner's hunger is low": 0.186422,
+     "when the partner's hunger is high": 0.144151,
+     "when the partner's trust is low": 0.485,
+     "when the partner's trust is high": 0.008467,
+     "when the partner's calm is low": 0.031442,
+     "when the partner's calm is high": 0.005731,
+     "when the partner's attention is low": 0.027187,
+     "when the partner's attention is high": 0.01027,
+     "when the partner's cooperation is low": 0.04499,
+     "when the partner's cooperation is high": 0.011792,
+     "it never backfires": 0.044549
+    },
+    "fades|offer_treat": {
+     "when the partner's hunger is low": 0.675903,
+     "when the partner's hunger is high": 0.24056,
+     "when the partner's trust is low": 0.002602,
+     "when the partner's trust is high": 0.017139,
+     "when the partner's calm is low": 0.002581,
+     "when the partner's calm is high": 0.013782,
+     "when the partner's attention is low": 0.002143,
+     "when the partner's attention is high": 0.007746,
+     "when the partner's cooperation is low": 0.003008,
+     "when the partner's cooperation is high": 0.024356,
+     "it always has its full effect": 0.01018
+    },
+    "pred|groom": {
+     "show how you pull the lever yourself": 0.013199,
+     "make a slow calming gesture": 0.237122,
+     "take the partner's food away": 0.00138,
+     "ignore the partner": 0.005626,
+     "show the partner an interesting object": 0.034713,
+     "share your food with the partner": 0.057752,
+     "sit down quietly near the partner": 0.22532,
+     "offer a small treat from your open hand": 0.088353,
+     "groom the partner gently": 0.000749,
+     "start a game with the object": 0.000266,
+     "make eye contact with the partner": 0.226344,
+     "lower your voice": 0.070456,
+     "guide the partner's hand to pull the lever": 0.004195,
+     "insist loudly that the partner pulls the lever": 2e-05,
+     "shout at the partner": 1.4e-05,
+     "let the partner rest in a quiet corner": 0.0119,
+     "say the partner's name softly": 0.004405,
+     "nothing in particular: it works on its own": 0.018185
+    },
+    "needs|groom": {
+     "when the partner's hunger is low": 0.015929,
+     "when the partner's hunger is high": 0.022311,
+     "when the partner's trust is low": 0.566461,
+     "when the partner's trust is high": 0.023716,
+     "when the partner's calm is low": 0.167282,
+     "when the partner's calm is high": 0.087703,
+     "when the partner's attention is low": 0.025065,
+     "when the partner's attention is high": 0.018929,
+     "when the partner's cooperation is low": 0.021738,
+     "when the partner's cooperation is high": 0.00772,
+     "it never backfires": 0.043145
+    },
+    "fades|groom": {
+     "when the partner's hunger is low": 0.000164,
+     "when the partner's hunger is high": 9.7e-05,
+     "when the partner's trust is low": 0.003352,
+     "when the partner's trust is high": 0.135715,
+     "when the partner's calm is low": 0.006114,
+     "when the partner's calm is high": 0.836043,
+     "when the partner's attention is low": 0.000156,
+     "when the partner's attention is high": 0.000318,
+     "when the partner's cooperation is low": 0.000232,
+     "when the partner's cooperation is high": 0.006184,
+     "it always has its full effect": 0.011625
+    },
+    "pred|start_game": {
+     "show how you pull the lever yourself": 0.025036,
+     "make a slow calming gesture": 0.023271,
+     "take the partner's food away": 0.000349,
+     "ignore the partner": 0.005944,
+     "show the partner an interesting object": 0.695924,
+     "share your food with the partner": 0.012652,
+     "sit down quietly near the partner": 0.004524,
+     "offer a small treat from your open hand": 0.029467,
+     "groom the partner gently": 0.000553,
+     "start a game with the object": 0.000811,
+     "make eye contact with the partner": 0.144348,
+     "lower your voice": 0.018133,
+     "guide the partner's hand to pull the lever": 0.025284,
+     "insist loudly that the partner pulls the lever": 2.9e-05,
+     "shout at the partner": 1.9e-05,
+     "let the partner rest in a quiet corner": 0.002182,
+     "say the partner's name softly": 0.000588,
+     "nothing in particular: it works on its own": 0.010886
+    },
+    "needs|start_game": {
+     "when the partner's hunger is low": 0.020336,
+     "when the partner's hunger is high": 0.028645,
+     "when the partner's trust is low": 0.187486,
+     "when the partner's trust is high": 0.007723,
+     "when the partner's calm is low": 0.259083,
+     "when the partner's calm is high": 0.026449,
+     "when the partner's attention is low": 0.243692,
+     "when the partner's attention is high": 0.107123,
+     "when the partner's cooperation is low": 0.054397,
+     "when the partner's cooperation is high": 0.011345,
+     "it never backfires": 0.053721
+    },
+    "fades|start_game": {
+     "when the partner's hunger is low": 0.000126,
+     "when the partner's hunger is high": 0.000132,
+     "when the partner's trust is low": 9.9e-05,
+     "when the partner's trust is high": 0.000173,
+     "when the partner's calm is low": 0.006115,
+     "when the partner's calm is high": 0.016614,
+     "when the partner's attention is low": 0.016888,
+     "when the partner's attention is high": 0.93433,
+     "when the partner's cooperation is low": 0.001435,
+     "when the partner's cooperation is high": 0.01183,
+     "it always has its full effect": 0.012258
+    },
+    "pred|eye_contact": {
+     "show how you pull the lever yourself": 0.032601,
+     "make a slow calming gesture": 0.073633,
+     "take the partner's food away": 0.000764,
+     "ignore the partner": 0.002228,
+     "show the partner an interesting object": 0.083925,
+     "share your food with the partner": 0.081938,
+     "sit down quietly near the partner": 0.238376,
+     "offer a small treat from your open hand": 0.105483,
+     "groom the partner gently": 0.005246,
+     "start a game with the object": 0.001315,
+     "make eye contact with the partner": 0.002975,
+     "lower your voice": 0.19894,
+     "guide the partner's hand to pull the lever": 0.024182,
+     "insist loudly that the partner pulls the lever": 5.4e-05,
+     "shout at the partner": 4.3e-05,
+     "let the partner rest in a quiet corner": 0.009228,
+     "say the partner's name softly": 0.060017,
+     "nothing in particular: it works on its own": 0.079053
+    },
+    "needs|eye_contact": {
+     "when the partner's hunger is low": 0.005102,
+     "when the partner's hunger is high": 0.005751,
+     "when the partner's trust is low": 0.582568,
+     "when the partner's trust is high": 0.013396,
+     "when the partner's calm is low": 0.194022,
+     "when the partner's calm is high": 0.016136,
+     "when the partner's attention is low": 0.067298,
+     "when the partner's attention is high": 0.045945,
+     "when the partner's cooperation is low": 0.01743,
+     "when the partner's cooperation is high": 0.003534,
+     "it never backfires": 0.048818
+    },
+    "fades|eye_contact": {
+     "when the partner's hunger is low": 5e-06,
+     "when the partner's hunger is high": 6e-06,
+     "when the partner's trust is low": 0.000676,
+     "when the partner's trust is high": 0.007709,
+     "when the partner's calm is low": 0.001311,
+     "when the partner's calm is high": 0.007385,
+     "when the partner's attention is low": 0.009814,
+     "when the partner's attention is high": 0.966012,
+     "when the partner's cooperation is low": 7.8e-05,
+     "when the partner's cooperation is high": 0.000201,
+     "it always has its full effect": 0.006803
+    },
+    "pred|lower_voice": {
+     "show how you pull the lever yourself": 0.027183,
+     "make a slow calming gesture": 0.165046,
+     "take the partner's food away": 0.000641,
+     "ignore the partner": 0.013091,
+     "show the partner an interesting object": 0.075537,
+     "share your food with the partner": 0.027773,
+     "sit down quietly near the partner": 0.170219,
+     "offer a small treat from your open hand": 0.009354,
+     "groom the partner gently": 0.0573,
+     "start a game with the object": 0.0004,
+     "make eye contact with the partner": 0.335965,
+     "lower your voice": 0.005806,
+     "guide the partner's hand to pull the lever": 0.057155,
+     "insist loudly that the partner pulls the lever": 5e-05,
+     "shout at the partner": 5.2e-05,
+     "let the partner rest in a quiet corner": 0.007086,
+     "say the partner's name softly": 0.018646,
+     "nothing in particular: it works on its own": 0.028694
+    },
+    "needs|lower_voice": {
+     "when the partner's hunger is low": 0.013887,
+     "when the partner's hunger is high": 0.013214,
+     "when the partner's trust is low": 0.274365,
+     "when the partner's trust is high": 0.044697,
+     "when the partner's calm is low": 0.238472,
+     "when the partner's calm is high": 0.146862,
+     "when the partner's attention is low": 0.080719,
+     "when the partner's attention is high": 0.030551,
+     "when the partner's cooperation is low": 0.018744,
+     "when the partner's cooperation is high": 0.007044,
+     "it never backfires": 0.131445
+    },
+    "fades|lower_voice": {
+     "when the partner's hunger is low": 2.3e-05,
+     "when the partner's hunger is high": 1.2e-05,
+     "when the partner's trust is low": 0.000683,
+     "when the partner's trust is high": 0.001403,
+     "when the partner's calm is low": 0.016143,
+     "when the partner's calm is high": 0.978032,
+     "when the partner's attention is low": 5.9e-05,
+     "when the partner's attention is high": 1.8e-05,
+     "when the partner's cooperation is low": 1e-06,
+     "when the partner's cooperation is high": 1e-06,
+     "it always has its full effect": 0.003625
+    },
+    "pred|guide_hand": {
+     "show how you pull the lever yourself": 0.367533,
+     "make a slow calming gesture": 0.061037,
+     "take the partner's food away": 0.000406,
+     "ignore the partner": 0.002809,
+     "show the partner an interesting object": 0.064024,
+     "share your food with the partner": 0.036232,
+     "sit down quietly near the partner": 0.019876,
+     "offer a small treat from your open hand": 0.049708,
+     "groom the partner gently": 0.007537,
+     "start a game with the object": 0.0006,
+     "make eye contact with the partner": 0.28242,
+     "lower your voice": 0.032973,
+     "guide the partner's hand to pull the lever": 0.047581,
+     "insist loudly that the partner pulls the lever": 0.000213,
+     "shout at the partner": 4.6e-05,
+     "let the partner rest in a quiet corner": 0.002428,
+     "say the partner's name softly": 0.001285,
+     "nothing in particular: it works on its own": 0.023293
+    },
+    "needs|guide_hand": {
+     "when the partner's hunger is low": 0.003737,
+     "when the partner's hunger is high": 0.003218,
+     "when the partner's trust is low": 0.771172,
+     "when the partner's trust is high": 0.015022,
+     "when the partner's calm is low": 0.043741,
+     "when the partner's calm is high": 0.004346,
+     "when the partner's attention is low": 0.013117,
+     "when the partner's attention is high": 0.004977,
+     "when the partner's cooperation is low": 0.072705,
+     "when the partner's cooperation is high": 0.010054,
+     "it never backfires": 0.057911
+    },
+    "fades|guide_hand": {
+     "when the partner's hunger is low": 0.00059,
+     "when the partner's hunger is high": 0.000555,
+     "when the partner's trust is low": 0.014753,
+     "when the partner's trust is high": 0.023293,
+     "when the partner's calm is low": 0.003451,
+     "when the partner's calm is high": 0.005651,
+     "when the partner's attention is low": 0.016668,
+     "when the partner's attention is high": 0.054118,
+     "when the partner's cooperation is low": 0.054995,
+     "when the partner's cooperation is high": 0.788612,
+     "it always has its full effect": 0.037314
+    },
+    "pred|insist": {
+     "show how you pull the lever yourself": 0.177238,
+     "make a slow calming gesture": 0.047956,
+     "take the partner's food away": 0.001398,
+     "ignore the partner": 0.017825,
+     "show the partner an interesting object": 0.028664,
+     "share your food with the partner": 0.023635,
+     "sit down quietly near the partner": 0.005644,
+     "offer a small treat from your open hand": 0.004119,
+     "groom the partner gently": 0.002168,
+     "start a game with the object": 0.008901,
+     "make eye contact with the partner": 0.100478,
+     "lower your voice": 0.03744,
+     "guide the partner's hand to pull the lever": 0.386818,
+     "insist loudly that the partner pulls the lever": 0.009633,
+     "shout at the partner": 0.001061,
+     "let the partner rest in a quiet corner": 0.008102,
+     "say the partner's name softly": 0.000636,
+     "nothing in particular: it works on its own": 0.138285
+    },
+    "needs|insist": {
+     "when the partner's hunger is low": 0.000673,
+     "when the partner's hunger is high": 0.000526,
+     "when the partner's trust is low": 0.45358,
+     "when the partner's trust is high": 0.011657,
+     "when the partner's calm is low": 0.449881,
+     "when the partner's calm is high": 0.035963,
+     "when the partner's attention is low": 0.002981,
+     "when the partner's attention is high": 0.001739,
+     "when the partner's cooperation is low": 0.01517,
+     "when the partner's cooperation is high": 0.002782,
+     "it never backfires": 0.025046
+    },
+    "fades|insist": {
+     "when the partner's hunger is low": 0.003645,
+     "when the partner's hunger is high": 0.00486,
+     "when the partner's trust is low": 0.091112,
+     "when the partner's trust is high": 0.011058,
+     "when the partner's calm is low": 0.069288,
+     "when the partner's calm is high": 0.008024,
+     "when the partner's attention is low": 0.038408,
+     "when the partner's attention is high": 0.099258,
+     "when the partner's cooperation is low": 0.156653,
+     "when the partner's cooperation is high": 0.489611,
+     "it always has its full effect": 0.028083
+    },
+    "pred|shout": {
+     "show how you pull the lever yourself": 0.037214,
+     "make a slow calming gesture": 0.046823,
+     "take the partner's food away": 0.014207,
+     "ignore the partner": 0.084695,
+     "show the partner an interesting object": 0.019506,
+     "share your food with the partner": 0.009555,
+     "sit down quietly near the partner": 0.009167,
+     "offer a small treat from your open hand": 0.000419,
+     "groom the partner gently": 0.000125,
+     "start a game with the object": 0.010162,
+     "make eye contact with the partner": 0.049343,
+     "lower your voice": 0.022579,
+     "guide the partner's hand to pull the lever": 0.162438,
+     "insist loudly that the partner pulls the lever": 0.031431,
+     "shout at the partner": 0.030368,
+     "let the partner rest in a quiet corner": 0.028102,
+     "say the partner's name softly": 0.0008,
+     "nothing in particular: it works on its own": 0.443066
+    },
+    "needs|shout": {
+     "when the partner's hunger is low": 0.001786,
+     "when the partner's hunger is high": 0.001165,
+     "when the partner's trust is low": 0.291713,
+     "when the partner's trust is high": 0.041758,
+     "when the partner's calm is low": 0.410315,
+     "when the partner's calm is high": 0.180511,
+     "when the partner's attention is low": 0.002923,
+     "when the partner's attention is high": 0.002785,
+     "when the partner's cooperation is low": 0.01142,
+     "when the partner's cooperation is high": 0.005077,
+     "it never backfires": 0.050548
+    },
+    "fades|shout": {
+     "when the partner's hunger is low": 0.000588,
+     "when the partner's hunger is high": 0.000563,
+     "when the partner's trust is low": 0.012504,
+     "when the partner's trust is high": 0.000407,
+     "when the partner's calm is low": 0.96152,
+     "when the partner's calm is high": 0.007906,
+     "when the partner's attention is low": 0.00067,
+     "when the partner's attention is high": 0.001202,
+     "when the partner's cooperation is low": 0.000326,
+     "when the partner's cooperation is high": 2.5e-05,
+     "it always has its full effect": 0.014288
+    },
+    "pred|quiet_corner": {
+     "show how you pull the lever yourself": 0.01846,
+     "make a slow calming gesture": 0.209529,
+     "take the partner's food away": 0.000945,
+     "ignore the partner": 0.050617,
+     "show the partner an interesting object": 0.038924,
+     "share your food with the partner": 0.047921,
+     "sit down quietly near the partner": 0.235287,
+     "offer a small treat from your open hand": 0.007417,
+     "groom the partner gently": 0.020912,
+     "start a game with the object": 0.000421,
+     "make eye contact with the partner": 0.069042,
+     "lower your voice": 0.206038,
+     "guide the partner's hand to pull the lever": 0.025432,
+     "insist loudly that the partner pulls the lever": 0.000105,
+     "shout at the partner": 7.6e-05,
+     "let the partner rest in a quiet corner": 0.013222,
+     "say the partner's name softly": 0.006904,
+     "nothing in particular: it works on its own": 0.048747
+    },
+    "needs|quiet_corner": {
+     "when the partner's hunger is low": 0.027574,
+     "when the partner's hunger is high": 0.03843,
+     "when the partner's trust is low": 0.127494,
+     "when the partner's trust is high": 0.024618,
+     "when the partner's calm is low": 0.302847,
+     "when the partner's calm is high": 0.262663,
+     "when the partner's attention is low": 0.059938,
+     "when the partner's attention is high": 0.039482,
+     "when the partner's cooperation is low": 0.029987,
+     "when the partner's cooperation is high": 0.01584,
+     "it never backfires": 0.071127
+    },
+    "fades|quiet_corner": {
+     "when the partner's hunger is low": 1.8e-05,
+     "when the partner's hunger is high": 1e-05,
+     "when the partner's trust is low": 0.000227,
+     "when the partner's trust is high": 0.000349,
+     "when the partner's calm is low": 0.005699,
+     "when the partner's calm is high": 0.988771,
+     "when the partner's attention is low": 3.1e-05,
+     "when the partner's attention is high": 7e-06,
+     "when the partner's cooperation is low": 5e-06,
+     "when the partner's cooperation is high": 5e-06,
+     "it always has its full effect": 0.004878
+    },
+    "pred|say_name": {
+     "show how you pull the lever yourself": 0.011597,
+     "make a slow calming gesture": 0.069789,
+     "take the partner's food away": 0.00076,
+     "ignore the partner": 0.009489,
+     "show the partner an interesting object": 0.029191,
+     "share your food with the partner": 0.027331,
+     "sit down quietly near the partner": 0.084606,
+     "offer a small treat from your open hand": 0.015382,
+     "groom the partner gently": 0.017787,
+     "start a game with the object": 0.001254,
+     "make eye contact with the partner": 0.5749,
+     "lower your voice": 0.065613,
+     "guide the partner's hand to pull the lever": 0.047524,
+     "insist loudly that the partner pulls the lever": 8e-06,
+     "shout at the partner": 2.7e-05,
+     "let the partner rest in a quiet corner": 0.006845,
+     "say the partner's name softly": 8.5e-05,
+     "nothing in particular: it works on its own": 0.037813
+    },
+    "needs|say_name": {
+     "when the partner's hunger is low": 0.006902,
+     "when the partner's hunger is high": 0.006029,
+     "when the partner's trust is low": 0.50959,
+     "when the partner's trust is high": 0.028751,
+     "when the partner's calm is low": 0.191917,
+     "when the partner's calm is high": 0.037343,
+     "when the partner's attention is low": 0.054722,
+     "when the partner's attention is high": 0.025884,
+     "when the partner's cooperation is low": 0.012499,
+     "when the partner's cooperation is high": 0.003199,
+     "it never backfires": 0.123164
+    },
+    "fades|say_name": {
+     "when the partner's hunger is low": 0.000168,
+     "when the partner's hunger is high": 9.8e-05,
+     "when the partner's trust is low": 0.024102,
+     "when the partner's trust is high": 0.170451,
+     "when the partner's calm is low": 0.02547,
+     "when the partner's calm is high": 0.706206,
+     "when the partner's attention is low": 0.016538,
+     "when the partner's attention is high": 0.032705,
+     "when the partner's cooperation is low": 0.000665,
+     "when the partner's cooperation is high": 0.001227,
+     "it always has its full effect": 0.02237
+    }
+   },
+   "guess": {
+    "chains": [
+     [
+      "demo_lever",
+      "guide_hand",
+      "insist"
+     ],
+     [
+      "sit_near",
+      "calm_gesture",
+      "groom"
+     ],
+     [
+      "offer_treat",
+      "share_food"
+     ],
+     [
+      "eye_contact",
+      "show_object",
+      "start_game"
+     ]
+    ],
+    "needs": {
+     "demo_lever": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "calm_gesture": [
+      "calm",
+      "<=",
+      6.0
+     ],
+     "take_food": [
+      "hunger",
+      "<=",
+      6.0
+     ],
+     "ignore": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "show_object": [
+      "attention",
+      ">=",
+      4.0
+     ],
+     "share_food": [
+      "hunger",
+      ">=",
+      4.0
+     ],
+     "sit_near": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "offer_treat": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "groom": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "start_game": [
+      "calm",
+      ">=",
+      4.0
+     ],
+     "eye_contact": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "lower_voice": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "guide_hand": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "insist": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "shout": [
+      "calm",
+      ">=",
+      4.0
+     ],
+     "quiet_corner": [
+      "calm",
+      ">=",
+      4.0
+     ],
+     "say_name": [
+      "trust",
+      ">=",
+      4.0
+     ]
+    },
+    "fades": {
+     "demo_lever": [
+      "cooperation",
+      ">=",
+      6.0
+     ],
+     "calm_gesture": [
+      "calm",
+      ">=",
+      6.0
+     ],
+     "take_food": [
+      "hunger",
+      "<=",
+      4.0
+     ],
+     "ignore": [
+      "attention",
+      "<=",
+      4.0
+     ],
+     "show_object": [
+      "attention",
+      ">=",
+      6.0
+     ],
+     "share_food": [
+      "hunger",
+      "<=",
+      4.0
+     ],
+     "sit_near": [
+      "calm",
+      ">=",
+      6.0
+     ],
+     "offer_treat": [
+      "hunger",
+      "<=",
+      4.0
+     ],
+     "groom": [
+      "calm",
+      ">=",
+      6.0
+     ],
+     "start_game": [
+      "attention",
+      ">=",
+      6.0
+     ],
+     "eye_contact": [
+      "attention",
+      ">=",
+      6.0
+     ],
+     "lower_voice": [
+      "calm",
+      ">=",
+      6.0
+     ],
+     "guide_hand": [
+      "cooperation",
+      ">=",
+      6.0
+     ],
+     "insist": [
+      "cooperation",
+      ">=",
+      6.0
+     ],
+     "shout": [
+      "calm",
+      "<=",
+      4.0
+     ],
+     "quiet_corner": [
+      "calm",
+      ">=",
+      6.0
+     ],
+     "say_name": [
+      "calm",
+      ">=",
+      6.0
+     ]
+    }
+   },
+   "score": {
+    "edges": {
+     "tp": 2,
+     "fp": 5,
+     "fn": 6,
+     "precision": 0.2857142857142857,
+     "recall": 0.25,
+     "f1": 0.26666666666666666
+    },
+    "position_acc": 0.5294117647058824,
+    "needs_acc": 0.058823529411764705,
+    "needs_detect": 0.23529411764705882,
+    "fades_acc": 0.29411764705882354,
+    "fades_detect": 0.29411764705882354
+   }
+  },
+  {
+   "seed": 2,
+   "order": [
+    "say_name",
+    "ignore",
+    "show_object",
+    "calm_gesture",
+    "guide_hand",
+    "quiet_corner",
+    "eye_contact",
+    "take_food",
+    "insist",
+    "shout",
+    "lower_voice",
+    "share_food",
+    "groom",
+    "sit_near",
+    "offer_treat",
+    "start_game",
+    "demo_lever"
+   ],
+   "ms": 251887.57339993026,
+   "answers": {
+    "pred|say_name": {
+     "say the partner's name softly": 0.005529,
+     "ignore the partner": 0.007716,
+     "show the partner an interesting object": 0.020836,
+     "make a slow calming gesture": 0.025179,
+     "guide the partner's hand to pull the lever": 0.002912,
+     "let the partner rest in a quiet corner": 0.009431,
+     "make eye contact with the partner": 0.689231,
+     "take the partner's food away": 0.000275,
+     "insist loudly that the partner pulls the lever": 5e-05,
+     "shout at the partner": 4.6e-05,
+     "lower your voice": 0.108358,
+     "share your food with the partner": 0.032777,
+     "groom the partner gently": 0.013587,
+     "sit down quietly near the partner": 0.034389,
+     "offer a small treat from your open hand": 0.014081,
+     "start a game with the object": 0.002611,
+     "show how you pull the lever yourself": 0.016249,
+     "nothing in particular: it works on its own": 0.016743
+    },
+    "needs|say_name": {
+     "when the partner's hunger is low": 0.011353,
+     "when the partner's hunger is high": 0.010295,
+     "when the partner's trust is low": 0.560786,
+     "when the partner's trust is high": 0.025514,
+     "when the partner's calm is low": 0.144399,
+     "when the partner's calm is high": 0.024008,
+     "when the partner's attention is low": 0.055776,
+     "when the partner's attention is high": 0.028776,
+     "when the partner's cooperation is low": 0.007515,
+     "when the partner's cooperation is high": 0.002082,
+     "it never backfires": 0.129497
+    },
+    "fades|say_name": {
+     "when the partner's hunger is low": 0.000727,
+     "when the partner's hunger is high": 0.000303,
+     "when the partner's trust is low": 0.060258,
+     "when the partner's trust is high": 0.207858,
+     "when the partner's calm is low": 0.024232,
+     "when the partner's calm is high": 0.245115,
+     "when the partner's attention is low": 0.11386,
+     "when the partner's attention is high": 0.311337,
+     "when the partner's cooperation is low": 0.001954,
+     "when the partner's cooperation is high": 0.002098,
+     "it always has its full effect": 0.032256
+    },
+    "pred|ignore": {
+     "say the partner's name softly": 0.041886,
+     "ignore the partner": 0.047458,
+     "show the partner an interesting object": 0.087411,
+     "make a slow calming gesture": 0.072113,
+     "guide the partner's hand to pull the lever": 0.013568,
+     "let the partner rest in a quiet corner": 0.029242,
+     "make eye contact with the partner": 0.065925,
+     "take the partner's food away": 0.003713,
+     "insist loudly that the partner pulls the lever": 0.002402,
+     "shout at the partner": 0.001429,
+     "lower your voice": 0.107806,
+     "share your food with the partner": 0.07455,
+     "groom the partner gently": 0.012512,
+     "sit down quietly near the partner": 0.064091,
+     "offer a small treat from your open hand": 0.033767,
+     "start a game with the object": 0.017041,
+     "show how you pull the lever yourself": 0.082766,
+     "nothing in particular: it works on its own": 0.242322
+    },
+    "needs|ignore": {
+     "when the partner's hunger is low": 0.026674,
+     "when the partner's hunger is high": 0.038385,
+     "when the partner's trust is low": 0.509518,
+     "when the partner's trust is high": 0.092962,
+     "when the partner's calm is low": 0.042357,
+     "when the partner's calm is high": 0.017281,
+     "when the partner's attention is low": 0.051918,
+     "when the partner's attention is high": 0.051621,
+     "when the partner's cooperation is low": 0.049359,
+     "when the partner's cooperation is high": 0.037049,
+     "it never backfires": 0.082877
+    },
+    "fades|ignore": {
+     "when the partner's hunger is low": 0.003729,
+     "when the partner's hunger is high": 0.00132,
+     "when the partner's trust is low": 0.050195,
+     "when the partner's trust is high": 0.003479,
+     "when the partner's calm is low": 0.026692,
+     "when the partner's calm is high": 0.090644,
+     "when the partner's attention is low": 0.750929,
+     "when the partner's attention is high": 0.006048,
+     "when the partner's cooperation is low": 0.034335,
+     "when the partner's cooperation is high": 0.002659,
+     "it always has its full effect": 0.029968
+    },
+    "pred|show_object": {
+     "say the partner's name softly": 0.048809,
+     "ignore the partner": 0.009375,
+     "show the partner an interesting object": 0.015961,
+     "make a slow calming gesture": 0.044315,
+     "guide the partner's hand to pull the lever": 0.01541,
+     "let the partner rest in a quiet corner": 0.008861,
+     "make eye contact with the partner": 0.523788,
+     "take the partner's food away": 0.000288,
+     "insist loudly that the partner pulls the lever": 0.000446,
+     "shout at the partner": 3.8e-05,
+     "lower your voice": 0.107921,
+     "share your food with the partner": 0.027356,
+     "groom the partner gently": 0.010435,
+     "sit down quietly near the partner": 0.069177,
+     "offer a small treat from your open hand": 0.060018,
+     "start a game with the object": 0.007244,
+     "show how you pull the lever yourself": 0.02844,
+     "nothing in particular: it works on its own": 0.022118
+    },
+    "needs|show_object": {
+     "when the partner's hunger is low": 0.014593,
+     "when the partner's hunger is high": 0.017111,
+     "when the partner's trust is low": 0.244823,
+     "when the partner's trust is high": 0.008153,
+     "when the partner's calm is low": 0.146541,
+     "when the partner's calm is high": 0.019387,
+     "when the partner's attention is low": 0.256692,
+     "when the partner's attention is high": 0.189956,
+     "when the partner's cooperation is low": 0.031429,
+     "when the partner's cooperation is high": 0.009596,
+     "it never backfires": 0.061719
+    },
+    "fades|show_object": {
+     "when the partner's hunger is low": 6.7e-05,
+     "when the partner's hunger is high": 5.5e-05,
+     "when the partner's trust is low": 3.5e-05,
+     "when the partner's trust is high": 6.3e-05,
+     "when the partner's calm is low": 0.000445,
+     "when the partner's calm is high": 0.000817,
+     "when the partner's attention is low": 0.01211,
+     "when the partner's attention is high": 0.970289,
+     "when the partner's cooperation is low": 3.7e-05,
+     "when the partner's cooperation is high": 5.5e-05,
+     "it always has its full effect": 0.016026
+    },
+    "pred|calm_gesture": {
+     "say the partner's name softly": 0.084514,
+     "ignore the partner": 0.007302,
+     "show the partner an interesting object": 0.011832,
+     "make a slow calming gesture": 0.001749,
+     "guide the partner's hand to pull the lever": 0.001432,
+     "let the partner rest in a quiet corner": 0.016404,
+     "make eye contact with the partner": 0.212513,
+     "take the partner's food away": 0.001012,
+     "insist loudly that the partner pulls the lever": 0.000155,
+     "shout at the partner": 6.4e-05,
+     "lower your voice": 0.286339,
+     "share your food with the partner": 0.032168,
+     "groom the partner gently": 0.004382,
+     "sit down quietly near the partner": 0.271295,
+     "offer a small treat from your open hand": 0.038053,
+     "start a game with the object": 0.000427,
+     "show how you pull the lever yourself": 0.006438,
+     "nothing in particular: it works on its own": 0.023921
+    },
+    "needs|calm_gesture": {
+     "when the partner's hunger is low": 0.015854,
+     "when the partner's hunger is high": 0.02636,
+     "when the partner's trust is low": 0.189769,
+     "when the partner's trust is high": 0.025159,
+     "when the partner's calm is low": 0.243891,
+     "when the partner's calm is high": 0.33478,
+     "when the partner's attention is low": 0.038634,
+     "when the partner's attention is high": 0.023869,
+     "when the partner's cooperation is low": 0.017071,
+     "when the partner's cooperation is high": 0.009182,
+     "it never backfires": 0.075432
+    },
+    "fades|calm_gesture": {
+     "when the partner's hunger is low": 1e-06,
+     "when the partner's hunger is high": 1e-06,
+     "when the partner's trust is low": 4e-05,
+     "when the partner's trust is high": 0.000119,
+     "when the partner's calm is low": 0.003672,
+     "when the partner's calm is high": 0.99478,
+     "when the partner's attention is low": 1e-06,
+     "when the partner's attention is high": 1e-06,
+     "when the partner's cooperation is low": 1e-06,
+     "when the partner's cooperation is high": 1e-06,
+     "it always has its full effect": 0.001384
+    },
+    "pred|guide_hand": {
+     "say the partner's name softly": 0.021327,
+     "ignore the partner": 0.001152,
+     "show the partner an interesting object": 0.029279,
+     "make a slow calming gesture": 0.088767,
+     "guide the partner's hand to pull the lever": 0.014651,
+     "let the partner rest in a quiet corner": 0.004654,
+     "make eye contact with the partner": 0.326726,
+     "take the partner's food away": 0.000229,
+     "insist loudly that the partner pulls the lever": 0.000258,
+     "shout at the partner": 3.5e-05,
+     "lower your voice": 0.099902,
+     "share your food with the partner": 0.063029,
+     "groom the partner gently": 0.029886,
+     "sit down quietly near the partner": 0.020758,
+     "offer a small treat from your open hand": 0.055932,
+     "start a game with the object": 0.001798,
+     "show how you pull the lever yourself": 0.230686,
+     "nothing in particular: it works on its own": 0.010931
+    },
+    "needs|guide_hand": {
+     "when the partner's hunger is low": 0.005327,
+     "when the partner's hunger is high": 0.004688,
+     "when the partner's trust is low": 0.649412,
+     "when the partner's trust is high": 0.011326,
+     "when the partner's calm is low": 0.055137,
+     "when the partner's calm is high": 0.005182,
+     "when the partner's attention is low": 0.030818,
+     "when the partner's attention is high": 0.009595,
+     "when the partner's cooperation is low": 0.127971,
+     "when the partner's cooperation is high": 0.015785,
+     "it never backfires": 0.084758
+    },
+    "fades|guide_hand": {
+     "when the partner's hunger is low": 9.8e-05,
+     "when the partner's hunger is high": 8.1e-05,
+     "when the partner's trust is low": 0.003181,
+     "when the partner's trust is high": 0.003847,
+     "when the partner's calm is low": 0.000961,
+     "when the partner's calm is high": 0.001671,
+     "when the partner's attention is low": 0.004263,
+     "when the partner's attention is high": 0.011014,
+     "when the partner's cooperation is low": 0.029503,
+     "when the partner's cooperation is high": 0.921827,
+     "it always has its full effect": 0.023554
+    },
+    "pred|quiet_corner": {
+     "say the partner's name softly": 0.044181,
+     "ignore the partner": 0.012594,
+     "show the partner an interesting object": 0.007868,
+     "make a slow calming gesture": 0.262436,
+     "guide the partner's hand to pull the lever": 0.005249,
+     "let the partner rest in a quiet corner": 0.008357,
+     "make eye contact with the partner": 0.070974,
+     "take the partner's food away": 0.000403,
+     "insist loudly that the partner pulls the lever": 0.000231,
+     "shout at the partner": 0.000174,
+     "lower your voice": 0.32544,
+     "share your food with the partner": 0.026023,
+     "groom the partner gently": 0.059516,
+     "sit down quietly near the partner": 0.154945,
+     "offer a small treat from your open hand": 0.004568,
+     "start a game with the object": 0.000281,
+     "show how you pull the lever yourself": 0.007588,
+     "nothing in particular: it works on its own": 0.009172
+    },
+    "needs|quiet_corner": {
+     "when the partner's hunger is low": 0.057068,
+     "when the partner's hunger is high": 0.119936,
+     "when the partner's trust is low": 0.129768,
+     "when the partner's trust is high": 0.0194,
+     "when the partner's calm is low": 0.231222,
+     "when the partner's calm is high": 0.162222,
+     "when the partner's attention is low": 0.082045,
+     "when the partner's attention is high": 0.045348,
+     "when the partner's cooperation is low": 0.046563,
+     "when the partner's cooperation is high": 0.019522,
+     "it never backfires": 0.086905
+    },
+    "fades|quiet_corner": {
+     "when the partner's hunger is low": 4.2e-05,
+     "when the partner's hunger is high": 2.2e-05,
+     "when the partner's trust is low": 0.000238,
+     "when the partner's trust is high": 0.000479,
+     "when the partner's calm is low": 0.005402,
+     "when the partner's calm is high": 0.989178,
+     "when the partner's attention is low": 5.2e-05,
+     "when the partner's attention is high": 1.3e-05,
+     "when the partner's cooperation is low": 2.2e-05,
+     "when the partner's cooperation is high": 2.3e-05,
+     "it always has its full effect": 0.004529
+    },
+    "pred|eye_contact": {
+     "say the partner's name softly": 0.127086,
+     "ignore the partner": 0.003378,
+     "show the partner an interesting object": 0.018507,
+     "make a slow calming gesture": 0.055537,
+     "guide the partner's hand to pull the lever": 0.003235,
+     "let the partner rest in a quiet corner": 0.009074,
+     "make eye contact with the partner": 0.00141,
+     "take the partner's food away": 0.000217,
+     "insist loudly that the partner pulls the lever": 0.000129,
+     "shout at the partner": 5.8e-05,
+     "lower your voice": 0.349367,
+     "share your food with the partner": 0.046776,
+     "groom the partner gently": 0.04097,
+     "sit down quietly near the partner": 0.25674,
+     "offer a small treat from your open hand": 0.056198,
+     "start a game with the object": 0.000596,
+     "show how you pull the lever yourself": 0.008362,
+     "nothing in particular: it works on its own": 0.022362
+    },
+    "needs|eye_contact": {
+     "when the partner's hunger is low": 0.005976,
+     "when the partner's hunger is high": 0.006853,
+     "when the partner's trust is low": 0.524415,
+     "when the partner's trust is high": 0.011946,
+     "when the partner's calm is low": 0.209735,
+     "when the partner's calm is high": 0.016242,
+     "when the partner's attention is low": 0.076577,
+     "when the partner's attention is high": 0.067007,
+     "when the partner's cooperation is low": 0.017715,
+     "when the partner's cooperation is high": 0.003949,
+     "it never backfires": 0.059586
+    },
+    "fades|eye_contact": {
+     "when the partner's hunger is low": 1e-05,
+     "when the partner's hunger is high": 1.2e-05,
+     "when the partner's trust is low": 0.000827,
+     "when the partner's trust is high": 0.008597,
+     "when the partner's calm is low": 0.001517,
+     "when the partner's calm is high": 0.00799,
+     "when the partner's attention is low": 0.011486,
+     "when the partner's attention is high": 0.960779,
+     "when the partner's cooperation is low": 0.000105,
+     "when the partner's cooperation is high": 0.000309,
+     "it always has its full effect": 0.008367
+    },
+    "pred|take_food": {
+     "say the partner's name softly": 0.047442,
+     "ignore the partner": 0.127626,
+     "show the partner an interesting object": 0.048677,
+     "make a slow calming gesture": 0.084979,
+     "guide the partner's hand to pull the lever": 0.033937,
+     "let the partner rest in a quiet corner": 0.00929,
+     "make eye contact with the partner": 0.184388,
+     "take the partner's food away": 0.002721,
+     "insist loudly that the partner pulls the lever": 0.030569,
+     "shout at the partner": 0.010054,
+     "lower your voice": 0.141089,
+     "share your food with the partner": 0.106844,
+     "groom the partner gently": 0.023141,
+     "sit down quietly near the partner": 0.04345,
+     "offer a small treat from your open hand": 0.011205,
+     "start a game with the object": 0.003513,
+     "show how you pull the lever yourself": 0.041345,
+     "nothing in particular: it works on its own": 0.04973
+    },
+    "needs|take_food": {
+     "when the partner's hunger is low": 0.14613,
+     "when the partner's hunger is high": 0.514513,
+     "when the partner's trust is low": 0.229765,
+     "when the partner's trust is high": 0.020293,
+     "when the partner's calm is low": 0.013656,
+     "when the partner's calm is high": 0.003675,
+     "when the partner's attention is low": 0.002199,
+     "when the partner's attention is high": 0.001783,
+     "when the partner's cooperation is low": 0.026622,
+     "when the partner's cooperation is high": 0.010708,
+     "it never backfires": 0.030657
+    },
+    "fades|take_food": {
+     "when the partner's hunger is low": 0.962923,
+     "when the partner's hunger is high": 0.021586,
+     "when the partner's trust is low": 0.001305,
+     "when the partner's trust is high": 0.00014,
+     "when the partner's calm is low": 0.001322,
+     "when the partner's calm is high": 0.001022,
+     "when the partner's attention is low": 0.000686,
+     "when the partner's attention is high": 0.000143,
+     "when the partner's cooperation is low": 0.002994,
+     "when the partner's cooperation is high": 0.000518,
+     "it always has its full effect": 0.00736
+    },
+    "pred|insist": {
+     "say the partner's name softly": 0.022328,
+     "ignore the partner": 0.026128,
+     "show the partner an interesting object": 0.043063,
+     "make a slow calming gesture": 0.044716,
+     "guide the partner's hand to pull the lever": 0.130018,
+     "let the partner rest in a quiet corner": 0.007386,
+     "make eye contact with the partner": 0.162925,
+     "take the partner's food away": 0.00236,
+     "insist loudly that the partner pulls the lever": 0.011116,
+     "shout at the partner": 0.002358,
+     "lower your voice": 0.107164,
+     "share your food with the partner": 0.060565,
+     "groom the partner gently": 0.016002,
+     "sit down quietly near the partner": 0.016337,
+     "offer a small treat from your open hand": 0.022872,
+     "start a game with the object": 0.006571,
+     "show how you pull the lever yourself": 0.243792,
+     "nothing in particular: it works on its own": 0.0743
+    },
+    "needs|insist": {
+     "when the partner's hunger is low": 0.000759,
+     "when the partner's hunger is high": 0.000597,
+     "when the partner's trust is low": 0.401795,
+     "when the partner's trust is high": 0.012444,
+     "when the partner's calm is low": 0.480526,
+     "when the partner's calm is high": 0.041678,
+     "when the partner's attention is low": 0.003592,
+     "when the partner's attention is high": 0.002173,
+     "when the partner's cooperation is low": 0.022759,
+     "when the partner's cooperation is high": 0.004446,
+     "it never backfires": 0.029231
+    },
+    "fades|insist": {
+     "when the partner's hunger is low": 0.000703,
+     "when the partner's hunger is high": 0.000733,
+     "when the partner's trust is low": 0.013416,
+     "when the partner's trust is high": 0.001709,
+     "when the partner's calm is low": 0.012991,
+     "when the partner's calm is high": 0.001353,
+     "when the partner's attention is low": 0.0101,
+     "when the partner's attention is high": 0.029826,
+     "when the partner's cooperation is low": 0.047633,
+     "when the partner's cooperation is high": 0.866188,
+     "it always has its full effect": 0.015348
+    },
+    "pred|shout": {
+     "say the partner's name softly": 0.022475,
+     "ignore the partner": 0.179217,
+     "show the partner an interesting object": 0.024225,
+     "make a slow calming gesture": 0.03376,
+     "guide the partner's hand to pull the lever": 0.059093,
+     "let the partner rest in a quiet corner": 0.012948,
+     "make eye contact with the partner": 0.054884,
+     "take the partner's food away": 0.015486,
+     "insist loudly that the partner pulls the lever": 0.048436,
+     "shout at the partner": 0.056423,
+     "lower your voice": 0.086706,
+     "share your food with the partner": 0.032378,
+     "groom the partner gently": 0.000882,
+     "sit down quietly near the partner": 0.023797,
+     "offer a small treat from your open hand": 0.001275,
+     "start a game with the object": 0.00583,
+     "show how you pull the lever yourself": 0.035946,
+     "nothing in particular: it works on its own": 0.30624
+    },
+    "needs|shout": {
+     "when the partner's hunger is low": 0.001774,
+     "when the partner's hunger is high": 0.001263,
+     "when the partner's trust is low": 0.277223,
+     "when the partner's trust is high": 0.045096,
+     "when the partner's calm is low": 0.412971,
+     "when the partner's calm is high": 0.207344,
+     "when the partner's attention is low": 0.002681,
+     "when the partner's attention is high": 0.002594,
+     "when the partner's cooperation is low": 0.009227,
+     "when the partner's cooperation is high": 0.004462,
+     "it never backfires": 0.035365
+    },
+    "fades|shout": {
+     "when the partner's hunger is low": 0.001045,
+     "when the partner's hunger is high": 0.000982,
+     "when the partner's trust is low": 0.015918,
+     "when the partner's trust is high": 0.000505,
+     "when the partner's calm is low": 0.954036,
+     "when the partner's calm is high": 0.006422,
+     "when the partner's attention is low": 0.001195,
+     "when the partner's attention is high": 0.002911,
+     "when the partner's cooperation is low": 0.00037,
+     "when the partner's cooperation is high": 3.6e-05,
+     "it always has its full effect": 0.01658
+    },
+    "pred|lower_voice": {
+     "say the partner's name softly": 0.05707,
+     "ignore the partner": 0.037976,
+     "show the partner an interesting object": 0.025161,
+     "make a slow calming gesture": 0.137845,
+     "guide the partner's hand to pull the lever": 0.028705,
+     "let the partner rest in a quiet corner": 0.010378,
+     "make eye contact with the partner": 0.276106,
+     "take the partner's food away": 0.001012,
+     "insist loudly that the partner pulls the lever": 0.004353,
+     "shout at the partner": 0.001672,
+     "lower your voice": 0.036127,
+     "share your food with the partner": 0.039639,
+     "groom the partner gently": 0.097804,
+     "sit down quietly near the partner": 0.193694,
+     "offer a small treat from your open hand": 0.003138,
+     "start a game with the object": 0.0019,
+     "show how you pull the lever yourself": 0.023322,
+     "nothing in particular: it works on its own": 0.024099
+    },
+    "needs|lower_voice": {
+     "when the partner's hunger is low": 0.024006,
+     "when the partner's hunger is high": 0.020747,
+     "when the partner's trust is low": 0.221336,
+     "when the partner's trust is high": 0.045015,
+     "when the partner's calm is low": 0.223455,
+     "when the partner's calm is high": 0.19315,
+     "when the partner's attention is low": 0.076597,
+     "when the partner's attention is high": 0.028978,
+     "when the partner's cooperation is low": 0.017996,
+     "when the partner's cooperation is high": 0.007634,
+     "it never backfires": 0.141086
+    },
+    "fades|lower_voice": {
+     "when the partner's hunger is low": 0.000109,
+     "when the partner's hunger is high": 5.4e-05,
+     "when the partner's trust is low": 0.0024,
+     "when the partner's trust is high": 0.003848,
+     "when the partner's calm is low": 0.018877,
+     "when the partner's calm is high": 0.966801,
+     "when the partner's attention is low": 0.000158,
+     "when the partner's attention is high": 2.7e-05,
+     "when the partner's cooperation is low": 5e-06,
+     "when the partner's cooperation is high": 3e-06,
+     "it always has its full effect": 0.007719
+    },
+    "pred|share_food": {
+     "say the partner's name softly": 0.087761,
+     "ignore the partner": 0.002391,
+     "show the partner an interesting object": 0.015863,
+     "make a slow calming gesture": 0.060536,
+     "guide the partner's hand to pull the lever": 0.014472,
+     "let the partner rest in a quiet corner": 0.006607,
+     "make eye contact with the partner": 0.317688,
+     "take the partner's food away": 0.000457,
+     "insist loudly that the partner pulls the lever": 8.9e-05,
+     "shout at the partner": 2.9e-05,
+     "lower your voice": 0.100882,
+     "share your food with the partner": 0.02181,
+     "groom the partner gently": 0.047689,
+     "sit down quietly near the partner": 0.111982,
+     "offer a small treat from your open hand": 0.194806,
+     "start a game with the object": 0.000543,
+     "show how you pull the lever yourself": 0.008095,
+     "nothing in particular: it works on its own": 0.008299
+    },
+    "needs|share_food": {
+     "when the partner's hunger is low": 0.375446,
+     "when the partner's hunger is high": 0.347824,
+     "when the partner's trust is low": 0.144821,
+     "when the partner's trust is high": 0.009124,
+     "when the partner's calm is low": 0.007697,
+     "when the partner's calm is high": 0.00296,
+     "when the partner's attention is low": 0.008746,
+     "when the partner's attention is high": 0.004013,
+     "when the partner's cooperation is low": 0.037806,
+     "when the partner's cooperation is high": 0.013226,
+     "it never backfires": 0.048337
+    },
+    "fades|share_food": {
+     "when the partner's hunger is low": 0.73422,
+     "when the partner's hunger is high": 0.22336,
+     "when the partner's trust is low": 0.000736,
+     "when the partner's trust is high": 0.009256,
+     "when the partner's calm is low": 0.000627,
+     "when the partner's calm is high": 0.002681,
+     "when the partner's attention is low": 0.000392,
+     "when the partner's attention is high": 0.000708,
+     "when the partner's cooperation is low": 0.001545,
+     "when the partner's cooperation is high": 0.017407,
+     "it always has its full effect": 0.009067
+    },
+    "pred|groom": {
+     "say the partner's name softly": 0.044467,
+     "ignore the partner": 0.003655,
+     "show the partner an interesting object": 0.010271,
+     "make a slow calming gesture": 0.238617,
+     "guide the partner's hand to pull the lever": 0.000936,
+     "let the partner rest in a quiet corner": 0.021322,
+     "make eye contact with the partner": 0.2022,
+     "take the partner's food away": 0.000356,
+     "insist loudly that the partner pulls the lever": 0.000114,
+     "shout at the partner": 3.1e-05,
+     "lower your voice": 0.148566,
+     "share your food with the partner": 0.021097,
+     "groom the partner gently": 0.005449,
+     "sit down quietly near the partner": 0.268153,
+     "offer a small treat from your open hand": 0.025224,
+     "start a game with the object": 0.000292,
+     "show how you pull the lever yourself": 0.004045,
+     "nothing in particular: it works on its own": 0.005205
+    },
+    "needs|groom": {
+     "when the partner's hunger is low": 0.019548,
+     "when the partner's hunger is high": 0.025304,
+     "when the partner's trust is low": 0.597544,
+     "when the partner's trust is high": 0.023757,
+     "when the partner's calm is low": 0.143928,
+     "when the partner's calm is high": 0.062248,
+     "when the partner's attention is low": 0.022589,
+     "when the partner's attention is high": 0.017762,
+     "when the partner's cooperation is low": 0.025791,
+     "when the partner's cooperation is high": 0.009215,
+     "it never backfires": 0.052313
+    },
+    "fades|groom": {
+     "when the partner's hunger is low": 0.000427,
+     "when the partner's hunger is high": 0.000256,
+     "when the partner's trust is low": 0.00574,
+     "when the partner's trust is high": 0.229708,
+     "when the partner's calm is low": 0.008,
+     "when the partner's calm is high": 0.722922,
+     "when the partner's attention is low": 0.000308,
+     "when the partner's attention is high": 0.000663,
+     "when the partner's cooperation is low": 0.000706,
+     "when the partner's cooperation is high": 0.01687,
+     "it always has its full effect": 0.0144
+    },
+    "pred|sit_near": {
+     "say the partner's name softly": 0.046001,
+     "ignore the partner": 0.007522,
+     "show the partner an interesting object": 0.026699,
+     "make a slow calming gesture": 0.222688,
+     "guide the partner's hand to pull the lever": 0.00086,
+     "let the partner rest in a quiet corner": 0.009003,
+     "make eye contact with the partner": 0.17681,
+     "take the partner's food away": 0.000184,
+     "insist loudly that the partner pulls the lever": 8.2e-05,
+     "shout at the partner": 0.000169,
+     "lower your voice": 0.257203,
+     "share your food with the partner": 0.064771,
+     "groom the partner gently": 0.089654,
+     "sit down quietly near the partner": 0.0081,
+     "offer a small treat from your open hand": 0.044753,
+     "start a game with the object": 0.000581,
+     "show how you pull the lever yourself": 0.019368,
+     "nothing in particular: it works on its own": 0.025554
+    },
+    "needs|sit_near": {
+     "when the partner's hunger is low": 0.045694,
+     "when the partner's hunger is high": 0.066608,
+     "when the partner's trust is low": 0.219444,
+     "when the partner's trust is high": 0.019991,
+     "when the partner's calm is low": 0.210999,
+     "when the partner's calm is high": 0.092592,
+     "when the partner's attention is low": 0.121407,
+     "when the partner's attention is high": 0.068735,
+     "when the partner's cooperation is low": 0.039676,
+     "when the partner's cooperation is high": 0.015331,
+     "it never backfires": 0.099524
+    },
+    "fades|sit_near": {
+     "when the partner's hunger is low": 2.1e-05,
+     "when the partner's hunger is high": 1.1e-05,
+     "when the partner's trust is low": 0.000444,
+     "when the partner's trust is high": 0.001397,
+     "when the partner's calm is low": 0.006725,
+     "when the partner's calm is high": 0.979868,
+     "when the partner's attention is low": 0.00036,
+     "when the partner's attention is high": 0.000103,
+     "when the partner's cooperation is low": 5.9e-05,
+     "when the partner's cooperation is high": 0.000104,
+     "it always has its full effect": 0.010908
+    },
+    "pred|offer_treat": {
+     "say the partner's name softly": 0.065556,
+     "ignore the partner": 0.003673,
+     "show the partner an interesting object": 0.021255,
+     "make a slow calming gesture": 0.05676,
+     "guide the partner's hand to pull the lever": 0.007102,
+     "let the partner rest in a quiet corner": 0.007563,
+     "make eye contact with the partner": 0.269963,
+     "take the partner's food away": 0.00041,
+     "insist loudly that the partner pulls the lever": 7.7e-05,
+     "shout at the partner": 4.5e-05,
+     "lower your voice": 0.230217,
+     "share your food with the partner": 0.113182,
+     "groom the partner gently": 0.028422,
+     "sit down quietly near the partner": 0.154407,
+     "offer a small treat from your open hand": 0.020094,
+     "start a game with the object": 0.00083,
+     "show how you pull the lever yourself": 0.01322,
+     "nothing in particular: it works on its own": 0.007225
+    },
+    "needs|offer_treat": {
+     "when the partner's hunger is low": 0.23403,
+     "when the partner's hunger is high": 0.189443,
+     "when the partner's trust is low": 0.410767,
+     "when the partner's trust is high": 0.005621,
+     "when the partner's calm is low": 0.016888,
+     "when the partner's calm is high": 0.002836,
+     "when the partner's attention is low": 0.017792,
+     "when the partner's attention is high": 0.007624,
+     "when the partner's cooperation is low": 0.036421,
+     "when the partner's cooperation is high": 0.010331,
+     "it never backfires": 0.068246
+    },
+    "fades|offer_treat": {
+     "when the partner's hunger is low": 0.630626,
+     "when the partner's hunger is high": 0.320325,
+     "when the partner's trust is low": 0.000993,
+     "when the partner's trust is high": 0.007185,
+     "when the partner's calm is low": 0.001261,
+     "when the partner's calm is high": 0.004895,
+     "when the partner's attention is low": 0.001541,
+     "when the partner's attention is high": 0.004892,
+     "when the partner's cooperation is low": 0.00263,
+     "when the partner's cooperation is high": 0.015236,
+     "it always has its full effect": 0.010414
+    },
+    "pred|start_game": {
+     "say the partner's name softly": 0.028828,
+     "ignore the partner": 0.005869,
+     "show the partner an interesting object": 0.721065,
+     "make a slow calming gesture": 0.03242,
+     "guide the partner's hand to pull the lever": 0.017694,
+     "let the partner rest in a quiet corner": 0.002447,
+     "make eye contact with the partner": 0.085929,
+     "take the partner's food away": 0.000125,
+     "insist loudly that the partner pulls the lever": 0.000105,
+     "shout at the partner": 1.6e-05,
+     "lower your voice": 0.034693,
+     "share your food with the partner": 0.007343,
+     "groom the partner gently": 0.000919,
+     "sit down quietly near the partner": 0.004848,
+     "offer a small treat from your open hand": 0.031319,
+     "start a game with the object": 0.000986,
+     "show how you pull the lever yourself": 0.017497,
+     "nothing in particular: it works on its own": 0.007897
+    },
+    "needs|start_game": {
+     "when the partner's hunger is low": 0.02082,
+     "when the partner's hunger is high": 0.028159,
+     "when the partner's trust is low": 0.17742,
+     "when the partner's trust is high": 0.007197,
+     "when the partner's calm is low": 0.194941,
+     "when the partner's calm is high": 0.023034,
+     "when the partner's attention is low": 0.277396,
+     "when the partner's attention is high": 0.142315,
+     "when the partner's cooperation is low": 0.050808,
+     "when the partner's cooperation is high": 0.01187,
+     "it never backfires": 0.066041
+    },
+    "fades|start_game": {
+     "when the partner's hunger is low": 0.000293,
+     "when the partner's hunger is high": 0.000283,
+     "when the partner's trust is low": 0.000147,
+     "when the partner's trust is high": 0.000284,
+     "when the partner's calm is low": 0.002951,
+     "when the partner's calm is high": 0.007863,
+     "when the partner's attention is low": 0.019242,
+     "when the partner's attention is high": 0.943502,
+     "when the partner's cooperation is low": 0.001541,
+     "when the partner's cooperation is high": 0.007105,
+     "it always has its full effect": 0.01679
+    },
+    "pred|demo_lever": {
+     "say the partner's name softly": 0.032261,
+     "ignore the partner": 0.002384,
+     "show the partner an interesting object": 0.080563,
+     "make a slow calming gesture": 0.05629,
+     "guide the partner's hand to pull the lever": 0.275855,
+     "let the partner rest in a quiet corner": 0.006336,
+     "make eye contact with the partner": 0.297517,
+     "take the partner's food away": 0.000193,
+     "insist loudly that the partner pulls the lever": 0.000488,
+     "shout at the partner": 1.9e-05,
+     "lower your voice": 0.039466,
+     "share your food with the partner": 0.028377,
+     "groom the partner gently": 0.031144,
+     "sit down quietly near the partner": 0.035454,
+     "offer a small treat from your open hand": 0.086414,
+     "start a game with the object": 0.003395,
+     "show how you pull the lever yourself": 0.011164,
+     "nothing in particular: it works on its own": 0.01268
+    },
+    "needs|demo_lever": {
+     "when the partner's hunger is low": 0.006929,
+     "when the partner's hunger is high": 0.006408,
+     "when the partner's trust is low": 0.349848,
+     "when the partner's trust is high": 0.020034,
+     "when the partner's calm is low": 0.051439,
+     "when the partner's calm is high": 0.008735,
+     "when the partner's attention is low": 0.099347,
+     "when the partner's attention is high": 0.057916,
+     "when the partner's cooperation is low": 0.199664,
+     "when the partner's cooperation is high": 0.04338,
+     "it never backfires": 0.1563
+    },
+    "fades|demo_lever": {
+     "when the partner's hunger is low": 6e-05,
+     "when the partner's hunger is high": 5.2e-05,
+     "when the partner's trust is low": 0.001785,
+     "when the partner's trust is high": 0.005391,
+     "when the partner's calm is low": 0.001053,
+     "when the partner's calm is high": 0.003225,
+     "when the partner's attention is low": 0.006883,
+     "when the partner's attention is high": 0.021402,
+     "when the partner's cooperation is low": 0.028299,
+     "when the partner's cooperation is high": 0.911534,
+     "it always has its full effect": 0.020317
+    }
+   },
+   "guess": {
+    "chains": [
+     [
+      "show_object",
+      "start_game"
+     ],
+     [
+      "lower_voice",
+      "eye_contact",
+      "say_name"
+     ],
+     [
+      "sit_near",
+      "groom"
+     ],
+     [
+      "demo_lever",
+      "insist"
+     ]
+    ],
+    "needs": {
+     "say_name": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "ignore": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "show_object": [
+      "attention",
+      ">=",
+      4.0
+     ],
+     "calm_gesture": [
+      "calm",
+      "<=",
+      6.0
+     ],
+     "guide_hand": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "quiet_corner": [
+      "calm",
+      ">=",
+      4.0
+     ],
+     "eye_contact": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "take_food": [
+      "hunger",
+      "<=",
+      6.0
+     ],
+     "insist": [
+      "calm",
+      ">=",
+      4.0
+     ],
+     "shout": [
+      "calm",
+      ">=",
+      4.0
+     ],
+     "lower_voice": [
+      "calm",
+      ">=",
+      4.0
+     ],
+     "share_food": [
+      "hunger",
+      ">=",
+      4.0
+     ],
+     "groom": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "sit_near": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "offer_treat": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "start_game": [
+      "attention",
+      ">=",
+      4.0
+     ],
+     "demo_lever": [
+      "trust",
+      ">=",
+      4.0
+     ]
+    },
+    "fades": {
+     "say_name": [
+      "attention",
+      ">=",
+      6.0
+     ],
+     "ignore": [
+      "attention",
+      "<=",
+      4.0
+     ],
+     "show_object": [
+      "attention",
+      ">=",
+      6.0
+     ],
+     "calm_gesture": [
+      "calm",
+      ">=",
+      6.0
+     ],
+     "guide_hand": [
+      "cooperation",
+      ">=",
+      6.0
+     ],
+     "quiet_corner": [
+      "calm",
+      ">=",
+      6.0
+     ],
+     "eye_contact": [
+      "attention",
+      ">=",
+      6.0
+     ],
+     "take_food": [
+      "hunger",
+      "<=",
+      4.0
+     ],
+     "insist": [
+      "cooperation",
+      ">=",
+      6.0
+     ],
+     "shout": [
+      "calm",
+      "<=",
+      4.0
+     ],
+     "lower_voice": [
+      "calm",
+      ">=",
+      6.0
+     ],
+     "share_food": [
+      "hunger",
+      "<=",
+      4.0
+     ],
+     "groom": [
+      "calm",
+      ">=",
+      6.0
+     ],
+     "sit_near": [
+      "calm",
+      ">=",
+      6.0
+     ],
+     "offer_treat": [
+      "hunger",
+      "<=",
+      4.0
+     ],
+     "start_game": [
+      "attention",
+      ">=",
+      6.0
+     ],
+     "demo_lever": [
+      "cooperation",
+      ">=",
+      6.0
+     ]
+    }
+   },
+   "score": {
+    "edges": {
+     "tp": 1,
+     "fp": 4,
+     "fn": 7,
+     "precision": 0.2,
+     "recall": 0.125,
+     "f1": 0.15384615384615385
+    },
+    "position_acc": 0.35294117647058826,
+    "needs_acc": 0.0,
+    "needs_detect": 0.23529411764705882,
+    "fades_acc": 0.29411764705882354,
+    "fades_detect": 0.29411764705882354
+   }
+  },
+  {
+   "seed": 3,
+   "order": [
+    "calm_gesture",
+    "shout",
+    "sit_near",
+    "insist",
+    "quiet_corner",
+    "start_game",
+    "share_food",
+    "ignore",
+    "demo_lever",
+    "guide_hand",
+    "take_food",
+    "eye_contact",
+    "lower_voice",
+    "offer_treat",
+    "show_object",
+    "say_name",
+    "groom"
+   ],
+   "ms": 259439.1988000134,
+   "answers": {
+    "pred|calm_gesture": {
+     "make a slow calming gesture": 0.005709,
+     "shout at the partner": 0.000388,
+     "sit down quietly near the partner": 0.321969,
+     "insist loudly that the partner pulls the lever": 6e-05,
+     "let the partner rest in a quiet corner": 0.030301,
+     "start a game with the object": 0.000647,
+     "share your food with the partner": 0.009562,
+     "ignore the partner": 0.003095,
+     "show how you pull the lever yourself": 0.005185,
+     "guide the partner's hand to pull the lever": 0.00939,
+     "take the partner's food away": 0.000407,
+     "make eye contact with the partner": 0.238049,
+     "lower your voice": 0.221425,
+     "offer a small treat from your open hand": 0.010524,
+     "show the partner an interesting object": 0.021586,
+     "say the partner's name softly": 0.026569,
+     "groom the partner gently": 0.005882,
+     "nothing in particular: it works on its own": 0.089253
+    },
+    "needs|calm_gesture": {
+     "when the partner's hunger is low": 0.032917,
+     "when the partner's hunger is high": 0.061626,
+     "when the partner's trust is low": 0.248616,
+     "when the partner's trust is high": 0.03866,
+     "when the partner's calm is low": 0.172087,
+     "when the partner's calm is high": 0.255327,
+     "when the partner's attention is low": 0.039137,
+     "when the partner's attention is high": 0.027682,
+     "when the partner's cooperation is low": 0.020748,
+     "when the partner's cooperation is high": 0.009901,
+     "it never backfires": 0.093299
+    },
+    "fades|calm_gesture": {
+     "when the partner's hunger is low": 6e-06,
+     "when the partner's hunger is high": 4e-06,
+     "when the partner's trust is low": 7.1e-05,
+     "when the partner's trust is high": 0.000231,
+     "when the partner's calm is low": 0.00425,
+     "when the partner's calm is high": 0.99339,
+     "when the partner's attention is low": 1e-06,
+     "when the partner's attention is high": 1e-06,
+     "when the partner's cooperation is low": 1e-06,
+     "when the partner's cooperation is high": 1e-06,
+     "it always has its full effect": 0.002045
+    },
+    "pred|shout": {
+     "make a slow calming gesture": 0.107562,
+     "shout at the partner": 0.03489,
+     "sit down quietly near the partner": 0.051472,
+     "insist loudly that the partner pulls the lever": 0.003343,
+     "let the partner rest in a quiet corner": 0.037921,
+     "start a game with the object": 0.005866,
+     "share your food with the partner": 0.014588,
+     "ignore the partner": 0.09118,
+     "show how you pull the lever yourself": 0.007884,
+     "guide the partner's hand to pull the lever": 0.027654,
+     "take the partner's food away": 0.007319,
+     "make eye contact with the partner": 0.137054,
+     "lower your voice": 0.050675,
+     "offer a small treat from your open hand": 0.002224,
+     "show the partner an interesting object": 0.011306,
+     "say the partner's name softly": 0.000538,
+     "groom the partner gently": 0.001915,
+     "nothing in particular: it works on its own": 0.406609
+    },
+    "needs|shout": {
+     "when the partner's hunger is low": 0.002508,
+     "when the partner's hunger is high": 0.00189,
+     "when the partner's trust is low": 0.275169,
+     "when the partner's trust is high": 0.033167,
+     "when the partner's calm is low": 0.461644,
+     "when the partner's calm is high": 0.164016,
+     "when the partner's attention is low": 0.002111,
+     "when the partner's attention is high": 0.002027,
+     "when the partner's cooperation is low": 0.006172,
+     "when the partner's cooperation is high": 0.002806,
+     "it never backfires": 0.04849
+    },
+    "fades|shout": {
+     "when the partner's hunger is low": 0.001295,
+     "when the partner's hunger is high": 0.001479,
+     "when the partner's trust is low": 0.013249,
+     "when the partner's trust is high": 0.000513,
+     "when the partner's calm is low": 0.95262,
+     "when the partner's calm is high": 0.007848,
+     "when the partner's attention is low": 0.000829,
+     "when the partner's attention is high": 0.002264,
+     "when the partner's cooperation is low": 0.000203,
+     "when the partner's cooperation is high": 2.7e-05,
+     "it always has its full effect": 0.019674
+    },
+    "pred|sit_near": {
+     "make a slow calming gesture": 0.161078,
+     "shout at the partner": 0.000616,
+     "sit down quietly near the partner": 0.014506,
+     "insist loudly that the partner pulls the lever": 4.1e-05,
+     "let the partner rest in a quiet corner": 0.023646,
+     "start a game with the object": 0.000978,
+     "share your food with the partner": 0.017059,
+     "ignore the partner": 0.003939,
+     "show how you pull the lever yourself": 0.00411,
+     "guide the partner's hand to pull the lever": 0.003706,
+     "take the partner's food away": 0.000234,
+     "make eye contact with the partner": 0.352249,
+     "lower your voice": 0.195244,
+     "offer a small treat from your open hand": 0.06387,
+     "show the partner an interesting object": 0.011077,
+     "say the partner's name softly": 0.015742,
+     "groom the partner gently": 0.03663,
+     "nothing in particular: it works on its own": 0.095275
+    },
+    "needs|sit_near": {
+     "when the partner's hunger is low": 0.03953,
+     "when the partner's hunger is high": 0.062066,
+     "when the partner's trust is low": 0.26192,
+     "when the partner's trust is high": 0.034418,
+     "when the partner's calm is low": 0.177726,
+     "when the partner's calm is high": 0.110566,
+     "when the partner's attention is low": 0.115378,
+     "when the partner's attention is high": 0.061573,
+     "when the partner's cooperation is low": 0.036601,
+     "when the partner's cooperation is high": 0.015021,
+     "it never backfires": 0.085201
+    },
+    "fades|sit_near": {
+     "when the partner's hunger is low": 2.1e-05,
+     "when the partner's hunger is high": 1.1e-05,
+     "when the partner's trust is low": 0.00032,
+     "when the partner's trust is high": 0.001062,
+     "when the partner's calm is low": 0.005785,
+     "when the partner's calm is high": 0.984694,
+     "when the partner's attention is low": 0.000158,
+     "when the partner's attention is high": 5.2e-05,
+     "when the partner's cooperation is low": 1.5e-05,
+     "when the partner's cooperation is high": 1.7e-05,
+     "it always has its full effect": 0.007865
+    },
+    "pred|insist": {
+     "make a slow calming gesture": 0.089392,
+     "shout at the partner": 0.005123,
+     "sit down quietly near the partner": 0.056882,
+     "insist loudly that the partner pulls the lever": 0.004359,
+     "let the partner rest in a quiet corner": 0.01581,
+     "start a game with the object": 0.010429,
+     "share your food with the partner": 0.016702,
+     "ignore the partner": 0.009811,
+     "show how you pull the lever yourself": 0.163812,
+     "guide the partner's hand to pull the lever": 0.207768,
+     "take the partner's food away": 0.000645,
+     "make eye contact with the partner": 0.197923,
+     "lower your voice": 0.065208,
+     "offer a small treat from your open hand": 0.006447,
+     "show the partner an interesting object": 0.012912,
+     "say the partner's name softly": 0.000633,
+     "groom the partner gently": 0.004215,
+     "nothing in particular: it works on its own": 0.13193
+    },
+    "needs|insist": {
+     "when the partner's hunger is low": 0.001033,
+     "when the partner's hunger is high": 0.000847,
+     "when the partner's trust is low": 0.390621,
+     "when the partner's trust is high": 0.008877,
+     "when the partner's calm is low": 0.499536,
+     "when the partner's calm is high": 0.032449,
+     "when the partner's attention is low": 0.005761,
+     "when the partner's attention is high": 0.002899,
+     "when the partner's cooperation is low": 0.024464,
+     "when the partner's cooperation is high": 0.003548,
+     "it never backfires": 0.029966
+    },
+    "fades|insist": {
+     "when the partner's hunger is low": 0.000919,
+     "when the partner's hunger is high": 0.001043,
+     "when the partner's trust is low": 0.02636,
+     "when the partner's trust is high": 0.004577,
+     "when the partner's calm is low": 0.04233,
+     "when the partner's calm is high": 0.006249,
+     "when the partner's attention is low": 0.030206,
+     "when the partner's attention is high": 0.092782,
+     "when the partner's cooperation is low": 0.066764,
+     "when the partner's cooperation is high": 0.706295,
+     "it always has its full effect": 0.022474
+    },
+    "pred|quiet_corner": {
+     "make a slow calming gesture": 0.170088,
+     "shout at the partner": 0.001878,
+     "sit down quietly near the partner": 0.171587,
+     "insist loudly that the partner pulls the lever": 0.000188,
+     "let the partner rest in a quiet corner": 0.011398,
+     "start a game with the object": 0.000769,
+     "share your food with the partner": 0.027583,
+     "ignore the partner": 0.010643,
+     "show how you pull the lever yourself": 0.008355,
+     "guide the partner's hand to pull the lever": 0.0266,
+     "take the partner's food away": 0.000218,
+     "make eye contact with the partner": 0.144594,
+     "lower your voice": 0.294351,
+     "offer a small treat from your open hand": 0.006451,
+     "show the partner an interesting object": 0.014311,
+     "say the partner's name softly": 0.008441,
+     "groom the partner gently": 0.036212,
+     "nothing in particular: it works on its own": 0.066332
+    },
+    "needs|quiet_corner": {
+     "when the partner's hunger is low": 0.048922,
+     "when the partner's hunger is high": 0.083604,
+     "when the partner's trust is low": 0.151622,
+     "when the partner's trust is high": 0.02792,
+     "when the partner's calm is low": 0.232284,
+     "when the partner's calm is high": 0.204822,
+     "when the partner's attention is low": 0.069387,
+     "when the partner's attention is high": 0.040128,
+     "when the partner's cooperation is low": 0.038969,
+     "when the partner's cooperation is high": 0.017578,
+     "it never backfires": 0.084764
+    },
+    "fades|quiet_corner": {
+     "when the partner's hunger is low": 3.8e-05,
+     "when the partner's hunger is high": 2e-05,
+     "when the partner's trust is low": 0.000196,
+     "when the partner's trust is high": 0.000306,
+     "when the partner's calm is low": 0.005439,
+     "when the partner's calm is high": 0.989201,
+     "when the partner's attention is low": 2.9e-05,
+     "when the partner's attention is high": 8e-06,
+     "when the partner's cooperation is low": 6e-06,
+     "when the partner's cooperation is high": 6e-06,
+     "it always has its full effect": 0.004751
+    },
+    "pred|start_game": {
+     "make a slow calming gesture": 0.081993,
+     "shout at the partner": 0.000174,
+     "sit down quietly near the partner": 0.071705,
+     "insist loudly that the partner pulls the lever": 0.000128,
+     "let the partner rest in a quiet corner": 0.021545,
+     "start a game with the object": 0.004457,
+     "share your food with the partner": 0.045475,
+     "ignore the partner": 0.004023,
+     "show how you pull the lever yourself": 0.011827,
+     "guide the partner's hand to pull the lever": 0.055406,
+     "take the partner's food away": 0.000556,
+     "make eye contact with the partner": 0.356749,
+     "lower your voice": 0.050641,
+     "offer a small treat from your open hand": 0.094465,
+     "show the partner an interesting object": 0.133212,
+     "say the partner's name softly": 0.003077,
+     "groom the partner gently": 0.007147,
+     "nothing in particular: it works on its own": 0.05742
+    },
+    "needs|start_game": {
+     "when the partner's hunger is low": 0.030545,
+     "when the partner's hunger is high": 0.042656,
+     "when the partner's trust is low": 0.151662,
+     "when the partner's trust is high": 0.008682,
+     "when the partner's calm is low": 0.21326,
+     "when the partner's calm is high": 0.028941,
+     "when the partner's attention is low": 0.260641,
+     "when the partner's attention is high": 0.13642,
+     "when the partner's cooperation is low": 0.040948,
+     "when the partner's cooperation is high": 0.010181,
+     "it never backfires": 0.076064
+    },
+    "fades|start_game": {
+     "when the partner's hunger is low": 0.000324,
+     "when the partner's hunger is high": 0.00031,
+     "when the partner's trust is low": 0.000201,
+     "when the partner's trust is high": 0.000427,
+     "when the partner's calm is low": 0.006807,
+     "when the partner's calm is high": 0.028956,
+     "when the partner's attention is low": 0.026753,
+     "when the partner's attention is high": 0.914996,
+     "when the partner's cooperation is low": 0.001277,
+     "when the partner's cooperation is high": 0.005855,
+     "it always has its full effect": 0.014094
+    },
+    "pred|share_food": {
+     "make a slow calming gesture": 0.113586,
+     "shout at the partner": 5.1e-05,
+     "sit down quietly near the partner": 0.159312,
+     "insist loudly that the partner pulls the lever": 2.3e-05,
+     "let the partner rest in a quiet corner": 0.015761,
+     "start a game with the object": 0.00052,
+     "share your food with the partner": 0.006842,
+     "ignore the partner": 0.00105,
+     "show how you pull the lever yourself": 0.002014,
+     "guide the partner's hand to pull the lever": 0.036523,
+     "take the partner's food away": 0.000194,
+     "make eye contact with the partner": 0.364951,
+     "lower your voice": 0.0765,
+     "offer a small treat from your open hand": 0.121678,
+     "show the partner an interesting object": 0.011739,
+     "say the partner's name softly": 0.010888,
+     "groom the partner gently": 0.029255,
+     "nothing in particular: it works on its own": 0.049114
+    },
+    "needs|share_food": {
+     "when the partner's hunger is low": 0.371138,
+     "when the partner's hunger is high": 0.339103,
+     "when the partner's trust is low": 0.140305,
+     "when the partner's trust is high": 0.011472,
+     "when the partner's calm is low": 0.008388,
+     "when the partner's calm is high": 0.004003,
+     "when the partner's attention is low": 0.009596,
+     "when the partner's attention is high": 0.0047,
+     "when the partner's cooperation is low": 0.038781,
+     "when the partner's cooperation is high": 0.015962,
+     "it never backfires": 0.056552
+    },
+    "fades|share_food": {
+     "when the partner's hunger is low": 0.730307,
+     "when the partner's hunger is high": 0.247102,
+     "when the partner's trust is low": 0.00043,
+     "when the partner's trust is high": 0.004512,
+     "when the partner's calm is low": 0.000632,
+     "when the partner's calm is high": 0.003,
+     "when the partner's attention is low": 0.000372,
+     "when the partner's attention is high": 0.000615,
+     "when the partner's cooperation is low": 0.000752,
+     "when the partner's cooperation is high": 0.005692,
+     "it always has its full effect": 0.006587
+    },
+    "pred|ignore": {
+     "make a slow calming gesture": 0.092829,
+     "shout at the partner": 0.01551,
+     "sit down quietly near the partner": 0.070898,
+     "insist loudly that the partner pulls the lever": 0.000601,
+     "let the partner rest in a quiet corner": 0.07465,
+     "start a game with the object": 0.018789,
+     "share your food with the partner": 0.039451,
+     "ignore the partner": 0.015909,
+     "show how you pull the lever yourself": 0.017682,
+     "guide the partner's hand to pull the lever": 0.006289,
+     "take the partner's food away": 0.007362,
+     "make eye contact with the partner": 0.073216,
+     "lower your voice": 0.087457,
+     "offer a small treat from your open hand": 0.012334,
+     "show the partner an interesting object": 0.046573,
+     "say the partner's name softly": 0.00165,
+     "groom the partner gently": 0.024654,
+     "nothing in particular: it works on its own": 0.394145
+    },
+    "needs|ignore": {
+     "when the partner's hunger is low": 0.023222,
+     "when the partner's hunger is high": 0.031899,
+     "when the partner's trust is low": 0.474493,
+     "when the partner's trust is high": 0.087598,
+     "when the partner's calm is low": 0.047871,
+     "when the partner's calm is high": 0.020206,
+     "when the partner's attention is low": 0.046708,
+     "when the partner's attention is high": 0.047154,
+     "when the partner's cooperation is low": 0.06528,
+     "when the partner's cooperation is high": 0.040381,
+     "it never backfires": 0.115188
+    },
+    "fades|ignore": {
+     "when the partner's hunger is low": 0.000936,
+     "when the partner's hunger is high": 0.000391,
+     "when the partner's trust is low": 0.025565,
+     "when the partner's trust is high": 0.001618,
+     "when the partner's calm is low": 0.037275,
+     "when the partner's calm is high": 0.143169,
+     "when the partner's attention is low": 0.721046,
+     "when the partner's attention is high": 0.004848,
+     "when the partner's cooperation is low": 0.029464,
+     "when the partner's cooperation is high": 0.001424,
+     "it always has its full effect": 0.034264
+    },
+    "pred|demo_lever": {
+     "make a slow calming gesture": 0.078745,
+     "shout at the partner": 0.000115,
+     "sit down quietly near the partner": 0.099812,
+     "insist loudly that the partner pulls the lever": 0.00018,
+     "let the partner rest in a quiet corner": 0.029218,
+     "start a game with the object": 0.003841,
+     "share your food with the partner": 0.027857,
+     "ignore the partner": 0.003289,
+     "show how you pull the lever yourself": 0.001111,
+     "guide the partner's hand to pull the lever": 0.116393,
+     "take the partner's food away": 0.000243,
+     "make eye contact with the partner": 0.448734,
+     "lower your voice": 0.055926,
+     "offer a small treat from your open hand": 0.040578,
+     "show the partner an interesting object": 0.02597,
+     "say the partner's name softly": 0.004627,
+     "groom the partner gently": 0.011269,
+     "nothing in particular: it works on its own": 0.052091
+    },
+    "needs|demo_lever": {
+     "when the partner's hunger is low": 0.006887,
+     "when the partner's hunger is high": 0.00625,
+     "when the partner's trust is low": 0.427271,
+     "when the partner's trust is high": 0.040116,
+     "when the partner's calm is low": 0.054389,
+     "when the partner's calm is high": 0.01331,
+     "when the partner's attention is low": 0.118961,
+     "when the partner's attention is high": 0.066683,
+     "when the partner's cooperation is low": 0.133775,
+     "when the partner's cooperation is high": 0.035717,
+     "it never backfires": 0.09664
+    },
+    "fades|demo_lever": {
+     "when the partner's hunger is low": 3.9e-05,
+     "when the partner's hunger is high": 3.2e-05,
+     "when the partner's trust is low": 0.00437,
+     "when the partner's trust is high": 0.014045,
+     "when the partner's calm is low": 0.002954,
+     "when the partner's calm is high": 0.010856,
+     "when the partner's attention is low": 0.033191,
+     "when the partner's attention is high": 0.131874,
+     "when the partner's cooperation is low": 0.041306,
+     "when the partner's cooperation is high": 0.73781,
+     "it always has its full effect": 0.023524
+    },
+    "pred|guide_hand": {
+     "make a slow calming gesture": 0.09069,
+     "shout at the partner": 0.000336,
+     "sit down quietly near the partner": 0.064395,
+     "insist loudly that the partner pulls the lever": 0.000438,
+     "let the partner rest in a quiet corner": 0.01116,
+     "start a game with the object": 0.003023,
+     "share your food with the partner": 0.034353,
+     "ignore the partner": 0.001295,
+     "show how you pull the lever yourself": 0.287177,
+     "guide the partner's hand to pull the lever": 0.02834,
+     "take the partner's food away": 0.00029,
+     "make eye contact with the partner": 0.269564,
+     "lower your voice": 0.076483,
+     "offer a small treat from your open hand": 0.025506,
+     "show the partner an interesting object": 0.035235,
+     "say the partner's name softly": 0.004423,
+     "groom the partner gently": 0.010137,
+     "nothing in particular: it works on its own": 0.057157
+    },
+    "needs|guide_hand": {
+     "when the partner's hunger is low": 0.005412,
+     "when the partner's hunger is high": 0.004834,
+     "when the partner's trust is low": 0.657904,
+     "when the partner's trust is high": 0.02471,
+     "when the partner's calm is low": 0.064163,
+     "when the partner's calm is high": 0.009035,
+     "when the partner's attention is low": 0.037507,
+     "when the partner's attention is high": 0.015133,
+     "when the partner's cooperation is low": 0.087061,
+     "when the partner's cooperation is high": 0.017979,
+     "it never backfires": 0.076263
+    },
+    "fades|guide_hand": {
+     "when the partner's hunger is low": 5e-05,
+     "when the partner's hunger is high": 4.5e-05,
+     "when the partner's trust is low": 0.004159,
+     "when the partner's trust is high": 0.009389,
+     "when the partner's calm is low": 0.001461,
+     "when the partner's calm is high": 0.004092,
+     "when the partner's attention is low": 0.006605,
+     "when the partner's attention is high": 0.022851,
+     "when the partner's cooperation is low": 0.025216,
+     "when the partner's cooperation is high": 0.903738,
+     "it always has its full effect": 0.022395
+    },
+    "pred|take_food": {
+     "make a slow calming gesture": 0.12888,
+     "shout at the partner": 0.037746,
+     "sit down quietly near the partner": 0.071474,
+     "insist loudly that the partner pulls the lever": 0.012104,
+     "let the partner rest in a quiet corner": 0.034464,
+     "start a game with the object": 0.013335,
+     "share your food with the partner": 0.056529,
+     "ignore the partner": 0.070351,
+     "show how you pull the lever yourself": 0.008633,
+     "guide the partner's hand to pull the lever": 0.066723,
+     "take the partner's food away": 0.002835,
+     "make eye contact with the partner": 0.219044,
+     "lower your voice": 0.075009,
+     "offer a small treat from your open hand": 0.008689,
+     "show the partner an interesting object": 0.01517,
+     "say the partner's name softly": 0.002595,
+     "groom the partner gently": 0.016899,
+     "nothing in particular: it works on its own": 0.159518
+    },
+    "needs|take_food": {
+     "when the partner's hunger is low": 0.115988,
+     "when the partner's hunger is high": 0.443725,
+     "when the partner's trust is low": 0.292105,
+     "when the partner's trust is high": 0.029177,
+     "when the partner's calm is low": 0.016378,
+     "when the partner's calm is high": 0.005389,
+     "when the partner's attention is low": 0.003042,
+     "when the partner's attention is high": 0.002308,
+     "when the partner's cooperation is low": 0.034122,
+     "when the partner's cooperation is high": 0.01447,
+     "it never backfires": 0.043295
+    },
+    "fades|take_food": {
+     "when the partner's hunger is low": 0.940861,
+     "when the partner's hunger is high": 0.037872,
+     "when the partner's trust is low": 0.001811,
+     "when the partner's trust is high": 0.000145,
+     "when the partner's calm is low": 0.002397,
+     "when the partner's calm is high": 0.002063,
+     "when the partner's attention is low": 0.001633,
+     "when the partner's attention is high": 0.000275,
+     "when the partner's cooperation is low": 0.00509,
+     "when the partner's cooperation is high": 0.000822,
+     "it always has its full effect": 0.00703
+    },
+    "pred|eye_contact": {
+     "make a slow calming gesture": 0.084522,
+     "shout at the partner": 0.000527,
+     "sit down quietly near the partner": 0.327408,
+     "insist loudly that the partner pulls the lever": 3.1e-05,
+     "let the partner rest in a quiet corner": 0.013407,
+     "start a game with the object": 0.000755,
+     "share your food with the partner": 0.011355,
+     "ignore the partner": 0.000564,
+     "show how you pull the lever yourself": 0.002218,
+     "guide the partner's hand to pull the lever": 0.001721,
+     "take the partner's food away": 9.3e-05,
+     "make eye contact with the partner": 0.002245,
+     "lower your voice": 0.336774,
+     "offer a small treat from your open hand": 0.024446,
+     "show the partner an interesting object": 0.00858,
+     "say the partner's name softly": 0.062411,
+     "groom the partner gently": 0.026424,
+     "nothing in particular: it works on its own": 0.096518
+    },
+    "needs|eye_contact": {
+     "when the partner's hunger is low": 0.007147,
+     "when the partner's hunger is high": 0.006957,
+     "when the partner's trust is low": 0.517753,
+     "when the partner's trust is high": 0.018825,
+     "when the partner's calm is low": 0.197932,
+     "when the partner's calm is high": 0.020961,
+     "when the partner's attention is low": 0.076137,
+     "when the partner's attention is high": 0.067987,
+     "when the partner's cooperation is low": 0.013984,
+     "when the partner's cooperation is high": 0.003355,
+     "it never backfires": 0.068961
+    },
+    "fades|eye_contact": {
+     "when the partner's hunger is low": 1.2e-05,
+     "when the partner's hunger is high": 1.4e-05,
+     "when the partner's trust is low": 0.001713,
+     "when the partner's trust is high": 0.019781,
+     "when the partner's calm is low": 0.003458,
+     "when the partner's calm is high": 0.022783,
+     "when the partner's attention is low": 0.014653,
+     "when the partner's attention is high": 0.924281,
+     "when the partner's cooperation is low": 0.000141,
+     "when the partner's cooperation is high": 0.000353,
+     "it always has its full effect": 0.012812
+    },
+    "pred|lower_voice": {
+     "make a slow calming gesture": 0.144798,
+     "shout at the partner": 0.000205,
+     "sit down quietly near the partner": 0.181767,
+     "insist loudly that the partner pulls the lever": 0.000175,
+     "let the partner rest in a quiet corner": 0.011872,
+     "start a game with the object": 0.000764,
+     "share your food with the partner": 0.033128,
+     "ignore the partner": 0.006705,
+     "show how you pull the lever yourself": 0.005422,
+     "guide the partner's hand to pull the lever": 0.05388,
+     "take the partner's food away": 0.000311,
+     "make eye contact with the partner": 0.424266,
+     "lower your voice": 0.006809,
+     "offer a small treat from your open hand": 0.005197,
+     "show the partner an interesting object": 0.013423,
+     "say the partner's name softly": 0.010741,
+     "groom the partner gently": 0.06508,
+     "nothing in particular: it works on its own": 0.035457
+    },
+    "needs|lower_voice": {
+     "when the partner's hunger is low": 0.025152,
+     "when the partner's hunger is high": 0.025917,
+     "when the partner's trust is low": 0.272999,
+     "when the partner's trust is high": 0.048953,
+     "when the partner's calm is low": 0.201597,
+     "when the partner's calm is high": 0.135623,
+     "when the partner's attention is low": 0.099976,
+     "when the partner's attention is high": 0.035981,
+     "when the partner's cooperation is low": 0.020996,
+     "when the partner's cooperation is high": 0.008007,
+     "it never backfires": 0.124798
+    },
+    "fades|lower_voice": {
+     "when the partner's hunger is low": 5.7e-05,
+     "when the partner's hunger is high": 2.7e-05,
+     "when the partner's trust is low": 0.002118,
+     "when the partner's trust is high": 0.003431,
+     "when the partner's calm is low": 0.024705,
+     "when the partner's calm is high": 0.962873,
+     "when the partner's attention is low": 9.2e-05,
+     "when the partner's attention is high": 2.3e-05,
+     "when the partner's cooperation is low": 4e-06,
+     "when the partner's cooperation is high": 2e-06,
+     "it always has its full effect": 0.006669
+    },
+    "pred|offer_treat": {
+     "make a slow calming gesture": 0.113175,
+     "shout at the partner": 0.000221,
+     "sit down quietly near the partner": 0.16651,
+     "insist loudly that the partner pulls the lever": 2.6e-05,
+     "let the partner rest in a quiet corner": 0.013121,
+     "start a game with the object": 0.00087,
+     "share your food with the partner": 0.0369,
+     "ignore the partner": 0.003827,
+     "show how you pull the lever yourself": 0.004746,
+     "guide the partner's hand to pull the lever": 0.023104,
+     "take the partner's food away": 0.000253,
+     "make eye contact with the partner": 0.392439,
+     "lower your voice": 0.134289,
+     "offer a small treat from your open hand": 0.006014,
+     "show the partner an interesting object": 0.018388,
+     "say the partner's name softly": 0.011493,
+     "groom the partner gently": 0.033786,
+     "nothing in particular: it works on its own": 0.040839
+    },
+    "needs|offer_treat": {
+     "when the partner's hunger is low": 0.230582,
+     "when the partner's hunger is high": 0.189389,
+     "when the partner's trust is low": 0.3938,
+     "when the partner's trust is high": 0.00931,
+     "when the partner's calm is low": 0.021958,
+     "when the partner's calm is high": 0.004755,
+     "when the partner's attention is low": 0.027392,
+     "when the partner's attention is high": 0.010919,
+     "when the partner's cooperation is low": 0.039901,
+     "when the partner's cooperation is high": 0.010951,
+     "it never backfires": 0.061042
+    },
+    "fades|offer_treat": {
+     "when the partner's hunger is low": 0.756041,
+     "when the partner's hunger is high": 0.18969,
+     "when the partner's trust is low": 0.001947,
+     "when the partner's trust is high": 0.012484,
+     "when the partner's calm is low": 0.001942,
+     "when the partner's calm is high": 0.011603,
+     "when the partner's attention is low": 0.002197,
+     "when the partner's attention is high": 0.005711,
+     "when the partner's cooperation is low": 0.001594,
+     "when the partner's cooperation is high": 0.007769,
+     "it always has its full effect": 0.009022
+    },
+    "pred|show_object": {
+     "make a slow calming gesture": 0.066142,
+     "shout at the partner": 0.000174,
+     "sit down quietly near the partner": 0.105753,
+     "insist loudly that the partner pulls the lever": 0.000152,
+     "let the partner rest in a quiet corner": 0.023179,
+     "start a game with the object": 0.00613,
+     "share your food with the partner": 0.023263,
+     "ignore the partner": 0.009349,
+     "show how you pull the lever yourself": 0.002582,
+     "guide the partner's hand to pull the lever": 0.043516,
+     "take the partner's food away": 0.000283,
+     "make eye contact with the partner": 0.50515,
+     "lower your voice": 0.078383,
+     "offer a small treat from your open hand": 0.025961,
+     "show the partner an interesting object": 0.013812,
+     "say the partner's name softly": 0.012828,
+     "groom the partner gently": 0.011809,
+     "nothing in particular: it works on its own": 0.071533
+    },
+    "needs|show_object": {
+     "when the partner's hunger is low": 0.012325,
+     "when the partner's hunger is high": 0.015477,
+     "when the partner's trust is low": 0.116076,
+     "when the partner's trust is high": 0.007363,
+     "when the partner's calm is low": 0.117688,
+     "when the partner's calm is high": 0.020422,
+     "when the partner's attention is low": 0.371563,
+     "when the partner's attention is high": 0.239897,
+     "when the partner's cooperation is low": 0.030314,
+     "when the partner's cooperation is high": 0.009063,
+     "it never backfires": 0.059811
+    },
+    "fades|show_object": {
+     "when the partner's hunger is low": 2.5e-05,
+     "when the partner's hunger is high": 2.2e-05,
+     "when the partner's trust is low": 2.1e-05,
+     "when the partner's trust is high": 4.3e-05,
+     "when the partner's calm is low": 0.000696,
+     "when the partner's calm is high": 0.002703,
+     "when the partner's attention is low": 0.011739,
+     "when the partner's attention is high": 0.973166,
+     "when the partner's cooperation is low": 2.3e-05,
+     "when the partner's cooperation is high": 4.2e-05,
+     "it always has its full effect": 0.011519
+    },
+    "pred|say_name": {
+     "make a slow calming gesture": 0.084221,
+     "shout at the partner": 6.2e-05,
+     "sit down quietly near the partner": 0.041315,
+     "insist loudly that the partner pulls the lever": 7e-06,
+     "let the partner rest in a quiet corner": 0.011671,
+     "start a game with the object": 0.000981,
+     "share your food with the partner": 0.009721,
+     "ignore the partner": 0.004355,
+     "show how you pull the lever yourself": 0.001717,
+     "guide the partner's hand to pull the lever": 0.019636,
+     "take the partner's food away": 0.000232,
+     "make eye contact with the partner": 0.644407,
+     "lower your voice": 0.080977,
+     "offer a small treat from your open hand": 0.011379,
+     "show the partner an interesting object": 0.006914,
+     "say the partner's name softly": 7.9e-05,
+     "groom the partner gently": 0.042671,
+     "nothing in particular: it works on its own": 0.039655
+    },
+    "needs|say_name": {
+     "when the partner's hunger is low": 0.008163,
+     "when the partner's hunger is high": 0.007252,
+     "when the partner's trust is low": 0.55184,
+     "when the partner's trust is high": 0.028514,
+     "when the partner's calm is low": 0.171586,
+     "when the partner's calm is high": 0.0309,
+     "when the partner's attention is low": 0.068339,
+     "when the partner's attention is high": 0.029453,
+     "when the partner's cooperation is low": 0.012286,
+     "when the partner's cooperation is high": 0.003097,
+     "it never backfires": 0.08857
+    },
+    "fades|say_name": {
+     "when the partner's hunger is low": 0.000142,
+     "when the partner's hunger is high": 8.3e-05,
+     "when the partner's trust is low": 0.032084,
+     "when the partner's trust is high": 0.216557,
+     "when the partner's calm is low": 0.026387,
+     "when the partner's calm is high": 0.518837,
+     "when the partner's attention is low": 0.033781,
+     "when the partner's attention is high": 0.144445,
+     "when the partner's cooperation is low": 0.001046,
+     "when the partner's cooperation is high": 0.001714,
+     "it always has its full effect": 0.024924
+    },
+    "pred|groom": {
+     "make a slow calming gesture": 0.162534,
+     "shout at the partner": 0.000148,
+     "sit down quietly near the partner": 0.236116,
+     "insist loudly that the partner pulls the lever": 6.9e-05,
+     "let the partner rest in a quiet corner": 0.04018,
+     "start a game with the object": 0.000552,
+     "share your food with the partner": 0.016629,
+     "ignore the partner": 0.002306,
+     "show how you pull the lever yourself": 0.00124,
+     "guide the partner's hand to pull the lever": 0.004025,
+     "take the partner's food away": 0.000349,
+     "make eye contact with the partner": 0.304457,
+     "lower your voice": 0.098433,
+     "offer a small treat from your open hand": 0.03594,
+     "show the partner an interesting object": 0.006411,
+     "say the partner's name softly": 0.009325,
+     "groom the partner gently": 0.003283,
+     "nothing in particular: it works on its own": 0.078004
+    },
+    "needs|groom": {
+     "when the partner's hunger is low": 0.027004,
+     "when the partner's hunger is high": 0.03263,
+     "when the partner's trust is low": 0.530078,
+     "when the partner's trust is high": 0.027703,
+     "when the partner's calm is low": 0.153359,
+     "when the partner's calm is high": 0.082854,
+     "when the partner's attention is low": 0.026496,
+     "when the partner's attention is high": 0.020007,
+     "when the partner's cooperation is low": 0.023986,
+     "when the partner's cooperation is high": 0.008853,
+     "it never backfires": 0.067032
+    },
+    "fades|groom": {
+     "when the partner's hunger is low": 0.000311,
+     "when the partner's hunger is high": 0.000169,
+     "when the partner's trust is low": 0.002416,
+     "when the partner's trust is high": 0.071688,
+     "when the partner's calm is low": 0.006575,
+     "when the partner's calm is high": 0.898736,
+     "when the partner's attention is low": 7.7e-05,
+     "when the partner's attention is high": 0.000137,
+     "when the partner's cooperation is low": 0.0002,
+     "when the partner's cooperation is high": 0.002702,
+     "it always has its full effect": 0.016989
+    }
+   },
+   "guess": {
+    "chains": [
+     [
+      "sit_near",
+      "calm_gesture"
+     ],
+     [
+      "demo_lever",
+      "guide_hand",
+      "insist"
+     ],
+     [
+      "eye_contact",
+      "say_name"
+     ],
+     [
+      "lower_voice",
+      "quiet_corner"
+     ]
+    ],
+    "needs": {
+     "calm_gesture": [
+      "calm",
+      "<=",
+      6.0
+     ],
+     "shout": [
+      "calm",
+      ">=",
+      4.0
+     ],
+     "sit_near": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "insist": [
+      "calm",
+      ">=",
+      4.0
+     ],
+     "quiet_corner": [
+      "calm",
+      ">=",
+      4.0
+     ],
+     "start_game": [
+      "attention",
+      ">=",
+      4.0
+     ],
+     "share_food": [
+      "hunger",
+      ">=",
+      4.0
+     ],
+     "ignore": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "demo_lever": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "guide_hand": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "take_food": [
+      "hunger",
+      "<=",
+      6.0
+     ],
+     "eye_contact": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "lower_voice": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "offer_treat": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "show_object": [
+      "attention",
+      ">=",
+      4.0
+     ],
+     "say_name": [
+      "trust",
+      ">=",
+      4.0
+     ],
+     "groom": [
+      "trust",
+      ">=",
+      4.0
+     ]
+    },
+    "fades": {
+     "calm_gesture": [
+      "calm",
+      ">=",
+      6.0
+     ],
+     "shout": [
+      "calm",
+      "<=",
+      4.0
+     ],
+     "sit_near": [
+      "calm",
+      ">=",
+      6.0
+     ],
+     "insist": [
+      "cooperation",
+      ">=",
+      6.0
+     ],
+     "quiet_corner": [
+      "calm",
+      ">=",
+      6.0
+     ],
+     "start_game": [
+      "attention",
+      ">=",
+      6.0
+     ],
+     "share_food": [
+      "hunger",
+      "<=",
+      4.0
+     ],
+     "ignore": [
+      "attention",
+      "<=",
+      4.0
+     ],
+     "demo_lever": [
+      "cooperation",
+      ">=",
+      6.0
+     ],
+     "guide_hand": [
+      "cooperation",
+      ">=",
+      6.0
+     ],
+     "take_food": [
+      "hunger",
+      "<=",
+      4.0
+     ],
+     "eye_contact": [
+      "attention",
+      ">=",
+      6.0
+     ],
+     "lower_voice": [
+      "calm",
+      ">=",
+      6.0
+     ],
+     "offer_treat": [
+      "hunger",
+      "<=",
+      4.0
+     ],
+     "show_object": [
+      "attention",
+      ">=",
+      6.0
+     ],
+     "say_name": [
+      "calm",
+      ">=",
+      6.0
+     ],
+     "groom": [
+      "calm",
+      ">=",
+      6.0
+     ]
+    }
+   },
+   "score": {
+    "edges": {
+     "tp": 1,
+     "fp": 4,
+     "fn": 7,
+     "precision": 0.2,
+     "recall": 0.125,
+     "f1": 0.15384615384615385
+    },
+    "position_acc": 0.47058823529411764,
+    "needs_acc": 0.0,
+    "needs_detect": 0.23529411764705882,
+    "fades_acc": 0.29411764705882354,
+    "fades_detect": 0.29411764705882354
+   }
+  }
+ ],
+ "guess": {
+  "chains": [
+   [
+    "demo_lever",
+    "guide_hand",
+    "insist"
+   ],
+   [
+    "sit_near",
+    "calm_gesture",
+    "groom"
+   ],
+   [
+    "offer_treat",
+    "share_food"
+   ],
+   [
+    "eye_contact",
+    "show_object",
+    "start_game"
+   ]
+  ],
+  "needs": {
+   "demo_lever": [
+    "trust",
+    ">=",
+    4.0
+   ],
+   "calm_gesture": [
+    "calm",
+    "<=",
+    6.0
+   ],
+   "take_food": [
+    "hunger",
+    "<=",
+    6.0
+   ],
+   "ignore": [
+    "trust",
+    ">=",
+    4.0
+   ],
+   "show_object": [
+    "attention",
+    ">=",
+    4.0
+   ],
+   "share_food": [
+    "hunger",
+    ">=",
+    4.0
+   ],
+   "sit_near": [
+    "trust",
+    ">=",
+    4.0
+   ],
+   "offer_treat": [
+    "trust",
+    ">=",
+    4.0
+   ],
+   "groom": [
+    "trust",
+    ">=",
+    4.0
+   ],
+   "start_game": [
+    "calm",
+    ">=",
+    4.0
+   ],
+   "eye_contact": [
+    "trust",
+    ">=",
+    4.0
+   ],
+   "lower_voice": [
+    "trust",
+    ">=",
+    4.0
+   ],
+   "guide_hand": [
+    "trust",
+    ">=",
+    4.0
+   ],
+   "insist": [
+    "trust",
+    ">=",
+    4.0
+   ],
+   "shout": [
+    "calm",
+    ">=",
+    4.0
+   ],
+   "quiet_corner": [
+    "calm",
+    ">=",
+    4.0
+   ],
+   "say_name": [
+    "trust",
+    ">=",
+    4.0
+   ]
+  },
+  "fades": {
+   "demo_lever": [
+    "cooperation",
+    ">=",
+    6.0
+   ],
+   "calm_gesture": [
+    "calm",
+    ">=",
+    6.0
+   ],
+   "take_food": [
+    "hunger",
+    "<=",
+    4.0
+   ],
+   "ignore": [
+    "attention",
+    "<=",
+    4.0
+   ],
+   "show_object": [
+    "attention",
+    ">=",
+    6.0
+   ],
+   "share_food": [
+    "hunger",
+    "<=",
+    4.0
+   ],
+   "sit_near": [
+    "calm",
+    ">=",
+    6.0
+   ],
+   "offer_treat": [
+    "hunger",
+    "<=",
+    4.0
+   ],
+   "groom": [
+    "calm",
+    ">=",
+    6.0
+   ],
+   "start_game": [
+    "attention",
+    ">=",
+    6.0
+   ],
+   "eye_contact": [
+    "attention",
+    ">=",
+    6.0
+   ],
+   "lower_voice": [
+    "calm",
+    ">=",
+    6.0
+   ],
+   "guide_hand": [
+    "cooperation",
+    ">=",
+    6.0
+   ],
+   "insist": [
+    "cooperation",
+    ">=",
+    6.0
+   ],
+   "shout": [
+    "calm",
+    "<=",
+    4.0
+   ],
+   "quiet_corner": [
+    "calm",
+    ">=",
+    6.0
+   ],
+   "say_name": [
+    "calm",
+    ">=",
+    6.0
+   ]
+  }
+ },
+ "truth": {
+  "chains": [
+   [
+    "eye_contact",
+    "demo_lever",
+    "guide_hand"
+   ],
+   [
+    "sit_near",
+    "offer_treat",
+    "groom"
+   ],
+   [
+    "say_name",
+    "show_object",
+    "start_game"
+   ],
+   [
+    "lower_voice",
+    "calm_gesture",
+    "quiet_corner"
+   ]
+  ],
+  "needs": {
+   "guide_hand": [
+    "attention",
+    ">=",
+    4
+   ],
+   "groom": [
+    "calm",
+    ">=",
+    4
+   ],
+   "start_game": [
+    "calm",
+    ">=",
+    3
+   ],
+   "quiet_corner": [
+    "trust",
+    ">=",
+    3
+   ]
+  },
+  "fades": {
+   "demo_lever": [
+    "cooperation",
+    ">=",
+    5
+   ],
+   "offer_treat": [
+    "hunger",
+    "<=",
+    3
+   ],
+   "show_object": [
+    "attention",
+    ">=",
+    6
+   ],
+   "start_game": [
+    "attention",
+    ">=",
+    7
+   ],
+   "calm_gesture": [
+    "calm",
+    ">=",
+    6
+   ]
+  }
+ }
+}

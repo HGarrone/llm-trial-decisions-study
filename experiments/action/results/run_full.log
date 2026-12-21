@@ -1,0 +1,128 @@
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 12281 MiB):
+  Device 0: NVIDIA GeForce RTX 4070 SUPER, compute capability 8.9, VMM: yes, VRAM: 12281 MiB
+load_backend: loaded CUDA backend from e:\AI\PAI_1shot\vendor\llama.cpp-b11312\bin\ggml-cuda.dll
+load_backend: loaded RPC backend from e:\AI\PAI_1shot\vendor\llama.cpp-b11312\bin\ggml-rpc.dll
+load_backend: loaded CPU backend from e:\AI\PAI_1shot\vendor\llama.cpp-b11312\bin\ggml-cpu-alderlake.dll
+  run 1 random: 30/120 partners, 0.1 min
+  run 1 random: 60/120 partners, 0.1 min
+  run 1 random: 90/120 partners, 0.1 min
+  run 1 random: 120/120 partners, 0.1 min
+run 1/2 random: success 0.200 cold 0.258 ms 0.0
+  run 1 forecast: 30/120 partners, 0.2 min
+  run 1 forecast: 60/120 partners, 0.3 min
+  run 1 forecast: 90/120 partners, 0.4 min
+  run 1 forecast: 120/120 partners, 0.6 min
+run 1/2 forecast: success 0.450 cold 0.300 ms 4.0
+  run 1 linucb: 30/120 partners, 0.6 min
+  run 1 linucb: 60/120 partners, 0.6 min
+  run 1 linucb: 90/120 partners, 0.6 min
+  run 1 linucb: 120/120 partners, 0.6 min
+run 1/2 linucb: success 0.579 cold 0.567 ms 0.2
+  run 1 llm-zero: 30/120 partners, 2.8 min
+  run 1 llm-zero: 60/120 partners, 5.0 min
+  run 1 llm-zero: 90/120 partners, 7.4 min
+  run 1 llm-zero: 120/120 partners, 9.7 min
+run 1/2 llm-zero: success 0.321 cold 0.308 ms 114.1
+  run 1 llm-history: 30/120 partners, 15.1 min
+  run 1 llm-history: 60/120 partners, 20.7 min
+  run 1 llm-history: 90/120 partners, 26.4 min
+  run 1 llm-history: 120/120 partners, 32.2 min
+run 1/2 llm-history: success 0.277 cold 0.292 ms 290.5
+  run 1 llm-evidence: 30/120 partners, 36.7 min
+  run 1 llm-evidence: 60/120 partners, 41.6 min
+  run 1 llm-evidence: 90/120 partners, 46.4 min
+  run 1 llm-evidence: 120/120 partners, 51.2 min
+run 1/2 llm-evidence: success 0.298 cold 0.317 ms 225.5
+  run 1 conjecture: 30/120 partners, 53.0 min
+  run 1 conjecture: 60/120 partners, 54.9 min
+  run 1 conjecture: 90/120 partners, 56.7 min
+  run 1 conjecture: 120/120 partners, 58.5 min
+run 1/2 conjecture: success 0.548 cold 0.408 ms 3.3
+  run 1 conjecture-analogy: 30/120 partners, 58.7 min
+  run 1 conjecture-analogy: 60/120 partners, 58.8 min
+  run 1 conjecture-analogy: 90/120 partners, 58.9 min
+  run 1 conjecture-analogy: 120/120 partners, 59.0 min
+run 1/2 conjecture-analogy: success 0.523 cold 0.400 ms 3.8
+  run 1 oracle: 30/120 partners, 59.0 min
+  run 1 oracle: 60/120 partners, 59.0 min
+  run 1 oracle: 90/120 partners, 59.0 min
+  run 1 oracle: 120/120 partners, 59.0 min
+run 1/2 oracle: success 0.996 cold 1.000 ms 0.1
+  run 2 random: 30/120 partners, 59.0 min
+  run 2 random: 60/120 partners, 59.0 min
+  run 2 random: 90/120 partners, 59.0 min
+  run 2 random: 120/120 partners, 59.0 min
+run 2/2 random: success 0.206 cold 0.275 ms 0.0
+  run 2 forecast: 30/120 partners, 59.1 min
+  run 2 forecast: 60/120 partners, 59.2 min
+  run 2 forecast: 90/120 partners, 59.3 min
+  run 2 forecast: 120/120 partners, 59.4 min
+run 2/2 forecast: success 0.429 cold 0.308 ms 3.9
+  run 2 linucb: 30/120 partners, 59.4 min
+  run 2 linucb: 60/120 partners, 59.4 min
+  run 2 linucb: 90/120 partners, 59.5 min
+  run 2 linucb: 120/120 partners, 59.5 min
+run 2/2 linucb: success 0.579 cold 0.567 ms 0.2
+  run 2 llm-zero: 30/120 partners, 61.7 min
+  run 2 llm-zero: 60/120 partners, 63.9 min
+  run 2 llm-zero: 90/120 partners, 66.3 min
+  run 2 llm-zero: 120/120 partners, 68.6 min
+run 2/2 llm-zero: success 0.321 cold 0.308 ms 114.1
+  run 2 llm-history: 30/120 partners, 73.9 min
+  run 2 llm-history: 60/120 partners, 79.5 min
+  run 2 llm-history: 90/120 partners, 85.3 min
+  run 2 llm-history: 120/120 partners, 91.1 min
+run 2/2 llm-history: success 0.277 cold 0.292 ms 291.4
+  run 2 llm-evidence: 30/120 partners, 95.3 min
+  run 2 llm-evidence: 60/120 partners, 100.1 min
+  run 2 llm-evidence: 90/120 partners, 105.0 min
+  run 2 llm-evidence: 120/120 partners, 109.7 min
+run 2/2 llm-evidence: success 0.298 cold 0.317 ms 220.9
+  run 2 conjecture: 30/120 partners, 109.8 min
+  run 2 conjecture: 60/120 partners, 109.9 min
+  run 2 conjecture: 90/120 partners, 110.0 min
+  run 2 conjecture: 120/120 partners, 110.1 min
+run 2/2 conjecture: success 0.550 cold 0.442 ms 4.0
+  run 2 conjecture-analogy: 30/120 partners, 110.2 min
+  run 2 conjecture-analogy: 60/120 partners, 110.3 min
+  run 2 conjecture-analogy: 90/120 partners, 110.4 min
+  run 2 conjecture-analogy: 120/120 partners, 110.5 min
+run 2/2 conjecture-analogy: success 0.527 cold 0.433 ms 4.0
+  run 2 oracle: 30/120 partners, 110.5 min
+  run 2 oracle: 60/120 partners, 110.5 min
+  run 2 oracle: 90/120 partners, 110.5 min
+  run 2 oracle: 120/120 partners, 110.5 min
+run 2/2 oracle: success 0.996 cold 1.000 ms 0.1
+random: success 20.3 +- 3.1 %, cold 26.7 +- 6.9 %, wrong_rate 48.1 +- 1.3 %, ms 0.0 +- 0.0
+forecast: success 44.0 +- 4.5 %, cold 30.4 +- 6.7 %, wrong_rate 40.8 +- 2.0 %, ms 3.9 +- 0.1
+linucb: success 57.9 +- 4.6 %, cold 56.7 +- 8.9 %, wrong_rate 33.8 +- 1.9 %, ms 0.2 +- 0.0
+llm-zero: success 32.1 +- 5.6 %, cold 30.8 +- 8.3 %, wrong_rate 35.2 +- 2.9 %, ms 114.1 +- 0.7
+llm-history: success 27.7 +- 5.0 %, cold 29.2 +- 8.2 %, wrong_rate 42.5 +- 2.8 %, ms 290.9 +- 2.5
+llm-evidence: success 29.8 +- 5.1 %, cold 31.7 +- 8.5 %, wrong_rate 39.5 +- 2.8 %, ms 223.2 +- 7.4
+conjecture: success 54.9 +- 4.7 %, cold 42.5 +- 9.0 %, wrong_rate 36.0 +- 2.3 %, ms 3.6 +- 1.0
+conjecture-analogy: success 52.5 +- 4.9 %, cold 41.7 +- 9.5 %, wrong_rate 36.2 +- 2.2 %, ms 3.9 +- 0.3
+oracle: success 99.6 +- 0.6 %, cold 100.0 +- 0.0 %, wrong_rate 1.9 +- 0.8 %, ms 0.1 +- 0.0
+random-forecast: success diff -23.6 +- 5.3 points, p=0.0001
+linucb-forecast: success diff +14.0 +- 5.5 points, p=0.0001
+llm-zero-forecast: success diff -11.9 +- 5.9 points, p=0.0001
+llm-history-forecast: success diff -16.2 +- 5.8 points, p=0.0001
+llm-evidence-forecast: success diff -14.2 +- 5.6 points, p=0.0001
+conjecture-forecast: success diff +10.9 +- 5.0 points, p=0.0001
+conjecture-analogy-forecast: success diff +8.5 +- 5.3 points, p=0.0001
+oracle-forecast: success diff +55.6 +- 4.6 points, p=0.0001
+random-llm-zero: success diff -11.8 +- 5.6 points, p=0.0002
+forecast-llm-zero: success diff +11.9 +- 5.9 points, p=0.0001
+linucb-llm-zero: success diff +25.8 +- 5.6 points, p=0.0001
+llm-history-llm-zero: success diff -4.4 +- 4.7 points, p=0.0789
+llm-evidence-llm-zero: success diff -2.3 +- 4.6 points, p=0.3605
+conjecture-llm-zero: success diff +22.8 +- 4.9 points, p=0.0001
+conjecture-analogy-llm-zero: success diff +20.4 +- 4.9 points, p=0.0001
+oracle-llm-zero: success diff +67.5 +- 5.5 points, p=0.0001
+random-linucb: success diff -37.6 +- 4.9 points, p=0.0001
+forecast-linucb: success diff -14.0 +- 5.5 points, p=0.0001
+llm-zero-linucb: success diff -25.8 +- 5.6 points, p=0.0001
+llm-history-linucb: success diff -30.2 +- 5.4 points, p=0.0001
+llm-evidence-linucb: success diff -28.1 +- 5.5 points, p=0.0001
+conjecture-linucb: success diff -3.0 +- 4.7 points, p=0.2087
+conjecture-analogy-linucb: success diff -5.4 +- 4.7 points, p=0.0300
+oracle-linucb: success diff +41.7 +- 4.7 points, p=0.0001

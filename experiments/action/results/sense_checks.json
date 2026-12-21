@@ -1,0 +1,287 @@
+{
+ "args": {
+  "partners": 60,
+  "depth": 6,
+  "width": 20,
+  "effects": "effects_sense.json",
+  "out": "results/sense_checks.json"
+ },
+ "results": {
+  "none": {
+   "repeat": 1.0,
+   "greedy": 1.0,
+   "plan": 1.0,
+   "plan_ms_median": 0.12539990711957216,
+   "episodes": 240,
+   "excluded": 0,
+   "per_goal": {
+    "0": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 57
+    },
+    "1": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 40
+    },
+    "2": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 50
+    },
+    "3": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 34
+    },
+    "4": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 32
+    },
+    "5": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 27
+    }
+   }
+  },
+  "chains": {
+   "repeat": 0.3458333333333333,
+   "greedy": 0.3125,
+   "plan": 1.0,
+   "plan_ms_median": 2.4591999826952815,
+   "episodes": 240,
+   "excluded": 0,
+   "per_goal": {
+    "0": {
+     "repeat": 0.017543859649122806,
+     "greedy": 0.017543859649122806,
+     "plan": 1.0,
+     "episodes": 57
+    },
+    "1": {
+     "repeat": 0.4,
+     "greedy": 0.0,
+     "plan": 1.0,
+     "episodes": 40
+    },
+    "2": {
+     "repeat": 0.04,
+     "greedy": 0.34,
+     "plan": 1.0,
+     "episodes": 50
+    },
+    "3": {
+     "repeat": 0.9705882352941176,
+     "greedy": 0.7647058823529411,
+     "plan": 1.0,
+     "episodes": 34
+    },
+    "4": {
+     "repeat": 0.125,
+     "greedy": 0.125,
+     "plan": 1.0,
+     "episodes": 32
+    },
+    "5": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 27
+    }
+   }
+  },
+  "recency": {
+   "repeat": 0.17916666666666667,
+   "greedy": 0.9375,
+   "plan": 0.9875,
+   "plan_ms_median": 0.17300003673881292,
+   "episodes": 240,
+   "excluded": 0,
+   "per_goal": {
+    "0": {
+     "repeat": 0.24561403508771928,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 57
+    },
+    "1": {
+     "repeat": 0.175,
+     "greedy": 0.925,
+     "plan": 1.0,
+     "episodes": 40
+    },
+    "2": {
+     "repeat": 0.06,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 50
+    },
+    "3": {
+     "repeat": 0.5294117647058824,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 34
+    },
+    "4": {
+     "repeat": 0.03125,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 32
+    },
+    "5": {
+     "repeat": 0.0,
+     "greedy": 0.5555555555555556,
+     "plan": 0.8888888888888888,
+     "episodes": 27
+    }
+   }
+  },
+  "context": {
+   "repeat": 0.9333333333333333,
+   "greedy": 1.0,
+   "plan": 1.0,
+   "plan_ms_median": 0.13039982877671719,
+   "episodes": 240,
+   "excluded": 0,
+   "per_goal": {
+    "0": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 57
+    },
+    "1": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 40
+    },
+    "2": {
+     "repeat": 0.68,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 50
+    },
+    "3": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 34
+    },
+    "4": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 32
+    },
+    "5": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 27
+    }
+   }
+  },
+  "costly": {
+   "repeat": 1.0,
+   "greedy": 1.0,
+   "plan": 1.0,
+   "plan_ms_median": 0.15989993698894978,
+   "episodes": 240,
+   "excluded": 0,
+   "per_goal": {
+    "0": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 57
+    },
+    "1": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 40
+    },
+    "2": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 50
+    },
+    "3": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 34
+    },
+    "4": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 32
+    },
+    "5": {
+     "repeat": 1.0,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 27
+    }
+   }
+  },
+  "all": {
+   "repeat": 0.016666666666666666,
+   "greedy": 0.3125,
+   "plan": 0.9791666666666666,
+   "plan_ms_median": 3.2374999718740582,
+   "episodes": 240,
+   "excluded": 0,
+   "per_goal": {
+    "0": {
+     "repeat": 0.0,
+     "greedy": 0.017543859649122806,
+     "plan": 1.0,
+     "episodes": 57
+    },
+    "1": {
+     "repeat": 0.0,
+     "greedy": 0.775,
+     "plan": 0.95,
+     "episodes": 40
+    },
+    "2": {
+     "repeat": 0.0,
+     "greedy": 0.06,
+     "plan": 0.98,
+     "episodes": 50
+    },
+    "3": {
+     "repeat": 0.058823529411764705,
+     "greedy": 0.2647058823529412,
+     "plan": 0.9705882352941176,
+     "episodes": 34
+    },
+    "4": {
+     "repeat": 0.0,
+     "greedy": 0.125,
+     "plan": 0.96875,
+     "episodes": 32
+    },
+    "5": {
+     "repeat": 0.07407407407407407,
+     "greedy": 1.0,
+     "plan": 1.0,
+     "episodes": 27
+    }
+   }
+  }
+ }
+}

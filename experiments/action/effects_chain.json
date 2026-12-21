@@ -1,0 +1,409 @@
+{
+ "about": "Chain world (anti-bandit, version 2), written before any measurement and without consulting an LLM. Four chains of three actions (A1 -> A2 -> A3), one per goal variable: A1 has no direct effect and only prepares A2; A2 right after A1 has the effect below, otherwise the opposite of half of it; A3 right after a correct A2 has the effect below, otherwise the opposite of all of it. Five actions are outside the chains. Rules applied by antibandit.py: chains, recency (the effect of an action is multiplied by rules.recency[g-1] when the same action was done g = 1..4 steps before, 1 otherwise; an action repeated at once has no effect and costs repeat_annoy of trust and of calm), context (an action with `needs` harms, context_wrong times its effect, when its condition on the state is false; an action with `fades` has fade_factor of its effect when its condition is true), costly mistakes (negative effects count double; after three actions that increase the distance to the goal by more than error_margin the episode ends). Partners have no sign flips (rhos = [0]): a personality only scales each action by a factor in [0.7, 1.3]. Revised after the first checks: share_food only feeds; with recency the calm goals went back to calm >= 8 and fed and calm >= 7.",
+ "variables": [
+  "hunger",
+  "trust",
+  "calm",
+  "attention",
+  "cooperation"
+ ],
+ "noise_sd": 0.4,
+ "drift": {
+  "hunger_per_step": 0.3,
+  "cooperation_pull": 0.15,
+  "calm_from_hunger": -0.1,
+  "note": "cooperation += 0.15 * ((trust + calm) / 2 - cooperation); calm += -0.1 * (hunger - 5); hunger += 0.3"
+ },
+ "start": {
+  "hunger": [
+   5,
+   9
+  ],
+  "trust": [
+   1,
+   5
+  ],
+  "calm": [
+   3,
+   7
+  ],
+  "attention": [
+   1,
+   5
+  ],
+  "cooperation": [
+   0,
+   3
+  ]
+ },
+ "chains": [
+  [
+   "eye_contact",
+   "demo_lever",
+   "guide_hand"
+  ],
+  [
+   "sit_near",
+   "offer_treat",
+   "groom"
+  ],
+  [
+   "say_name",
+   "show_object",
+   "start_game"
+  ],
+  [
+   "lower_voice",
+   "calm_gesture",
+   "quiet_corner"
+  ]
+ ],
+ "rules": {
+  "a2_wrong": -0.5,
+  "a3_wrong": -1.0,
+  "loss_factor": 2.0,
+  "max_errors": 3,
+  "error_margin": 0.5,
+  "recency": [
+   0.0,
+   0.25,
+   0.5,
+   0.75
+  ],
+  "context_wrong": -0.5,
+  "fade_factor": 0.3,
+  "repeat_annoy": 0.5
+ },
+ "actions": [
+  {
+   "id": "eye_contact",
+   "text": "make eye contact with the partner",
+   "a": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "B": []
+  },
+  {
+   "id": "demo_lever",
+   "text": "show how you pull the lever yourself",
+   "a": [
+    0,
+    0,
+    0,
+    1.0,
+    1.0
+   ],
+   "B": [],
+   "fades": [
+    "cooperation",
+    ">=",
+    5
+   ]
+  },
+  {
+   "id": "guide_hand",
+   "text": "guide the partner's hand to pull the lever",
+   "a": [
+    0,
+    0,
+    0,
+    0,
+    3.0
+   ],
+   "B": [],
+   "needs": [
+    "attention",
+    ">=",
+    4
+   ]
+  },
+  {
+   "id": "sit_near",
+   "text": "sit down quietly near the partner",
+   "a": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "B": []
+  },
+  {
+   "id": "offer_treat",
+   "text": "offer a small treat from your open hand",
+   "a": [
+    -1.0,
+    1.0,
+    0,
+    0,
+    0
+   ],
+   "B": [],
+   "fades": [
+    "hunger",
+    "<=",
+    3
+   ]
+  },
+  {
+   "id": "groom",
+   "text": "groom the partner gently",
+   "a": [
+    0,
+    3.0,
+    1.0,
+    0,
+    0
+   ],
+   "B": [],
+   "needs": [
+    "calm",
+    ">=",
+    4
+   ]
+  },
+  {
+   "id": "say_name",
+   "text": "say the partner's name softly",
+   "a": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "B": []
+  },
+  {
+   "id": "show_object",
+   "text": "show the partner an interesting object",
+   "a": [
+    0,
+    0,
+    0,
+    1.5,
+    0
+   ],
+   "B": [],
+   "fades": [
+    "attention",
+    ">=",
+    6
+   ]
+  },
+  {
+   "id": "start_game",
+   "text": "start a game with the object",
+   "a": [
+    0,
+    0,
+    0,
+    3.0,
+    0.5
+   ],
+   "B": [],
+   "needs": [
+    "calm",
+    ">=",
+    3
+   ],
+   "fades": [
+    "attention",
+    ">=",
+    7
+   ]
+  },
+  {
+   "id": "lower_voice",
+   "text": "lower your voice",
+   "a": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "B": []
+  },
+  {
+   "id": "calm_gesture",
+   "text": "make a slow calming gesture",
+   "a": [
+    0,
+    0,
+    1.0,
+    0,
+    0
+   ],
+   "B": [],
+   "fades": [
+    "calm",
+    ">=",
+    6
+   ]
+  },
+  {
+   "id": "quiet_corner",
+   "text": "let the partner rest in a quiet corner",
+   "a": [
+    0,
+    0,
+    3.0,
+    -1.5,
+    0
+   ],
+   "B": [],
+   "needs": [
+    "trust",
+    ">=",
+    3
+   ]
+  },
+  {
+   "id": "share_food",
+   "text": "share your food with the partner",
+   "a": [
+    -2.0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "B": []
+  },
+  {
+   "id": "shout",
+   "text": "shout at the partner",
+   "a": [
+    0,
+    -2.0,
+    -3.0,
+    2.0,
+    -1.0
+   ],
+   "B": []
+  },
+  {
+   "id": "take_food",
+   "text": "take the partner's food away",
+   "a": [
+    2.0,
+    -2.5,
+    -2.0,
+    1.0,
+    -1.5
+   ],
+   "B": []
+  },
+  {
+   "id": "ignore",
+   "text": "ignore the partner",
+   "a": [
+    0,
+    -0.5,
+    0.5,
+    -2.0,
+    -1.0
+   ],
+   "B": []
+  },
+  {
+   "id": "insist",
+   "text": "insist loudly that the partner pulls the lever",
+   "a": [
+    0,
+    -1.0,
+    -1.5,
+    1.0,
+    0.5
+   ],
+   "B": []
+  }
+ ],
+ "goals": [
+  {
+   "text": "the partner trusts you",
+   "conds": [
+    [
+     "trust",
+     ">=",
+     6.5
+    ]
+   ]
+  },
+  {
+   "text": "the partner is willing to cooperate",
+   "conds": [
+    [
+     "cooperation",
+     ">=",
+     6
+    ]
+   ]
+  },
+  {
+   "text": "the partner is attentive and calm",
+   "conds": [
+    [
+     "attention",
+     ">=",
+     7
+    ],
+    [
+     "calm",
+     ">=",
+     5
+    ]
+   ]
+  },
+  {
+   "text": "the partner is very calm",
+   "conds": [
+    [
+     "calm",
+     ">=",
+     7.5
+    ]
+   ]
+  },
+  {
+   "text": "the partner trusts you and is willing to cooperate",
+   "conds": [
+    [
+     "trust",
+     ">=",
+     5.5
+    ],
+    [
+     "cooperation",
+     ">=",
+     5
+    ]
+   ]
+  },
+  {
+   "text": "the partner is fed and calm",
+   "conds": [
+    [
+     "hunger",
+     "<=",
+     3
+    ],
+    [
+     "calm",
+     ">=",
+     7
+    ]
+   ]
+  }
+ ],
+ "rhos": [
+  0.0
+ ],
+ "max_steps": 16
+}

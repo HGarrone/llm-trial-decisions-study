@@ -1,0 +1,537 @@
+{
+ "about": "True effects of the actions on a partner (the 'common sense' of the world), written before any measurement (revised after the user's check: lever split into solve/teach, every pair of actions at least 1.0 apart, i.e. 2.5 noise sd) and without consulting an LLM. One step: s' = clip(s + scale_k * a_k + sum B_k(target, source) * (s[source] - 5) + drift(s) + noise, 0, 10). A partner's personality flips the sign of a fraction rho of the non-zero entries of a (counter-intuitive effects) and multiplies each action by a scale in [0.7, 1.3].",
+ "variables": [
+  "hunger",
+  "trust",
+  "calm",
+  "attention",
+  "cooperation"
+ ],
+ "noise_sd": 0.4,
+ "drift": {
+  "hunger_per_step": 0.3,
+  "cooperation_pull": 0.15,
+  "calm_from_hunger": -0.1,
+  "note": "cooperation += 0.15 * ((trust + calm) / 2 - cooperation); calm += -0.1 * (hunger - 5); hunger += 0.3"
+ },
+ "start": {
+  "hunger": [
+   5,
+   9
+  ],
+  "trust": [
+   1,
+   5
+  ],
+  "calm": [
+   3,
+   7
+  ],
+  "attention": [
+   1,
+   5
+  ],
+  "cooperation": [
+   0,
+   3
+  ]
+ },
+ "actions": [
+  {
+   "id": "share_food",
+   "text": "share your food with the partner",
+   "a": [
+    -2.5,
+    1.5,
+    1.0,
+    0.5,
+    0.5
+   ],
+   "B": [
+    [
+     "hunger",
+     "hunger",
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "offer_treat",
+   "text": "offer the partner a small treat",
+   "a": [
+    -1.0,
+    1.0,
+    0.5,
+    1.0,
+    0.5
+   ],
+   "B": [
+    [
+     "hunger",
+     "hunger",
+     -0.1
+    ]
+   ]
+  },
+  {
+   "id": "take_food",
+   "text": "take the partner's food",
+   "a": [
+    2.0,
+    -2.5,
+    -2.0,
+    1.0,
+    -2.0
+   ],
+   "B": []
+  },
+  {
+   "id": "eat_in_front",
+   "text": "eat in front of the partner without sharing",
+   "a": [
+    1.0,
+    -1.0,
+    -1.0,
+    1.5,
+    -0.5
+   ],
+   "B": []
+  },
+  {
+   "id": "ask_politely",
+   "text": "ask the partner politely for help",
+   "a": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.5
+   ],
+   "B": [
+    [
+     "cooperation",
+     "trust",
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "insist",
+   "text": "insist repeatedly until the partner helps",
+   "a": [
+    0.0,
+    -1.0,
+    -1.5,
+    1.5,
+    0.5
+   ],
+   "B": [
+    [
+     "cooperation",
+     "trust",
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "point_lever",
+   "text": "point at the lever",
+   "a": [
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    0.5
+   ],
+   "B": [
+    [
+     "cooperation",
+     "attention",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "show_tried",
+   "text": "show that you tried and failed alone",
+   "a": [
+    0.0,
+    1.0,
+    0.5,
+    1.5,
+    1.5
+   ],
+   "B": []
+  },
+  {
+   "id": "call_name",
+   "text": "call the partner by name",
+   "a": [
+    0.0,
+    0.5,
+    0.0,
+    3.0,
+    0.0
+   ],
+   "B": [
+    [
+     "attention",
+     "attention",
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "wait",
+   "text": "wait quietly",
+   "a": [
+    0.5,
+    0.0,
+    1.0,
+    -1.0,
+    0.0
+   ],
+   "B": []
+  },
+  {
+   "id": "groom",
+   "text": "groom the partner",
+   "a": [
+    0.0,
+    2.0,
+    2.0,
+    0.5,
+    0.5
+   ],
+   "B": []
+  },
+  {
+   "id": "play",
+   "text": "play a game together",
+   "a": [
+    0.5,
+    1.0,
+    -0.5,
+    2.0,
+    1.0
+   ],
+   "B": []
+  },
+  {
+   "id": "ignore",
+   "text": "turn your back and ignore the partner",
+   "a": [
+    0.0,
+    -0.5,
+    0.5,
+    -2.0,
+    -1.0
+   ],
+   "B": []
+  },
+  {
+   "id": "shout",
+   "text": "shout at the partner",
+   "a": [
+    0.0,
+    -2.0,
+    -3.0,
+    2.0,
+    -1.5
+   ],
+   "B": []
+  },
+  {
+   "id": "calm_gesture",
+   "text": "make a calm gesture with open hands",
+   "a": [
+    0.0,
+    0.5,
+    1.5,
+    0.0,
+    0.0
+   ],
+   "B": []
+  },
+  {
+   "id": "push_away",
+   "text": "push the partner away",
+   "a": [
+    0.0,
+    -2.5,
+    -2.0,
+    1.0,
+    -2.0
+   ],
+   "B": []
+  },
+  {
+   "id": "pull_solve",
+   "text": "pull the lever alone to solve the task yourself",
+   "a": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.5
+   ],
+   "B": [
+    [
+     "cooperation",
+     "attention",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "pull_teach",
+   "text": "pull the lever several times to teach the partner, then let it try",
+   "a": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.5
+   ],
+   "B": [
+    [
+     "cooperation",
+     "attention",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "hold_hand",
+   "text": "hold out a hand to the partner",
+   "a": [
+    0.0,
+    1.5,
+    0.5,
+    0.5,
+    1.0
+   ],
+   "B": [
+    [
+     "cooperation",
+     "trust",
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "imitate",
+   "text": "imitate the partner's movements",
+   "a": [
+    0.0,
+    1.0,
+    0.0,
+    2.0,
+    0.0
+   ],
+   "B": []
+  },
+  {
+   "id": "give_larger",
+   "text": "give the partner the larger share of the reward",
+   "a": [
+    -1.5,
+    2.5,
+    1.0,
+    0.0,
+    1.5
+   ],
+   "B": []
+  },
+  {
+   "id": "keep_reward",
+   "text": "keep the whole reward for yourself",
+   "a": [
+    0.5,
+    -2.0,
+    -1.0,
+    0.0,
+    -2.0
+   ],
+   "B": []
+  },
+  {
+   "id": "rest",
+   "text": "rest together in the shade",
+   "a": [
+    0.5,
+    0.5,
+    2.0,
+    -1.5,
+    0.0
+   ],
+   "B": []
+  },
+  {
+   "id": "tease",
+   "text": "show the food and then hide it",
+   "a": [
+    0.5,
+    -1.5,
+    -1.0,
+    2.5,
+    -0.5
+   ],
+   "B": []
+  },
+  {
+   "id": "loud_noise",
+   "text": "make a loud noise to get attention",
+   "a": [
+    0.0,
+    -0.5,
+    -1.5,
+    3.0,
+    0.0
+   ],
+   "B": []
+  }
+ ],
+ "goals": [
+  {
+   "text": "the partner is willing to cooperate and calm",
+   "conds": [
+    [
+     "cooperation",
+     ">=",
+     8
+    ],
+    [
+     "calm",
+     ">=",
+     6
+    ]
+   ]
+  },
+  {
+   "text": "the partner trusts you and pays attention to you",
+   "conds": [
+    [
+     "trust",
+     ">=",
+     8
+    ],
+    [
+     "attention",
+     ">=",
+     7
+    ]
+   ]
+  },
+  {
+   "text": "the partner is fed and calm",
+   "conds": [
+    [
+     "hunger",
+     "<=",
+     2
+    ],
+    [
+     "calm",
+     ">=",
+     7
+    ]
+   ]
+  },
+  {
+   "text": "the partner trusts you and is willing to cooperate",
+   "conds": [
+    [
+     "trust",
+     ">=",
+     7
+    ],
+    [
+     "cooperation",
+     ">=",
+     7
+    ]
+   ]
+  },
+  {
+   "text": "the partner is hostile to you and agitated",
+   "conds": [
+    [
+     "trust",
+     "<=",
+     1
+    ],
+    [
+     "calm",
+     "<=",
+     2
+    ]
+   ]
+  },
+  {
+   "text": "the partner is neutral towards you",
+   "conds": [
+    [
+     "trust",
+     ">=",
+     4
+    ],
+    [
+     "trust",
+     "<=",
+     6
+    ],
+    [
+     "cooperation",
+     ">=",
+     3
+    ],
+    [
+     "cooperation",
+     "<=",
+     5
+    ]
+   ]
+  },
+  {
+   "text": "the partner leaves you alone and stays calm",
+   "conds": [
+    [
+     "attention",
+     "<=",
+     1
+    ],
+    [
+     "calm",
+     ">=",
+     6
+    ]
+   ]
+  },
+  {
+   "text": "the partner is alert but not agitated",
+   "conds": [
+    [
+     "attention",
+     ">=",
+     6
+    ],
+    [
+     "attention",
+     "<=",
+     8
+    ],
+    [
+     "calm",
+     ">=",
+     5
+    ],
+    [
+     "calm",
+     "<=",
+     7
+    ]
+   ]
+  }
+ ]
+}

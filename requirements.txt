@@ -1,0 +1,3 @@
+numpy>=1.24
+# only for the scripts that ask a local LLM (conjectures, guesses):
+# decidekv[llamacpp] @ git+https://github.com/HGarrone/decidekv@v1.4.1

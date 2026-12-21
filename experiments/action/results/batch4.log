@@ -1,0 +1,135 @@
+=== 27B step 1: conjecture policies (builds the 27B conjecture cache), 4 episodes
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 12281 MiB):
+  Device 0: NVIDIA GeForce RTX 4070 SUPER, compute capability 8.9, VMM: yes, VRAM: 12281 MiB
+load_backend: loaded CUDA backend from E:\AI\PAI_1shot\vendor\llama.cpp-b11312\bin\ggml-cuda.dll
+load_backend: loaded RPC backend from E:\AI\PAI_1shot\vendor\llama.cpp-b11312\bin\ggml-rpc.dll
+load_backend: loaded CPU backend from E:\AI\PAI_1shot\vendor\llama.cpp-b11312\bin\ggml-cpu-alderlake.dll
+  run 1 conjecture-optimistic: 10/60 partners, 1.7 min
+  run 1 conjecture-optimistic: 20/60 partners, 3.8 min
+  run 1 conjecture-optimistic: 30/60 partners, 5.9 min
+  run 1 conjecture-optimistic: 40/60 partners, 8.0 min
+  run 1 conjecture-optimistic: 50/60 partners, 10.1 min
+  run 1 conjecture-optimistic: 60/60 partners, 12.2 min
+run 1/1 conjecture-optimistic: success 0.704 cold 0.600 ms 4.1
+  run 1 conjecture-ucb: 10/60 partners, 12.2 min
+  run 1 conjecture-ucb: 20/60 partners, 12.2 min
+  run 1 conjecture-ucb: 30/60 partners, 12.2 min
+  run 1 conjecture-ucb: 40/60 partners, 12.2 min
+  run 1 conjecture-ucb: 50/60 partners, 12.2 min
+  run 1 conjecture-ucb: 60/60 partners, 12.2 min
+run 1/1 conjecture-ucb: success 0.713 cold 0.650 ms 0.2
+conjecture-optimistic: success 70.4 +- 7.7 %, cold 60.0 +- 12.7 %, wrong_rate 27.6 +- 3.7 %, ms 4.1 +- 0.5
+conjecture-ucb: success 71.2 +- 8.1 %, cold 65.0 +- 12.3 %, wrong_rate 25.7 +- 3.9 %, ms 0.2 +- 0.0
+=== 27B step 2: LLM, K=0, first episode
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 12281 MiB):
+  Device 0: NVIDIA GeForce RTX 4070 SUPER, compute capability 8.9, VMM: yes, VRAM: 12281 MiB
+load_backend: loaded CUDA backend from E:\AI\PAI_1shot\vendor\llama.cpp-b11312\bin\ggml-cuda.dll
+load_backend: loaded RPC backend from E:\AI\PAI_1shot\vendor\llama.cpp-b11312\bin\ggml-rpc.dll
+load_backend: loaded CPU backend from E:\AI\PAI_1shot\vendor\llama.cpp-b11312\bin\ggml-cpu-alderlake.dll
+  run 1 llm-zero: 10/60 partners, 0.9 min
+  run 1 llm-zero: 20/60 partners, 1.4 min
+  run 1 llm-zero: 30/60 partners, 2.0 min
+  run 1 llm-zero: 40/60 partners, 2.5 min
+  run 1 llm-zero: 50/60 partners, 3.1 min
+  run 1 llm-zero: 60/60 partners, 3.7 min
+run 1/1 llm-zero: success 0.383 cold 0.383 ms 284.0
+  run 1 llm-fewshot: 10/60 partners, 4.4 min
+  run 1 llm-fewshot: 20/60 partners, 5.2 min
+  run 1 llm-fewshot: 30/60 partners, 6.0 min
+  run 1 llm-fewshot: 40/60 partners, 6.6 min
+  run 1 llm-fewshot: 50/60 partners, 7.5 min
+  run 1 llm-fewshot: 60/60 partners, 8.2 min
+run 1/1 llm-fewshot: success 0.333 cold 0.333 ms 419.4
+  run 1 llm-digest: 10/60 partners, 9.0 min
+  run 1 llm-digest: 20/60 partners, 9.6 min
+  run 1 llm-digest: 30/60 partners, 10.4 min
+  run 1 llm-digest: 40/60 partners, 11.2 min
+  run 1 llm-digest: 50/60 partners, 12.0 min
+  run 1 llm-digest: 60/60 partners, 12.7 min
+run 1/1 llm-digest: success 0.483 cold 0.483 ms 437.0
+llm-zero: success 38.3 +- 13.0 %, cold 38.3 +- 13.0 %, wrong_rate 29.3 +- 7.2 %, ms 284.0 +- 10.0
+llm-fewshot: success 33.3 +- 12.5 %, cold 33.3 +- 12.5 %, wrong_rate 27.9 +- 6.8 %, ms 419.4 +- 45.9
+llm-digest: success 48.3 +- 13.4 %, cold 48.3 +- 13.4 %, wrong_rate 19.2 +- 5.2 %, ms 437.0 +- 22.8
+llm-fewshot-llm-zero: success diff -5.0 +- 5.5 points, p=0.2464
+llm-digest-llm-zero: success diff +10.0 +- 8.9 points, p=0.0696
+=== 27B step 2: LLM, K=4, first episode
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 12281 MiB):
+  Device 0: NVIDIA GeForce RTX 4070 SUPER, compute capability 8.9, VMM: yes, VRAM: 12281 MiB
+load_backend: loaded CUDA backend from E:\AI\PAI_1shot\vendor\llama.cpp-b11312\bin\ggml-cuda.dll
+load_backend: loaded RPC backend from E:\AI\PAI_1shot\vendor\llama.cpp-b11312\bin\ggml-rpc.dll
+load_backend: loaded CPU backend from E:\AI\PAI_1shot\vendor\llama.cpp-b11312\bin\ggml-cpu-alderlake.dll
+  run 1 llm-zero: 10/60 partners, 0.9 min
+  run 1 llm-zero: 20/60 partners, 1.4 min
+  run 1 llm-zero: 30/60 partners, 2.0 min
+  run 1 llm-zero: 40/60 partners, 2.5 min
+  run 1 llm-zero: 50/60 partners, 3.1 min
+  run 1 llm-zero: 60/60 partners, 3.7 min
+run 1/1 llm-zero: success 0.383 cold 0.383 ms 284.0
+  run 1 llm-fewshot: 10/60 partners, 4.6 min
+  run 1 llm-fewshot: 20/60 partners, 5.4 min
+  run 1 llm-fewshot: 30/60 partners, 6.4 min
+  run 1 llm-fewshot: 40/60 partners, 7.1 min
+  run 1 llm-fewshot: 50/60 partners, 7.8 min
+  run 1 llm-fewshot: 60/60 partners, 8.3 min
+run 1/1 llm-fewshot: success 0.550 cold 0.550 ms 549.3
+  run 1 llm-digest: 10/60 partners, 8.9 min
+  run 1 llm-digest: 20/60 partners, 9.5 min
+  run 1 llm-digest: 30/60 partners, 10.0 min
+  run 1 llm-digest: 40/60 partners, 10.6 min
+  run 1 llm-digest: 50/60 partners, 11.2 min
+  run 1 llm-digest: 60/60 partners, 11.5 min
+run 1/1 llm-digest: success 0.850 cold 0.850 ms 455.3
+llm-zero: success 38.3 +- 13.0 %, cold 38.3 +- 13.0 %, wrong_rate 29.3 +- 7.2 %, ms 284.0 +- 9.8
+llm-fewshot: success 55.0 +- 12.8 %, cold 55.0 +- 12.8 %, wrong_rate 18.6 +- 6.4 %, ms 549.3 +- 23.3
+llm-digest: success 85.0 +- 9.1 %, cold 85.0 +- 9.1 %, wrong_rate 9.9 +- 5.0 %, ms 455.3 +- 19.2
+llm-fewshot-llm-zero: success diff +16.7 +- 16.2 points, p=0.0728
+llm-digest-llm-zero: success diff +46.7 +- 15.1 points, p=0.0001
+=== 8B step 3: hybrids, 4 episodes
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 12281 MiB):
+  Device 0: NVIDIA GeForce RTX 4070 SUPER, compute capability 8.9, VMM: yes, VRAM: 12281 MiB
+load_backend: loaded CUDA backend from E:\AI\PAI_1shot\vendor\llama.cpp-b11312\bin\ggml-cuda.dll
+load_backend: loaded RPC backend from E:\AI\PAI_1shot\vendor\llama.cpp-b11312\bin\ggml-rpc.dll
+load_backend: loaded CPU backend from E:\AI\PAI_1shot\vendor\llama.cpp-b11312\bin\ggml-cpu-alderlake.dll
+  run 1 hybrid-explore: 10/120 partners, 1.2 min
+  run 1 hybrid-explore: 20/120 partners, 2.4 min
+  run 1 hybrid-explore: 30/120 partners, 3.7 min
+  run 1 hybrid-explore: 40/120 partners, 4.8 min
+  run 1 hybrid-explore: 50/120 partners, 6.0 min
+  run 1 hybrid-explore: 60/120 partners, 7.1 min
+  run 1 hybrid-explore: 70/120 partners, 8.2 min
+  run 1 hybrid-explore: 80/120 partners, 9.3 min
+  run 1 hybrid-explore: 90/120 partners, 10.5 min
+  run 1 hybrid-explore: 100/120 partners, 11.4 min
+  run 1 hybrid-explore: 110/120 partners, 12.5 min
+  run 1 hybrid-explore: 120/120 partners, 13.5 min
+run 1/1 hybrid-explore: success 0.619 cold 0.608 ms 251.3
+  run 1 hybrid-shortlist: 10/120 partners, 14.8 min
+  run 1 hybrid-shortlist: 20/120 partners, 16.0 min
+  run 1 hybrid-shortlist: 30/120 partners, 17.4 min
+  run 1 hybrid-shortlist: 40/120 partners, 18.7 min
+  run 1 hybrid-shortlist: 50/120 partners, 20.1 min
+  run 1 hybrid-shortlist: 60/120 partners, 21.3 min
+  run 1 hybrid-shortlist: 70/120 partners, 22.4 min
+  run 1 hybrid-shortlist: 80/120 partners, 23.6 min
+  run 1 hybrid-shortlist: 90/120 partners, 24.9 min
+  run 1 hybrid-shortlist: 100/120 partners, 26.0 min
+  run 1 hybrid-shortlist: 110/120 partners, 27.2 min
+  run 1 hybrid-shortlist: 120/120 partners, 28.6 min
+run 1/1 hybrid-shortlist: success 0.679 cold 0.500 ms 246.5
+  run 1 hybrid-optimistic-digest: 10/120 partners, 30.5 min
+  run 1 hybrid-optimistic-digest: 20/120 partners, 32.5 min
+  run 1 hybrid-optimistic-digest: 30/120 partners, 34.5 min
+  run 1 hybrid-optimistic-digest: 40/120 partners, 36.4 min
+  run 1 hybrid-optimistic-digest: 50/120 partners, 38.5 min
+  run 1 hybrid-optimistic-digest: 60/120 partners, 40.3 min
+  run 1 hybrid-optimistic-digest: 70/120 partners, 42.3 min
+  run 1 hybrid-optimistic-digest: 80/120 partners, 44.1 min
+  run 1 hybrid-optimistic-digest: 90/120 partners, 46.2 min
+  run 1 hybrid-optimistic-digest: 100/120 partners, 48.0 min
+  run 1 hybrid-optimistic-digest: 110/120 partners, 50.2 min
+  run 1 hybrid-optimistic-digest: 120/120 partners, 52.2 min
+run 1/1 hybrid-optimistic-digest: success 0.642 cold 0.533 ms 362.7
+hybrid-explore: success 61.9 +- 5.1 %, cold 60.8 +- 8.9 %, wrong_rate 28.6 +- 2.3 %, ms 251.3 +- 2.6
+hybrid-shortlist: success 67.9 +- 4.3 %, cold 50.0 +- 9.3 %, wrong_rate 30.2 +- 1.9 %, ms 246.5 +- 1.6
+hybrid-optimistic-digest: success 64.2 +- 5.4 %, cold 53.3 +- 9.1 %, wrong_rate 30.0 +- 2.3 %, ms 362.7 +- 1.4
+=== BATCH DONE

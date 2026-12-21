@@ -1,0 +1,1062 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\dkv}{\textsc{DecideKV}}
+\newcommand{\ms}{\,ms}
+\newcommand{\tbd}[1]{\textcolor{red!70!black}{[TBD: #1]}}
+
+\title{Deciding by Trial: a Local LLM Conjectures,\\a Bayesian Forecaster Corroborates}
+\author{Hobey Garrone\\Independent researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An agent often has to choose the action that brings another system---a partner, a device, a market---from its
+current state to a desired one, without knowing in advance what each action does. Classical learners estimate the
+effects from trials and need many of them; a large language model (LLM) knows what actions usually do but does not
+correct itself from evidence. We combine the two with free, local tools. \dkv{}~\cite{decidekv}, a typed-decision
+layer over a local LLM, asks the model for a \emph{conjecture} of the effect of every action on every state
+variable---125 typed questions answered in one prefix-tree pass---and an exact online Bayesian forecaster turns the
+conjecture into a prior that every trial \emph{corroborates} or \emph{refutes}. The agent never sees the true effects:
+it sees the state and the goal, infers the effects from its own trials, and recalibrates the forecaster after each
+one. On a synthetic social world (a partner with five state variables, 25 actions, eight goals including hostile and
+neutral targets, and up to 60\% counter-intuitive effects) we compare twelve policies under identical conditions:
+random choice, the forecaster alone, a classical contextual bandit, the LLM alone (zero-shot, with the raw history of
+trials, with the forecaster's evidence in its prompt), the forecaster with the LLM's conjecture as prior (Thompson or
+optimistic exploration, with and without an analogy kernel between actions), a bandit that starts from the conjecture,
+and an oracle. Three findings stand out. The LLM's knowledge pays off when an algorithm turns it into numbers, not
+when the LLM chooses: an LLM that reads the evidence of its own trials does not learn from it. The way the forecaster
+explores matters as much as what it knows. And methods that start from nothing depend on the order in which the
+options happen to be listed---ties among untried options are broken by position---while the LLM's conjecture breaks
+those ties by meaning and makes the decision robust to the order. In a second world an action may work only after
+another one and nobody says which. There the bandit fails ($4.9 \pm 4.0\%$ of the attempts; expanded uncertainty, $k=2$). The LLM guesses the rules from a description of
+the situation and the trials refute the wrong guesses: the agent reaches $63.8 \pm 14.4\%$, but it misses chains of actions that pay only at the last step. Trying pairs of
+actions on purpose, and growing the pairs that work into longer packets, finds them: on new tasks, success in the last 30 of 100 attempts rises from
+$65.7 \pm 14.5\%$ to $87.3 \pm 7.7\%$, at the same 8\ms{} per decision. Where actions need alternative or double
+preparations, conditions learned as nodes from the LLM's first guess add $11.7 \pm 9.4$ points over packets when the
+guess is right, and nothing with the guess of the LLM we used.
+\end{abstract}
+
+\section{Introduction}
+
+Actions change states. An agent that wants to induce a state---a partner willing to cooperate, a calm one, or a
+hostile one---must predict where each action leads: $s^{k}_{f} = f(s_i, k)$, and choose the $k$ whose predicted
+$s^{k}_{f}$ is closest to the goal. This is the decision problem of PAI-Society, a laboratory of Tomasello-style
+collaboration experiments~\cite{tomasello2009} with artificial agents. The map $f$ is rarely known. It can be learned
+by trial and error, in the sense of Popper's conjectures and refutations~\cite{popper1963}, without any history to
+analyse beforehand: the agent builds its own data as it acts. Because every trial is an intervention,
+$\mathrm{do}(k)$, the effects learned this way are causal and free of the confounding that affects observational
+data~\cite{pearl2009}.
+
+Two families of tools can learn $f$. Classical learners---contextual bandits~\cite{linucb}, Thompson
+sampling~\cite{thompson1933,russo2018}, model-based reinforcement learning with Bayesian dynamics~\cite{pilco}---are
+cheap and principled, but they start from nothing: before the first trials with a new partner they can only guess.
+LLMs know what actions usually do, and they are few-shot learners~\cite{brown2020}; they can also explain, talk and
+change subject, which a bandit cannot. But an LLM alone does not update what it believes from the evidence of its own
+trials, and LLMs are known to judge cause and effect from the meaning of variable names rather than from
+data~\cite{care}.
+
+We ask whether a small local LLM and an exact Bayesian forecaster can be combined so that each does what it is good
+at: the LLM \emph{conjectures} the effects before any trial, the forecaster \emph{corroborates} or \emph{refutes} them
+with every trial, and the decision uses both. Our hypothesis, from the few-shot ability of LLMs, is that the few
+examples supplied by Bayesian corroboration---the forecaster's summary of the trials so far---are enough for the LLM to
+make few wrong choices, while its knowledge of what actions mean gives a useful start before any trial.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item A recipe in which a local LLM, through \dkv, produces in one forward pass a full conjecture of the effects of
+every action on every state variable (typed \texttt{Score} questions evaluated as a prefix tree), used as the prior of
+an exact online Bayesian forecaster that is recalibrated after every trial (Section~\ref{sec:method}).
+\item Two ways of combining LLM and forecaster---evidence written into the LLM's prompt, and conjecture as prior with
+Thompson sampling---and an \emph{analogy} variant in which a trial of one action also informs similar actions through
+a kernel over text embeddings.
+\item A controlled comparison with classical and LLM baselines at three levels of counter-intuitive effects, reporting
+success, cold start, learning curve, wrong actions and time per decision with Type A measurement
+uncertainty~\cite{gum} (Sections~\ref{sec:setup}--\ref{sec:results}), separating the effect of the starting knowledge
+(empty prior or LLM conjecture) from the effect of the exploration rule (Thompson sampling or optimism).
+\item \textbf{Robustness to the order of the options.} We show that learners that start from nothing---the classical
+bandit and the forecaster with an empty prior---change their success by several points when the same 25 actions are
+merely listed in a different order, because the first trials among equally unknown actions go to whichever comes first,
+and that the LLM's conjecture removes this dependence: it ranks the untried actions by what they mean
+(Section~\ref{sec:order}). A tool meant to be used in any condition should not depend on how its options happen to be
+written.
+\end{enumerate}
+
+\section{Related work}\label{sec:related}
+
+\paragraph{Falsifiable and learned world models for LLM agents.}
+EvoBelief~\cite{evobelief} keeps the agent's beliefs about the environment as falsifiable hypotheses, validates them
+with controlled experiments and retires them on counterexamples; WorldLLM~\cite{worldllm} refines natural-language
+hypotheses with curiosity-driven exploration; OPINE-World~\cite{opineworld} learns a programmatic world model online;
+DECKARD~\cite{deckard} grounds an LLM-written world model by verifying it in the environment. POPPER~\cite{popperagent}
+uses LLM agents to design falsification experiments for free-form hypotheses. These works store knowledge as text
+rules or programs, usually written by large hosted models; we keep it as a numeric forecaster with explicit
+uncertainty, and use a small local model only to conjecture and to choose.
+
+\paragraph{LLM priors with learned dynamics.}
+PriorZero~\cite{priorzero} injects LLM priors at the root of a tree search over a learned world model and fine-tunes
+the LLM; Yan et al.~\cite{yan2025} treat the LLM as an action prior in Bayesian inference for reinforcement learning.
+Both train the model and optimise a game reward; we do not train the LLM, and the target is a state to induce.
+
+\paragraph{Thompson and posterior sampling with LLMs.}
+TS-LLM~\cite{tsllm} uses the sampling randomness of an LLM as the posterior of a bandit; Arumugam and
+Griffiths~\cite{arumugam2026} implement posterior sampling for reinforcement learning with LLMs as sampler, policy
+and updater. In both the LLM carries the posterior, at the cost of many generations per decision; here the posterior
+is exact and costs a few milliseconds.
+
+\paragraph{LLM-elicited priors.}
+AutoElicit~\cite{autoelicit} elicits priors for linear predictive models from an LLM and finds them better than
+uninformative priors and than in-context learning when data are few; Selby et al.~\cite{selby2024} report mixed
+agreement with human experts. Our conjecture-as-prior policy applies the idea to action-conditioned dynamics, online.
+
+\paragraph{LLMs and causal structure.}
+PromptBN proposes Bayesian-network structures from variable names alone and ReActBN refines them with
+data~\cite{promptbn}; a survey~\cite{wan2025} maps the area. CARE~\cite{care} finds that LLMs judge causal relations
+mostly from variable names and become \emph{worse} when shown the statistics of causal-discovery algorithms---a warning
+for any policy that writes evidence into the prompt, which we test directly.
+
+\paragraph{Learning the rules of actions and finding processes.}
+Online action-model learning finds by trial when an action can be used and what it does: OHCAM~\cite{ohcam} keeps a belief
+over competing hypotheses and tries the actions on which they disagree, and NOAM~\cite{noam} learns numeric models. Both start
+without an LLM. Mahdavi et al.~\cite{mahdavi2024} let an LLM write the action model and rewrite it after feedback from the
+environment. In Section~\ref{sec:chain} the LLM writes its guess once and the trials change its credit by calculation.
+The same question, which sequence of steps is best, appears in business processes, where the next activity is learned from records of past
+executions~\cite{branchi2022}, and in automated laboratories, where Bayesian optimisation chooses among multi-stage
+workflows~\cite{torresi2025}. LearnAct~\cite{learnact} lets an LLM create new actions and improve them from errors.
+
+\paragraph{Building sequences and hidden conditions.}
+Skill chaining~\cite{skillchaining} builds a chain of skills backward from the goal. Subwords as Skills~\cite{subwords} and PRISE~\cite{prise} merge actions into longer
+ones as a tokenizer merges letters, choosing the pairs that are \emph{frequent} in recorded behaviour. Our packets (Section~\ref{sec:packets}) merge the pairs after which the
+world \emph{reacts differently}, and need no recorded behaviour. Subtask graph inference~\cite{msgi} recovers unknown prerequisites from a few attempts, with an exploration
+policy trained on many tasks. Learned reward machines~\cite{lrm} give the agent a small automaton as memory when the state alone does not tell what
+to do next, which is close to the extension we propose as future work.
+
+\paragraph{Partner modelling.}
+Bayesian partner modelling~\cite{partnermodel} and stochastic theory of mind~\cite{stom} keep a posterior over a
+partner's skill or intentions and serialise it into the LLM's prompt; we estimate instead the effect of the agent's
+own actions on the partner's state.
+
+\section{Method}\label{sec:method}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=6mm and 9mm, >=Stealth,
+  box/.style={draw, rounded corners=2pt, align=center, font=\small, inner sep=4pt, minimum height=9mm},
+  llm/.style={box, fill=blue!8}, fc/.style={box, fill=green!8}, world/.style={box, fill=gray!12},
+  lab/.style={font=\scriptsize, align=center}]
+\node[box] (obs) {state $s_i$\\+ goal (in words)};
+\node[llm, right=of obs] (conj) {\dkv: conjecture\\125 \texttt{Score} questions,\\one prefix-tree pass};
+\node[fc, right=of conj] (fc) {Bayesian forecaster\\$\Delta s = \phi(s)^{\top} W_k$\\exact posterior};
+\node[llm, below=12mm of fc] (dec) {decision\\Thompson sampling, or\\\dkv{} reads the evidence};
+\node[world, below=12mm of obs] (world) {world (simulator only)\\true effects hidden\\from the agent};
+\draw[->] (obs) -- (conj);
+\draw[->] (conj) -- node[lab, above]{prior} (fc);
+\draw[->] (fc) -- node[lab, right]{predicted $s^{k}_{f}$\\and uncertainty} (dec);
+\draw[->] (dec) -- node[lab, above]{action $k$} (world);
+\draw[->] (world) -- node[lab, left]{measured $s_f$} (obs);
+\draw[->, dashed] (world.south east) to[bend right=18] node[lab, below]{trial $(s_i, k, s_f)$: corroborate or refute, recalibrate} (fc.south east);
+\end{tikzpicture}
+\caption{Deciding by trial. The LLM conjectures the effects once per partner; every trial updates the forecaster in
+closed form; the decision uses the forecaster's prediction (Thompson sampling) or gives it to \dkv{} as evidence. The
+table of true effects is used only by the simulator.}\label{fig:loop}
+\end{figure}
+
+\subsection{What the agent sees}
+
+The world is a partner with five state variables on a 0--10 scale: hunger, trust, calm, attention and cooperation. At
+every step the agent sees the partner's current state and the goal, in words and with thresholds (for example
+``the partner is neutral towards you (trust between 4 and 6, cooperation between 3 and 5)''), and chooses one of 25
+actions described in words. \textbf{The table of true effects is never shown to the agent}: it is used only by the
+simulator. The agent learns what the actions do only from its own trials, each a triple $(s_i, k, s_f)$---the state
+before, the action, and the state measured after (Figure~\ref{fig:loop}).
+
+\subsection{The world (simulator only)}
+
+\begin{equation}
+s' = \mathrm{clip}\big(s + A_k + B_k (s - 5) + d(s) + \varepsilon,\ 0,\ 10\big), \qquad \varepsilon \sim
+\mathcal{N}(0, 0.4^2 I).
+\end{equation}
+$A_k$ is the main effect of action $k$; $B_k$ makes a few effects depend on the state (sharing food lowers hunger more
+when the partner is hungry; asking politely raises cooperation more when trust is high). The drift $d(s)$ acts at
+every step whatever the action: hunger grows by 0.3, cooperation moves 15\% of the way toward the mean of trust and
+calm, and a hungry partner loses calm. Every pair of actions differs by at least 1.0 in its effect vector---2.5 noise
+standard deviations---so that a single trial can tell two actions apart. Each partner has a personality: a fraction
+$\rho \in \{0, 0.3, 0.6\}$ of the non-zero entries of $A$ has its sign flipped (counter-intuitive effects, which the
+LLM's common sense cannot know) and each action is scaled by a factor drawn in $[0.7, 1.3]$. There are eight goals:
+four positive (cooperative and calm; trusting and attentive; fed and calm; trusting and cooperative), one hostile, one
+neutral with values inside bands, ``leaves you alone'', and ``alert but not agitated''. The full table is released
+with the code.
+
+\subsection{Conjecture: the LLM's prior in one pass}
+
+For every action $k$ and variable $v$, \dkv{} asks a \texttt{Score} question---``If you $\langle$action$\rangle$ now,
+how does the partner's $\langle v\rangle$ change?''---with five levels described in words, from ``decreases a lot'' to
+``increases a lot''. The 125 questions share one state and are answered in a single forward pass of a prefix tree;
+the expected level, mapped to $\{-2.5, -1, 0, 1, 2.5\}$, is the conjectured effect $\hat{A}_{kv}$. The conjecture is
+made once per partner, at the start of its first episode. Against the common-sense table (before the personality of the
+partner flips any sign), the conjecture of Qwen3-8B has the right sign on $54.8 \pm 0.9\%$ of the 90 non-zero effects
+and a correlation of $0.47 \pm 0.01$ with the true values (120 partners); that of Qwen3.8-27B (Section~\ref{sec:27b})
+$82.3 \pm 0.6\%$ and $0.59 \pm 0.01$ (60 partners). One conjecture takes a median of 3.3\,s on the 8B and 12.2\,s on
+the 27B.
+
+\subsection{Corroboration: the online Bayesian forecaster}
+
+The forecaster predicts the change of the state, $\Delta s = \phi(s)^{\top} W_k$, with $\phi(s) = [1, (s-5)/5]$: the
+intercept is the effect in the middle of the scale, which is what the conjecture estimates. The parameters of all
+actions are estimated jointly with an exact Gaussian posterior (known noise standard deviation 0.6). The prior mean is
+zero, or the conjecture for the intercepts. The prior covariance may correlate the intercepts of two actions through a
+similarity matrix $C_{kj} = \exp(-d_{kj}^2 / 2\ell^2)$, where $d_{kj}$ is the distance between the normalised text
+embeddings of the actions and $\ell$ the median distance: a trial of one action then also moves the estimates of
+similar actions (analogy). After every trial the posterior is updated in closed form; this is the recalibration of the
+forecaster, and its posterior standard deviation is the degree of corroboration of each effect.
+
+\subsection{Decision}
+
+\emph{Forecaster-driven policies} use Thompson sampling: one draw of the parameters from the posterior, the predicted
+state for every action, and the action whose predicted state is closest to the goal (sum of the amounts missing to
+each threshold). \emph{LLM-driven policies} let \dkv{} choose among the 25 actions, held in a resident prefix of the KV
+cache; the state given to it holds the partner's state and the goal, plus either nothing, the last 16 raw trials, or
+the forecaster's current prediction (mean and standard deviation) for every action tried so far.
+
+\section{Experimental setup}\label{sec:setup}
+
+\begin{table}[t]
+\centering\small
+\caption{The twelve policies. All use the same partners, start states, goals and noise. Exploration: TS, Thompson
+sampling; opt., optimism (prediction minus one standard deviation); UCB, upper confidence bound of the bandit.}
+\label{tab:policies}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+Policy & LLM & Learns from trials & Exploration & Role \\
+\midrule
+random & -- & -- & -- & floor \\
+forecast & -- & forecaster, empty prior & TS & forecasting only \\
+forecast-optimistic & -- & forecaster, empty prior & opt. & forecasting only \\
+linucb & -- & usefulness of each action~\cite{linucb} & UCB & classical method \\
+llm-zero & \dkv{} chooses & -- & -- & no forecasting \\
+llm-history & \dkv{} chooses & raw trials in the prompt & -- & in-context learning~\cite{autoelicit,care} \\
+llm-evidence & \dkv{} chooses & forecaster's predictions in the prompt & -- & partner
+modelling~\cite{partnermodel} \\
+conjecture & \dkv{} conjectures & forecaster, conjecture as prior & TS & elicited prior~\cite{autoelicit} \\
+conjecture-optimistic & \dkv{} conjectures & forecaster, conjecture as prior & opt. & ours \\
+conjecture-analogy & \dkv{} conjectures & as conjecture, analogy kernel & TS & ours \\
+conjecture-ucb & \dkv{} conjectures & bandit corrects the conjectured usefulness & UCB & ours \\
+oracle & -- & true expected effects & -- & ceiling \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Model: Qwen3-8B~\cite{qwen3} in llama.cpp on one consumer GPU (RTX 4070 SUPER, 12\,GB), through \dkv; text
+embeddings: Qwen3-Embedding-4B. 120 partners (40 for each $\rho$), four episodes per partner with knowledge kept across
+the episodes of a partner and reset for the next one, at most 12 actions per episode, two runs. All policies meet the
+same start states, goals and noise sequences (common random numbers). Metrics: success rate; cold start (success in
+the first episode with a partner); learning curve (success by episode); wrong actions (actions after which the distance
+to the goal grew); steps; final distance; median time per decision, including the forecaster. Uncertainty (Type A, as
+in the GUM~\cite{gum}): repeatability over runs and finite set of partners by bootstrap over partners (2{,}000
+resamples), combined in quadrature, $U = 2u_c$; differences between policies are paired by partner (bootstrap) with a
+sign-flip test. Every policy is compared with no forecasting (llm-zero), forecasting only (forecast) and the classical
+method (linucb).
+
+\section{Results}\label{sec:results}
+
+\subsection{Main comparison (original order of the actions)}
+
+\begin{table}[t]
+\centering\small
+\caption{Full run, Qwen3-8B, 120 partners $\times$ 4 episodes $\times$ 2 runs, actions in the order of the
+effects table. Success in \%, $\pm U$ ($k=2$). Wrong: wrong actions in the first episode. The three new policies of
+Section~\ref{sec:order} were run in a separate process on the same partners, start states, goals and noise
+(conjecture reproduced: 54.7\% against 54.9\%).}\label{tab:main}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Policy & Success & $\rho=0$ & $\rho=0.3$ & $\rho=0.6$ & Cold start & Wrong & ms \\
+\midrule
+oracle & 99.6 $\pm$ 0.6 & 100 & 99.4 & 99.4 & 100 & 0.05 & 0.1 \\
+conjecture-optimistic & 64.6 $\pm$ 5.1 & & & & 52.5 $\pm$ 9.0 & & 4.0 \\
+forecast-optimistic & 63.3 $\pm$ 4.3 & & & & 40.8 $\pm$ 8.9 & & 4.0 \\
+conjecture-ucb & 60.6 $\pm$ 6.0 & & & & 55.0 $\pm$ 8.9 & & 0.2 \\
+linucb & 57.9 $\pm$ 4.6 & 73.1 $\pm$ 6.8 & 53.8 $\pm$ 8.1 & 46.9 $\pm$ 6.6 & 56.7 $\pm$ 8.9 & 3.11 & 0.2 \\
+conjecture & 54.9 $\pm$ 4.7 & 78.1 $\pm$ 7.2 & 48.1 $\pm$ 8.0 & 38.4 $\pm$ 6.8 & 42.5 $\pm$ 9.0 & 3.89 & 3.6 \\
+conjecture-analogy & 52.5 $\pm$ 4.9 & 76.2 $\pm$ 9.1 & 46.6 $\pm$ 6.3 & 34.7 $\pm$ 9.0 & 41.7 $\pm$ 9.5 & 3.99 & 3.9 \\
+forecast & 44.0 $\pm$ 4.5 & 54.1 $\pm$ 8.0 & 37.5 $\pm$ 6.4 & 40.3 $\pm$ 6.2 & 30.4 $\pm$ 6.7 & 4.81 & 3.9 \\
+llm-zero & 32.1 $\pm$ 5.6 & 56.2 $\pm$ 9.1 & 25.6 $\pm$ 8.0 & 14.4 $\pm$ 5.7 & 30.8 $\pm$ 8.3 & 3.54 & 114 \\
+llm-evidence & 29.8 $\pm$ 5.1 & 43.8 $\pm$ 7.9 & 30.0 $\pm$ 9.7 & 15.6 $\pm$ 6.0 & 31.7 $\pm$ 8.5 & 3.52 & 223 \\
+llm-history & 27.7 $\pm$ 5.0 & 40.6 $\pm$ 8.2 & 29.4 $\pm$ 8.8 & 13.1 $\pm$ 6.4 & 29.2 $\pm$ 8.2 & 3.72 & 291 \\
+random & 20.3 $\pm$ 3.1 & 26.9 & 16.6 & 17.5 & 26.7 $\pm$ 6.9 & 5.01 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main} gives the results in the original order of the actions; all differences below are paired by
+partner, in points, $\pm U$.
+
+\emph{The conjecture is worth it as a prior.} The forecaster that starts from the conjecture beats the same forecaster
+with an empty prior by $10.9 \pm 5.0$ points ($p<0.001$), at no cost per decision (3.6\ms); the price is one conjecture
+of 125 questions per partner, a median of 3.3\,s.
+
+\emph{The LLM that chooses does not learn.} Giving it the forecaster's evidence changes its success by $-2.3 \pm 4.6$
+points, giving it the raw history by $-4.4 \pm 4.7$; its learning curves are flat (llm-zero 30.8, 30.0, 30.8 and 36.7\%
+in episodes 1 to 4). At $\rho=0$ the LLM alone is as good as the empty-prior forecaster after its training (56.2 against
+54.1\%): its knowledge is good, but it does not use the data. In this form and at 8B the few-shot hypothesis is not
+supported, in agreement with CARE~\cite{care}; Section~\ref{sec:fair} gives the LLM a fairer test.
+
+\emph{The conjecture and the bandit are equivalent on average but strong in different places.} The difference between
+conjecture (Thompson) and LinUCB is $-3.0 \pm 4.7$ points ($p=0.21$). The conjecture is ahead at $\rho=0$ (78.1 against
+73.1\%), where common sense is right; LinUCB at $\rho=0.6$ (46.9 against 38.4\%), where it is often wrong, and at cold
+start. The learning curves meet in episodes 3--4, at about 62\%. LinUCB also makes the fewest wrong actions in the first
+episode (3.11 out of up to 12, against 3.89 for the conjecture, 4.81 for the empty-prior forecaster and 5.01 for random
+choice).
+
+\emph{Analogy does not help.} Correlating similar actions costs $2.4$ points against the conjecture alone: actions that
+are close in meaning can have opposite effects.
+
+\subsection{Exploration matters as much as knowledge}
+
+Replacing Thompson sampling by optimism (predicted distance minus one standard deviation) lifts the empty-prior
+forecaster from 44.0 to 63.3\% and the conjecture forecaster from 54.9 to 64.6\% (original order). With an empty prior,
+Thompson sampling draws arbitrary effects for the untried actions and wastes trials on absurd ones; optimism tries the
+actions whose effect is uncertain \emph{and} plausibly useful. Table~\ref{tab:twobytwo} separates the two factors,
+prior and exploration, averaging over the seven orders of the actions of Section~\ref{sec:order}.
+
+\begin{table}[t]
+\centering\small
+\caption{Prior $\times$ exploration. Success in \%: mean over seven fixed orders of the actions, and with a different
+order for every partner ($\pm U$). Same partners, start states, goals and noise in every cell.}\label{tab:twobytwo}
+\begin{tabular}{lcc}
+\toprule
+ & Thompson sampling & Optimism \\
+\midrule
+Empty prior & 45.1; $43.1 \pm 4.7$ & 65.9; $64.8 \pm 4.1$ \\
+Conjecture as prior & 53.2; $53.0 \pm 6.0$ & 64.0; $64.2 \pm 5.3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Optimism is worth about 21 points with an empty prior and 11 with the conjecture; the conjecture is worth 8--10 points
+with Thompson sampling and nothing on average with optimism ($-0.6 \pm 5.5$ with the order per partner). The two
+factors overlap: both keep the agent away from absurd first trials, so either one gives most of the gain. What the
+conjecture adds to the optimistic forecaster is not a higher mean but independence from the order of the options.
+
+\subsection{Robustness to the order of the options}\label{sec:order}
+
+\emph{Definition.} The same 25 actions are shown to the agent in different orders: the order of the effects table
+(orig), reversed (rev), five random orders (shuffle1--5, the same for every partner), and a different random order for
+every partner (the robust default). The true effects do not change; only the position of each action in the list
+does. A method is order-sensitive if its success changes with the order.
+
+\emph{Mechanism.} Before any trial, a learner that starts from nothing sees all actions as equally unknown; its rule
+(the largest upper confidence bound, the smallest optimistic distance) ties, and the tie is broken by position. The
+first trials---which decide the cold start and shape what is learned next---therefore go to whichever actions happen
+to be listed first. The LLM's conjecture breaks those ties by meaning: it ranks the untried actions by what they are
+expected to do.
+
+\emph{Measurements} (success in \%, each value $\pm U \approx 4$--6 points; 120 partners $\times$ 4 episodes
+$\times$ 2 runs per order):
+\begin{center}\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+Policy & orig & rev & s1 & s2 & s3 & s4 & s5 & mean & sd & range & per partner \\
+\midrule
+forecast-optimistic & 63.3 & 70.2 & 73.3 & 66.0 & 64.8 & 62.9 & 60.4 & 65.9 & 4.5 & 12.9 & 64.8 $\pm$ 4.1 \\
+conjecture-optimistic & 64.6 & 64.2 & 64.8 & 63.3 & 64.0 & 63.1 & 63.7 & 64.0 & 0.6 & 1.7 & 64.2 $\pm$ 5.3 \\
+conjecture-ucb & 60.6 & 61.5 & 61.7 & 60.6 & 60.2 & 60.4 & 62.7 & 61.1 & 0.9 & 2.5 & 60.8 $\pm$ 5.9 \\
+linucb & 57.9 & 56.2 & 65.4 & 56.0 & 56.7 & 51.2 & 49.0 & 56.1 & 5.2 & 16.5 & 57.7 $\pm$ 5.0 \\
+conjecture & 54.7 & 52.4 & 54.4 & 54.6 & 51.2 & 50.9 & 54.5 & 53.2 & 1.7 & 3.8 & 53.0 $\pm$ 6.0 \\
+forecast & 44.0 & 42.8 & 47.2 & 45.1 & 44.3 & 47.3 & 44.9 & 45.1 & 1.7 & 4.5 & 43.1 $\pm$ 4.7 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+Times, with the order per partner (per decision $\pm U$; per partner, four episodes plus the conjecture): forecast-optimistic
+$3.9 \pm 0.1$\ms, 0.17\,s; conjecture-optimistic $3.9 \pm 0.1$\ms, 3.50\,s; conjecture-ucb $0.2$\ms, 3.33\,s; linucb
+$0.2$\ms, 0.01\,s; conjecture $3.8$\ms, 3.51\,s; forecast $3.8$\ms, 0.21\,s. For comparison, the LLM choosing
+directly (original order): llm-zero $114 \pm 1$\ms{} per decision, 4.47\,s per partner; llm-evidence $223 \pm 7$\ms,
+9.30\,s; llm-history $291 \pm 3$\ms, 11.14\,s. The conjecture (125 \texttt{Score} questions in one prefix-tree pass)
+takes a median of 3{,}319\ms{} (interquartile range 3{,}313--3{,}324\ms, 120 partners).
+
+Cold start, range over the seven orders: linucb 25.0 points, forecast-optimistic 18.3, conjecture-optimistic 3.3,
+conjecture-ucb 5.8. Paired with the order shuffled per partner: conjecture-optimistic $-$ linucb $= +6.5 \pm 5.3$
+($p=0.024$), forecast-optimistic $-$ linucb $= +7.1 \pm 4.9$ ($p=0.006$), conjecture-ucb $-$ linucb $= +3.1 \pm 5.9$.
+Over the fixed orders conjecture-optimistic beats linucb on six of seven (from $+7$ to $+15$ points, $p<0.05$; on orig
+the difference is from separate processes).
+
+\emph{Reading.} The methods that start from the conjecture move by 1.7--3.8 points across orders; those that start
+from nothing by 12.9--16.5. The contribution of the conjecture depends on the learner: for the optimistic forecaster it
+does not raise the mean (64.0 against 65.9 over the fixed orders; 64.2 against 64.8 per partner) but removes the
+dependence on the order (range 12.9 $\to$ 1.7 points); for the Thompson forecaster it raises the mean by about 8--10
+points; for the bandit it does both (mean 61.1 against 56.1, range 2.5 against 16.5). With one fixed list of options,
+as in a deployed tool, robustness means not risking 60\% or 73\% depending on how the options happen to be written.
+
+\emph{Two alternatives with the same average.} The paired difference conjecture-optimistic $-$ forecast-optimistic is
+$-0.6 \pm 5.5$ points with the order shuffled per partner ($p=0.88$; cold start $0.0 \pm 11.2$), and between $-8.5$
+and $+3.3$ points over the fixed orders (the empty-prior forecaster significantly ahead on two of seven, equivalent on
+five). We therefore recommend two options with equivalent average success, to be chosen by need:
+\begin{center}\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+ & A. reliable: conjecture-optimistic & B. light: forecast-optimistic \\
+\midrule
+Mean success (7 orders; per partner) & 64.0\%; $64.2 \pm 5.3\%$ & 65.9\%; $64.8 \pm 4.1\%$ \\
+Time per decision; per episode; per partner & $3.9 \pm 0.1$\ms; 44\ms; 3.50\,s & $3.9 \pm 0.1$\ms; 43\ms; 0.17\,s \\
+Range over the orders: success; cold start & 1.7; 3.3 points & 12.9; 18.3 points \\
+LLM & one conjecture per partner (median 3{,}319\ms, GPU) & none (forecaster on CPU) \\
+Explains, talks, changes subject & yes & no \\
+\bottomrule
+\end{tabular}}
+\end{center}
+A gives the same result whatever the order of the options and keeps the LLM in the loop; B needs no LLM but its result
+with one fixed list of options is partly a matter of luck.
+
+\emph{The LLM alone is the most order-sensitive of all.} llm-zero with the reversed order: $13.3 \pm 3.6\%$ against
+$32.1 \pm 5.6\%$ in the original order---below random choice. An LLM choosing directly among 25 listed options has a
+strong position bias; one more reason to let it conjecture and let an algorithm choose.
+
+\subsection{A fair few-shot test of the LLM}\label{sec:fair}
+
+This test uses Qwen3-8B, the order shuffled per partner and the same 120 partners. The first LLM policies were unfair to the LLM: llm-history
+showed raw trials (failures included) and llm-evidence the predicted change of five variables, which the LLM had to
+combine with the goal in one step. Two new policies: \emph{llm-fewshot} shows the four most similar positive trials
+(same goal variables, nearest state); \emph{llm-digest} shows, for every action tried, only how much closer to the goal
+(or further) the forecaster predicts it would bring the partner now, unsorted. Every method receives the same $K$
+positive demonstrations before the first episode (the best action from $K$ other start states): the LLM as examples in
+its prompt, the other methods as observed trials.
+
+\emph{With demonstrations} (first episode, success \%; $U \approx 6$--9 points; ms per decision):
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Policy & $K=0$ & $K=2$ & $K=4$ & $K=8$ & ms \\
+\midrule
+llm-digest & 35.0 & 60.8 & 75.8 & 88.3 & 229--253 \\
+forecast-optimistic & 49.2 & 63.3 & 73.3 & 78.3 & 4.0 \\
+linucb & 59.2 & 66.7 & 68.3 & 74.2 & 0.2 \\
+conjecture-optimistic & 49.2 & 64.2 & 69.2 & 67.5 & 4.1 \\
+llm-fewshot & 35.8 & 47.5 & 48.3 & 59.2 & 148--183 \\
+llm-zero & 35.8 & 35.8 & 35.8 & 35.8 & 114--116 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Paired, llm-digest $-$ linucb: $-24.2 \pm 10.6$ ($K=0$), $-5.8 \pm 9.6$ ($K=2$), $+7.5 \pm 9.6$ ($K=4$), $+14.2 \pm
+9.0$ ($K=8$, $p=0.004$); against forecast-optimistic $+10.0 \pm 8.7$ at $K=8$ ($p=0.035$); wrong actions at $K=8$:
+$-14.2 \pm 4.1$ points against linucb. With eight good examples the 8B LLM is the most accurate method: it is a few-shot
+learner when the forecaster gives it the prediction in digestible form (one number per action). Cost: about 250\ms{}
+per decision against 0.2\ms{} (linucb) and 4\ms{} (forecaster).
+
+\emph{Without demonstrations, learning from its own trials} (4 episodes): llm-digest $34.4 \pm 5.3\%$ (episodes 1--4:
+35, 28, 33, 41), llm-zero $30.0 \pm 5.5$, llm-fewshot $21.5 \pm 4.4$ (positive examples from other goals mislead it),
+against forecast-optimistic $64.8 \pm 4.1$ and linucb $57.7 \pm 5.0$; paired llm-digest $-$ linucb $= -23.3 \pm 6.3$.
+\emph{Reading:} the LLM is an excellent exploiter but does not explore. Given good examples it uses them better than any
+other method; on its own it keeps choosing among the few actions it has already tried. The classical methods are built
+to explore. Combining them---an algorithm explores, the LLM chooses once it has good evidence---is the next design to
+test (Section~\ref{sec:hybrid}).
+
+\subsection{A larger model: Qwen3.8-27B}\label{sec:27b}
+
+The test uses the same partners (the first 60 of the 120, 20 for each $\rho$), same order per partner, one run; the 27B hybrid
+model (IQ2\_S quantisation, 12\,GB GPU) replaces the 8B as conjecturer or decider, everything else unchanged. The 8B
+and classical references are the same partners taken from the runs above, so the differences are paired.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Policy (4 episodes, $K=0$) & success \% & cold \% & ms/decision & one-off per partner \\
+\midrule
+conjecture-ucb, 27B conjecture & $71.2 \pm 8.1$ & $65.0 \pm 12.3$ & 0.2 & 12.2\,s \\
+conjecture-optimistic, 27B conjecture & $70.4 \pm 7.7$ & $60.0 \pm 12.7$ & 4.1 & 12.2\,s \\
+conjecture-optimistic, 8B conjecture & $62.5 \pm 8.3$ & $56.7 \pm 13.0$ & 3.9 & 3.3\,s \\
+conjecture-ucb, 8B conjecture & $61.3 \pm 8.8$ & $60.0 \pm 12.9$ & 0.2 & 3.3\,s \\
+forecast-optimistic & $61.3 \pm 6.5$ & $45.0 \pm 12.7$ & 3.9 & -- \\
+linucb & $56.2 \pm 7.6$ & $60.0 \pm 12.8$ & 0.2 & -- \\
+forecast & $42.5 \pm 6.7$ & $33.3 \pm 14.0$ & 3.8 & -- \\
+\bottomrule
+\end{tabular}
+\end{center}
+Paired, conjecture-ucb with the 27B conjecture: $+10.0 \pm 6.6$ points over the same policy with the 8B conjecture
+($p=0.006$), $+15.0 \pm 8.2$ over linucb ($p=0.001$), $+10.0 \pm 7.6$ over forecast-optimistic ($p=0.018$); cold start
+$+20.0 \pm 12.9$ over forecast-optimistic ($p=0.008$). conjecture-optimistic with the 27B: $+7.9 \pm 6.3$ over the 8B
+($p=0.02$), $+14.2 \pm 7.3$ over linucb ($p=0.0005$). Learning curve of conjecture-ucb (27B), episodes 1--4: 65, 70, 73,
+77\%. \emph{Reading:} a better conjecture is worth about ten points, and with conjecture-ucb it costs nothing per
+decision: the price is one conjecture per partner (125 \texttt{Score} questions, 12.2\,s on the 27B against 3.3\,s on
+the 8B). This is the best long-term result so far: the bandit's speed with the larger model's knowledge.
+
+\emph{The 27B as decider, first episode} (60 partners):
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Policy & $K=0$, 8B & $K=0$, 27B & $K=4$, 8B & $K=4$, 27B \\
+\midrule
+llm-digest & 40.0 (227\ms) & 48.3 (437\ms) & 73.3 (240\ms) & \textbf{85.0} (455\ms) \\
+llm-fewshot & 45.0 (148\ms) & 33.3 (419\ms) & 48.3 (183\ms) & 55.0 (549\ms) \\
+llm-zero & 38.3 (116\ms) & 38.3 (284\ms) & 38.3 (115\ms) & 38.3 (284\ms) \\
+linucb & \multicolumn{2}{c}{60.0 (0.2\ms)} & \multicolumn{2}{c}{66.7 (0.2\ms)} \\
+forecast-optimistic & \multicolumn{2}{c}{45.0 (3.9\ms)} & \multicolumn{2}{c}{68.3 (4.0\ms)} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Uncertainty about $\pm 13$ points on single values (60 partners). Paired at $K=4$: llm-digest 27B $-$ 8B $= +11.7 \pm
+11.6$ ($p=0.096$, at the edge of the uncertainty); 27B llm-digest $-$ linucb $= +18.3 \pm 13.1$ ($p=0.014$), $-$
+forecast-optimistic $= +16.7 \pm 13.5$ ($p=0.03$). At $K=0$ the 27B llm-zero is exactly as good as the 8B ($38.3$
+both) and below linucb ($-21.7 \pm 15.1$, $p=0.013$). \emph{Reading:} the larger model uses four demonstrations
+better (85\%, the best first-episode result measured), but it does not explore better by itself; it costs about twice
+the time of the 8B per decision. (The 27B ran with five resident prefixes instead of seven to leave memory to the
+operating system: with seven, part of the model was moved to system memory and the run slowed down by an order of
+magnitude; with five the conjecture time is unchanged.)
+
+\subsection{Hybrids: the algorithm explores, the LLM chooses}\label{sec:hybrid}
+
+We tested three designs that give the exploration to an algorithm and the choice to the LLM (Qwen3-8B, 120 partners, 4
+episodes, $K=0$, order per partner): \textbf{hybrid-explore}, LinUCB chooses the first 8 trials with a partner, then
+llm-digest chooses with the forecaster trained on all trials; \textbf{hybrid-optimistic-digest}, llm-digest also shows
+the untried actions with an optimistic estimate (conjecture plus uncertainty); \textbf{hybrid-shortlist}, the
+optimistic forecaster proposes three actions (in list order, not ranked) and the LLM chooses among them, the others
+excluded from the resident list.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrl}
+\toprule
+Policy & success \% & cold \% & ms/decision & episodes 1--4 \\
+\midrule
+hybrid-shortlist & $67.9 \pm 4.3$ & $50.0 \pm 9.3$ & 247 & 50, 65, 74, 82 \\
+forecast-optimistic & $64.8 \pm 4.1$ & $49.2 \pm 9.2$ & 3.9 & 49, 65, 68, 78 \\
+hybrid-optimistic-digest & $64.2 \pm 5.4$ & $53.3 \pm 9.1$ & 363 & 53, 63, 70, 70 \\
+hybrid-explore & $61.9 \pm 5.1$ & $60.8 \pm 8.9$ & 251 & 61, 63, 58, 65 \\
+linucb & $57.7 \pm 5.0$ & $59.2 \pm 9.0$ & 0.2 & 59, 50, 58, 63 \\
+llm-digest & $34.4 \pm 5.3$ & $35.0 \pm 8.5$ & 246 & 35, 28, 33, 41 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Paired: every hybrid beats llm-digest by 27--34 points ($p<0.001$): giving the exploration to an algorithm removes the
+LLM's main weakness. hybrid-shortlist $-$ linucb $= +10.2 \pm 4.7$ ($p=0.0002$), but cold start $-9.2 \pm 8.3$
+($p=0.04$); hybrid-shortlist $-$ forecast-optimistic $= +3.1 \pm 3.6$ ($p=0.12$, not significant);
+hybrid-optimistic-digest $-$ linucb $= +6.5 \pm 5.9$ ($p=0.036$); hybrid-explore $-$ linucb $= +4.2 \pm 5.8$ ($p=0.18$).
+(Times: medians over all decisions; for hybrid-explore the first eight decisions of each partner take 0.2\ms.)
+\emph{Reading:} in this world the LLM inside a hybrid adds nothing measurable over the algorithm that guides it
+(forecast-optimistic alone is as accurate at 4\ms{} instead of 250\ms). The value of the LLM here is in the prior
+(conjecture, Section~\ref{sec:27b}) and in the use of demonstrations, not in choosing step by step. Whether the hybrids
+pay where common sense matters more than repetition is the question of the anti-bandit world.
+
+\emph{What to use in this world.} no examples, long-term use: conjecture-ucb with the best available
+conjecturer (0.2\ms{} per decision plus one conjecture per partner: 3\,s on the 8B, 12\,s on the 27B); no conjecture
+possible or speed only: linucb (0.2\ms); at least four good examples and 250--450\ms{} per decision acceptable:
+llm-digest, best with the larger model (and the LLM can explain its choices); otherwise forecast-optimistic (4\ms).
+The hybrids are not needed in this world. In an anti-bandit world (thresholds, sequences, delayed rewards, changing
+goals) they do not hold: in the chain world linucb succeeds in less than 5\% of the attempts (Section~\ref{sec:short}).
+
+\subsection{How bandit-friendly is the world?}
+
+For every goal, repeating one well-chosen action reaches the goal in 84--100\% of the episodes (computed on the
+true table), and the oracle uses 1.6--2.9 distinct actions per episode. The world is therefore strongly
+bandit-friendly: finding the right lever and repeating it is enough, which favours learners of usefulness (LinUCB) over
+learners of effects. By goal (point estimates, 53--67 episodes each, about $\pm 12$ points): the model-based conjecture
+is ahead where the right action changes along the way (bands with overshoot: ``alert but not agitated'' 62 vs 45\%;
+``hostile'' 81 vs 70\%), LinUCB where one lever suffices (``trusting and cooperative'' 71 vs 58\%), and the LLM alone
+where the meaning of the actions suffices (``fed and calm'' 55\%, the best). A world where repeating one lever does
+not work, because an action pays only after another, is the subject of Section~\ref{sec:chain}.
+
+\paragraph{An engineering note on \dkv.}
+For \texttt{Score} questions with short level lists, the order of the prompt segments matters for this task. On a
+probe of 30 effects, levels described in words agreed with the true sign in 70\% of the cases with each option list
+before the state, and in 40\% with the state first (the order that \dkv{} chooses automatically for two or more short
+lists); levels described by numbers agreed in 40\% in both orders. In the paper on \dkv{} the state-first order was the
+more accurate one on Typed Decisions with Qwen3-8B, so the best order depends on the task.
+
+\section{When the order of actions matters}\label{sec:chain}
+
+In the world above one good action, repeated, reaches every goal, so a bandit does well. Here an action may work only after
+another one, and nobody says which. This is the general case we care about: a person describes the situation, lists the actions and
+what can be measured, and states the goal. How to reach it is left to the agent, because the person may not know either.
+
+\subsection{The chain world}
+
+The partner has the same five variables. Nineteen actions are available. Eight of them need a specific action just before: the
+partner lets its hand be guided to a lever only after it has seen how the lever works, and is frightened if it is groomed before
+someone has sat next to it. Out of order, a third step harms and a second step does nothing. Repeating an action soon
+afterwards weakens it, and some actions have little effect once their purpose is fulfilled. Three mistakes end an attempt of at
+most 16 actions. One of the eight links is a habit of this partner and can only be found by trying. A \emph{series} is the same task
+repeated for 100 attempts by a learner that never forgets.
+
+\subsection{Four modes, from the least to the most information}\label{sec:modes}
+
+In every mode the agent sees the state after each action and the goal. What changes is what it is told about the rules.
+
+\begin{description}
+\item[Actions only.] The agent gets the list of actions, the variables it can measure and the goal. It finds the rules by trying,
+with the refutation described below. No LLM is used.
+\item[Context (the general case).] The agent also gets a description of the situation, in words: who the partner is and which objects are
+around. The description does not contain the rules. An LLM reads it once, before the first attempt, and guesses them. The attempts then confirm or
+refute each guess.
+\item[Rules in words.] The same, but the description also explains in plain sentences how the partner reacts to each action. The LLM
+translates the sentences into rules, and the attempts correct its errors.
+\item[Rules by hand.] A person writes the exact rules in the program. The agent learns only how much each action changes the
+state. No LLM is used.
+\end{description}
+
+\subsection{Refutation: how the rules are found}
+
+For every action the agent lists every rule that could hold: which action must come just before it (or none), whether it is a second
+or a third step, in which condition it harms, and in which it adds little. With 19 actions this makes 4{,}477 hypotheses per action.
+
+Take grooming. One hypothesis says that it needs no preparation, so it predicts that trust rises. Another says that it works only
+after sitting next to the partner, so without that it predicts harm. The agent grooms at once and trust falls: the first
+hypothesis loses credit, the second gains it. Formally, hypothesis $h$ predicts the change of the state as
+$\Delta s = x_h^{\top} w$, where $x_h$ describes the situation as $h$ sees it and $w$ are the effects, estimated by Bayesian linear
+regression. Its credit is
+\[
+P(h \mid \text{trials}) \;\propto\; P(h)\prod_{t} p\bigl(\Delta s_t \mid h, \text{earlier trials}\bigr).
+\]
+To act, the agent takes the most credible hypothesis and effects of every action, computes the outcome of sequences of three actions and does
+only the first action of the best one. It then looks at the real state, corrects its beliefs and computes a new sequence, so a wrong
+forecast costs one action.
+
+The LLM enters only through the starting credit $P(h)$. It writes the sequences it would follow, then names for every action the one that
+must come before it. It answers three times, with the actions listed in different orders, and the answers are counted as votes. The
+votes weigh 80\% and a uniform distribution 20\%, so that a wrong guess can still be refuted.
+
+The agent is not told the rules, but it does know which \emph{kinds} of rules can exist, and by how much an action out of order is
+weakened or reversed. Section~\ref{sec:lesshelp} shows what happens when the second piece of knowledge is wrong.
+
+\subsection{How we measure}\label{sec:chain-measure}
+
+The result of a method is the share of successes in each series (in the first 10 attempts, the last 30 and all 100), averaged over 24 series. Every series has its
+own partner, starting state, random numbers and goal, and all methods meet the same series. The uncertainty is the Type~A standard
+uncertainty $u$ of that mean, estimated by resampling the series with replacement 4{,}000 times and taking the standard deviation; we report
+$U = 2u$. Each series is run once, so $u$ also contains the repeatability of the method. To compare two methods we take the difference
+between them in each series and resample those differences; we call a difference significant when it is larger than its $U$.
+The guesses of the rules were collected five times and resampled together with the series, so $U$ includes their variation; the guess of the
+effects was collected once. The time per decision is the median over all decisions, measured with one method running at a time. It is the time to choose; after each action the refutation also needs about 8 ms to learn, the other calculation methods less than 0.1 ms.
+
+\subsection{Results}
+
+Two choices were made on 24 series (200--223) before the final measurement on 24 new ones (300--323).
+
+\paragraph{How much chance.} At first every planner drew its beliefs at random at each step (Thompson sampling). With 19 actions,
+some draw always looks very good by accident, and the agent wastes attempts on it. We therefore let every method choose among three
+amounts of chance (full, 30\%, none) by its mean success over all 100 attempts. Refutation and the planner without rules do best with none,
+the rules by hand with 30\%, and LinUCB keeps its usual exploration.
+
+\paragraph{The LLM's guess of the effects.} The rules say \emph{when} an action works, not \emph{what} it does. Before the first attempt
+we ask the 27B model, through \dkv{}, how each action changes each variable: 95 questions with five levels, from ``decreases a lot'' to
+``increases a lot''. Its answers become the starting point of the effects, and the trials correct them. It gives the right direction for 23 of the
+33 real effects, the opposite one for a single effect, and sees a change in 44 of the 62 cases where there is none. The 8B model is
+worse (10 opposite directions), so the 27B guesses the effects and the 8B the rules.
+
+\begin{table}[t]
+\centering\small
+\caption{Chain world, 24 new series of 100 attempts: success (\%) $\pm U$ ($k=2$) in the first 10 attempts, the last 30 and all of them, and the
+difference from the planner without rules over all attempts. Context and rules in words: mean of five guesses of the rules by the 8B model.}\label{tab:chain}
+\begin{tabular}{lrrrr}
+\toprule
+Method & First 10 & Last 30 & All 100 & Difference (points) \\
+\midrule
+\multicolumn{5}{l}{\emph{Modes}} \\
+Actions only & $10.8 \pm 7.6$ & $54.3 \pm 16.3$ & $44.5 \pm 15.2$ & $+5.9 \pm 7.2$ \\
+Actions only, effects guessed & $14.6 \pm 7.1$ & $63.5 \pm 13.5$ & $51.4 \pm 12.3$ & $+12.8 \pm 8.6$ \\
+Context & $25.2 \pm 10.6$ & $66.7 \pm 13.2$ & $58.2 \pm 13.4$ & $+19.6 \pm 11.5$ \\
+Context, effects guessed (general case) & $36.5 \pm 13.5$ & $71.5 \pm 13.2$ & $63.8 \pm 14.4$ & $+25.2 \pm 12.9$ \\
+Rules in words, effects guessed & $47.9 \pm 11.2$ & $87.6 \pm 6.9$ & $80.7 \pm 6.7$ & $+42.1 \pm 13.0$ \\
+Rules by hand & $10.4 \pm 8.0$ & $83.8 \pm 11.7$ & $65.2 \pm 10.1$ & $+26.6 \pm 10.7$ \\
+\multicolumn{5}{l}{\emph{References}} \\
+LinUCB & $0.8 \pm 1.1$ & $7.2 \pm 5.3$ & $4.9 \pm 4.0$ & $-33.8 \pm 12.6$ \\
+Planner without rules & $8.8 \pm 6.8$ & $46.4 \pm 16.8$ & $38.6 \pm 14.3$ & -- \\
+True rules and effects & $98.3 \pm 2.0$ & $98.5 \pm 1.0$ & $98.7 \pm 0.7$ & $+60.0 \pm 14.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:chain} gives four results.
+\begin{itemize}
+\item \textbf{The general case works.} With a description of the situation and the LLM's guesses, the agent succeeds in $63.8 \pm 14.4\%$ of all
+attempts, $25.2 \pm 12.9$ points more than the planner without rules, and in $36.5 \pm 13.5\%$ of the first ten, against $8.8 \pm 6.8\%$.
+\item \textbf{What helps is the knowledge of the LLM.} Refutation alone, without an LLM, is not significantly better than the planner without
+rules ($+5.9 \pm 7.2$ points). The guess of the rules from the context adds $13.7 \pm 10.5$ points, the guess of the effects another $5.6 \pm 5.5$.
+\item \textbf{Saying the rules in words is worth more than guessing them.} It adds $16.9 \pm 14.8$ points to the context.
+Rules written by hand, which do not receive the guess of the effects, are $15.5 \pm 11.9$ points behind it.
+\item \textbf{The LLM alone does not solve the task.} Choosing every action itself, the 8B model succeeded in less than 1\% of the attempts on 12
+earlier series, even when it read its past trials.
+\end{itemize}
+
+A choice takes 7.6\,ms and learning from its result about 8\,ms more; the planner without rules needs about 5\,ms in all. The LLM works only once, before the first
+attempt: about 35\,s for three guesses of the rules (8B) and 18\,s for the effects (27B).
+
+\subsection{With less help}\label{sec:lesshelp}
+
+The measurements of this section were made earlier, with full chance in every method and without the guess of the effects; they are compared only with each other.
+Two kinds of help were left in that comparison: the agent knew by how much an action out of order is weakened or reversed, and the
+LLM was asked for its guess only once per model. We removed both.
+
+\paragraph{Asking the LLM again.} We asked the 8B model for the rules five more times, three answers each time, and played the same games
+with each of the five guesses. Over 48 series the context adds $+12.6 \pm 9.0$ points to refutation alone. This $U$ also contains the
+variation between the guesses, because we resample guesses and series together. The 27B model, asked in the same way on 24 series, gives
+$+13.5 \pm 11.2$ points: a larger model does not help here.
+
+\paragraph{Approximate penalties.} We then gave the agent penalties that differ from those of the world (Table~\ref{tab:lesshelp}). The
+\emph{mild} table was chosen on the first 24 series and checked on 24 new ones.
+
+\begin{table}[h]
+\centering\small
+\caption{Success (\%) in the last 30 of 100 attempts on 24 new series, $\pm U$ ($k=2$), when the agent knows the exact penalties and when
+it believes the mild ones. Context: 8B model, mean of five guesses.}\label{tab:lesshelp}
+\begin{tabular}{lrrr}
+\toprule
+Mode & Exact penalties & Mild penalties & Difference (points) \\
+\midrule
+Actions only & $60.4 \pm 15.0$ & $48.5 \pm 15.8$ & $-11.9 \pm 11.7$ \\
+Context & $70.4 \pm 11.5$ & $64.7 \pm 12.4$ & $-5.7 \pm 8.6$ \\
+\midrule
+Planner without rules & \multicolumn{2}{c}{$25.6 \pm 12.4$} & \\
+Rules by hand & $89.6 \pm 5.0$ & -- & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Approximate penalties are enough. Penalties
+that are too severe cost more ($-18.3 \pm 14.1$ points with actions only, on the first 24 series). We also tried to learn the
+penalties, with four agents that believe different tables and share the attempts in proportion to how well each predicts them. This was not
+better than the mild table ($-0.8 \pm 12.6$ points), so we did not keep it.
+
+\subsection{With less feedback}\label{sec:feedback}
+
+So far the agent sees the five variables after every action. People often get less than that. We compare three levels of feedback. In all of them the
+agent knows the state at the start of an attempt.
+\begin{description}
+\item[Full state.] The five variables after every action, as above.
+\item[Better or worse.] After every action, only whether the partner is now closer to the goal, farther from it, or about the same (a change of less than
+0.5).
+\item[Final success.] Only whether the attempt reached the goal.
+\end{description}
+
+With less than the full state, the formula of Section~\ref{sec:chain} cannot be used, because the effect of an action is not observed. The agent keeps 1{,}000 complete guesses for every
+action instead (a rule, its effects, and the change that happens by itself), drawn from the LLM's guesses. It estimates the current state with its own
+forecasts. Each judgement takes credit away from the guesses that expected something else, and when few guesses are left new ones are
+drawn near the best (a particle filter with Metropolis moves). With the final success only, one judgement is shared by all the actions of the attempt.
+
+\begin{table}[h]
+\centering\small
+\caption{Success (\%) on 24 new series of 100 attempts, $\pm U$ ($k=2$), by level of feedback. The context mode with guessed effects uses
+five guesses of the rules.}\label{tab:feedback}
+\begin{tabular}{lrrr}
+\toprule
+Feedback & First 10 & Last 30 & All 100 \\
+\midrule
+\multicolumn{4}{l}{\emph{Context, effects guessed}} \\
+Full state & $40.7 \pm 15.9$ & $71.1 \pm 14.4$ & $63.7 \pm 14.5$ \\
+Better or worse & $29.4 \pm 14.0$ & $48.4 \pm 16.6$ & $44.2 \pm 16.1$ \\
+Final success & $30.2 \pm 16.9$ & $37.9 \pm 19.0$ & $36.4 \pm 17.6$ \\
+No learning (LLM's guesses only) & $26.1 \pm 17.0$ & $25.5 \pm 16.4$ & $25.2 \pm 16.3$ \\
+\midrule
+\multicolumn{4}{l}{\emph{Actions only (no LLM)}} \\
+Full state & $14.2 \pm 9.6$ & $57.9 \pm 15.8$ & $46.2 \pm 13.5$ \\
+Better or worse & $2.9 \pm 4.1$ & $20.8 \pm 14.4$ & $16.3 \pm 11.1$ \\
+Final success & $0.0 \pm 0.0$ & $0.1 \pm 0.3$ & $0.1 \pm 0.1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The agent learns at every level: compared with the LLM's guesses without learning, ``better or worse'' adds $18.9 \pm 11.1$ points and the
+final success $11.2 \pm 9.0$. The full state is worth another $19.5 \pm 8.6$ points over ``better or worse''. The less the agent sees, the more it
+depends on the LLM: without the LLM's guesses, the final success alone teaches nothing.
+
+\subsection{Who chooses, and which forecaster}\label{sec:decide}
+
+So far a calculation chooses: it forecasts sequences of three actions and does the first action of the best one. We asked two questions. Can
+\dkv{} choose better if it reads the forecasts? And does the forecaster matter?
+
+\paragraph{\dkv{} reads the forecasts.} The calculation lists, for each first action, its best sequence and the state that sequence reaches.
+\dkv{} (8B) reads the description of the situation, the state, the goal, the last actions and the five best sequences with their forecasts,
+and picks the first action. We compare three variants: it always chooses; it chooses when the two best forecasts differ by less than 0.1
+(\emph{unsure}); or it chooses only among the sequences that are within 0.1 of the best (\emph{ties}). Without \dkv{}, the same
+list gives exactly the choices of the calculation (checked on 3{,}000 random situations).
+
+\paragraph{Other forecasters.} In the same planner we replace the refutation with regression trees (extra trees) that learn from the
+trials how each action changes the state, given the state and the two previous actions. They start from the LLM's guess of the effects,
+but have no hypotheses about the rules. We also tried Chronos-2~\cite{chronos2}, a model pretrained on many time series. It reads the
+history of the state with the actions as a covariate. It runs on the CPU, so it looks only one action ahead, and we compare it with
+the refutation looking one action ahead.
+
+\begin{table}[h]
+\centering\small
+\caption{Who chooses and which forecaster: success (\%) on 24 new series of 100 attempts (500--523), $\pm U$ ($k=2$). Context with guessed
+effects, one guess of the rules (8B). Time: median per decision.}\label{tab:decide}
+\begin{tabular}{lrrrr}
+\toprule
+Method & First 10 & Last 30 & All 100 & Time \\
+\midrule
+Refutation, the calculation chooses (3 ahead) & $46.2 \pm 11.2$ & $76.4 \pm 12.1$ & $69.4 \pm 11.7$ & 7.9\ms \\
+\dkv{} always chooses & $25.0 \pm 10.3$ & $46.4 \pm 12.2$ & $42.5 \pm 11.9$ & 235\ms \\
+\dkv{} chooses when unsure & $32.5 \pm 13.0$ & $66.2 \pm 12.6$ & $61.0 \pm 11.9$ & 213\ms \\
+\dkv{} chooses among ties & $40.0 \pm 12.4$ & $74.2 \pm 9.0$ & $68.2 \pm 9.1$ & 182\ms \\
+Regression trees (3 ahead) & $0.0 \pm 0.0$ & $31.9 \pm 13.5$ & $19.7 \pm 9.5$ & 7.5\ms \\
+\midrule
+Refutation, 1 ahead & $22.9 \pm 11.3$ & $30.3 \pm 13.3$ & $29.9 \pm 12.3$ & 1.9\ms \\
+Chronos-2, 1 ahead & $0.4 \pm 0.8$ & $0.1 \pm 0.3$ & $0.1 \pm 0.1$ & 410\ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The calculation should choose (Table~\ref{tab:decide}). Over all attempts, \dkv{} loses $26.9 \pm 9.9$ points when it always
+chooses and $8.5 \pm 7.1$ when it chooses only if unsure. Among ties it is level with the calculation ($-1.2 \pm 5.6$) and 23 times slower.
+The 8B model often ignores the numbers: it picks a sequence that is forecast to fail over one that is forecast to reach the goal. Its knowledge
+helps where it enters the method once, in the starting beliefs, not when it is asked at every step.
+
+The forecaster matters more. Without hypotheses about the rules, the trees lose $49.8 \pm 13.2$ points: 100 attempts are not enough to
+learn from data alone which action must come before which. Chronos-2 never reaches the goal ($-29.8 \pm 12.4$ against the refutation
+one action ahead): its forecast of the next state is worse than assuming that nothing changes (mean error 0.75 against 0.64 on 60
+steps of random play). Looking three actions ahead instead of one is worth $39.5 \pm 11.3$ points.
+
+\subsection{Growing packets of actions}\label{sec:packets}
+
+The method so far stops at about 70\%, while a planner that knows the true rules reaches 97\%. We looked for what is missing, and then for a way to
+find it by trying.
+
+\paragraph{What is missing.} On the 24 series used for choices (200--223) we gave the method some of the true rules from the start. Looking six actions ahead instead
+of three does not help even with all the true rules ($+1.5 \pm 3.2$ points), so the plans are long enough. The true links between actions are worth
+$6.6 \pm 7.1$ points, the true harmful conditions $4.2 \pm 5.7$, and both together $20.5 \pm 10.9$ ($73.8\%$ to $94.2\%$). The two errors protect each other. The
+8B model gives a harmful condition to all 19 actions, usually low trust, while no action of this world has one. The calculation then avoids the actions it should
+try. The lever chain pays only at its third step, and the method never tried the whole chain.
+
+\paragraph{Testing one link at a time does not work.} After some failed attempts we let the agent test one doubtful link, chosen by its beliefs, at random or by
+\dkv{}. Asked which action must come just before another, \dkv{} (8B) names the right one first in 46\% of the cases (chance: 6\%), yet success did not change
+($-1.0 \pm 3.9$ points). The reason is the chain. ``Show the lever, then pull it together'' is a right link, but without ``lead the partner there'' before it, it harms,
+and the trial refutes a right guess.
+
+\paragraph{Packets.} A chain of unknown length cannot be found by trying every sequence: 19 actions make 5{,}814 triples. They make only 342 pairs, so we grow
+chains from pairs. After two failures in a row, the agent uses the next attempt to explore.
+\begin{enumerate}
+\item \emph{Which actions need something first?} An action that does nothing, or harms, where a good effect was expected is a candidate. One that works
+alone is tested last.
+\item \emph{Pairs.} The effect of $b$ just after $a$ is compared with the usual effect of $b$, by Bayesian linear regression on all the steps so far.
+If it is clearly better in the expected direction (2.5 standard deviations, at least two trials), $a$--$b$ becomes a \emph{packet}.
+\item \emph{Growth.} A packet takes the place of the first action in new pairs, so $a$--$b$ followed by $c$ gives $a$--$b$--$c$. Packets $a$--$b$ and
+$b$--$c$ are joined. A packet that stops holding is dropped.
+\end{enumerate}
+Every step of an attempt also tests the pair it forms with the step before, so one attempt tests up to 15 pairs. The packets enter the refutation as strong beliefs
+and the calculation chooses as before. At most 20 attempts of a series are used to explore.
+
+The LLM has two roles, both before the first attempt. Its guesses are the starting beliefs, now the mean of the 8B model and of Qwen4 35B, which answers one
+question per task (three answers, 25--29\,s each). Qwen4 also orders the pairs to try first. The settings were fixed on series 200--223.
+
+\begin{table}[h]
+\centering\small
+\caption{Packets of actions: success (\%) on 24 new series of 100 attempts (600--623), $\pm U$ ($k=2$), context with guessed effects. Time: median per decision
+(four series, one method at a time).}\label{tab:packets}
+\begin{tabular}{lrrrr}
+\toprule
+Method & First 10 & Last 30 & All 100 & Time \\
+\midrule
+\multicolumn{5}{l}{\emph{Five guesses of the rules}} \\
+Refutation (Section~\ref{sec:decide}) & $39.7 \pm 14.7$ & $65.7 \pm 14.5$ & $61.5 \pm 14.5$ & 8.0\ms \\
+Refutation with packets & $35.2 \pm 10.7$ & $87.3 \pm 7.7$ & $76.1 \pm 8.0$ & 7.8\ms \\
+Difference & $-4.5 \pm 12.0$ & $+21.6 \pm 13.8$ & $+14.6 \pm 12.1$ & \\
+\midrule
+\multicolumn{5}{l}{\emph{One guess of the rules: what each piece adds}} \\
+Refutation, 8B guess & $47.5 \pm 11.2$ & $69.7 \pm 12.7$ & $68.9 \pm 10.9$ & \\
+Refutation, 8B and Qwen4 guess & $39.6 \pm 13.0$ & $70.8 \pm 11.0$ & $63.6 \pm 10.9$ & \\
+Packets, 8B guess, no order of the pairs & $35.4 \pm 12.6$ & $84.4 \pm 7.9$ & $74.5 \pm 9.3$ & \\
+Packets, 8B and Qwen4 guess, ordered pairs & $33.3 \pm 12.3$ & $91.8 \pm 6.5$ & $79.6 \pm 7.4$ & \\
+\midrule
+Planner with the true rules (3 ahead) & $98.8 \pm 1.8$ & $97.1 \pm 3.1$ & $97.4 \pm 2.8$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Packets add $14.6 \pm 12.1$ points over all attempts and $21.6 \pm 13.8$ in the last 30 (Table~\ref{tab:packets}). Of the 437 packets found, 391 are right. The whole
+lever chain is found in 54 of 120 series; with the first guess, the method without packets finds it in none of 24. The gain comes from the packets and not from the larger
+model: without packets, adding Qwen4's guess changes success by $-5.2 \pm 7.2$ points. Exploring costs some of the first attempts, and the advantage starts with the
+second block of ten. The habit link is still rarely found.
+
+\paragraph{Does the order of the pairs matter?} On series 200--223, with the 8B guess, ordering the pairs by \dkv{}'s answers changes success by $+2.4 \pm 7.0$
+points and by Qwen4's answers by $+1.4 \pm 10.2$. Neither is significant: the packets are found mostly by trying.
+
+\paragraph{A second world.} We repeated the test without changing any setting in an earlier version of the chain world, with 17 actions and four chains of three. There
+second steps out of order also harm, and four actions have a real harmful condition. The starting guess of the effects comes from Qwen4 for every method. Packets raise success from $32.9 \pm 14.2\%$ to $42.0 \pm 13.0\%$
+($+9.2 \pm 9.0$) with the 8B guess, and by $6.4 \pm 8.6$ with the guess that includes Qwen4. The gain is smaller and 26 of 91 packets are wrong. This world is also harder
+for the method itself: with all the true rules as starting beliefs it reaches $65.5 \pm 11.0\%$, against $93.6 \pm 4.3\%$ in the first chain world.
+
+\subsection{Conditions as nodes}\label{sec:nodes}
+
+A packet says that $c$ works after $a$--$b$. A more general statement is that $a$--$b$ produces a \emph{condition}, and
+$c$ needs that condition. Then two different actions can lead to the same condition, an action can need two conditions,
+and a condition lasts for a while. Conditions become nodes and actions become links. The nodes are not invented along the
+way: they come from the LLM's first guess, and the trials refute them, split them when a second preparation turns out to
+be needed, or merge two of them when different actions prepare the same next step.
+
+\paragraph{A third world.} It extends the second chain world with conditions: eye contact or calling the partner's name
+makes it watch, which a demonstration needs; sitting near it makes it close for four actions, which offering a treat
+needs; a game needs both closeness and having seen the object. Preparations last one, two or four actions.
+
+\paragraph{The method.} Qwen4 writes its guess of the conditions once (which actions produce each one, which need it):
+it contains 7 of the 13 true links among 81 proposed. After every attempt the agent tests the guessed alternatives
+against all its trials with the same Bayesian residual test as the packets, accepts those that hold, splits, merges
+and drops. It then uses the nodes in three places: before an action it does the shortest preparation the nodes ask
+for; while planning three actions ahead it asks the nodes whether each imagined action is in order; and when the nodes
+change it recomputes the estimated effects from all its trials with the new nodes, so that what it predicts and what it
+learns follow one rule. The last step matters: without it, the effects are learned under the old notion of order, and
+even the true conditions do not help ($50.5$ against $50.9\%$ for packets on the tuning series).
+
+\begin{table}[t]
+\centering\small
+\caption{Third world, 24 new series (600--623, run once), 100 attempts each. Success in \% $\pm U$ ($k=2$);
+differences paired by series. All methods use the same starting guess of the effects and the same answers.}\label{tab:nodes}
+\begin{tabular}{lrrrr}
+\toprule
+Method & All 100 & Last 30 & $-$ packets & ms \\
+\midrule
+Packets (Section~\ref{sec:packets}) & $45.6 \pm 12.4$ & $57.1 \pm 14.6$ & -- & 20 \\
+Nodes from Qwen4's guess & $46.0 \pm 13.8$ & $57.4 \pm 15.8$ & $+0.4 \pm 5.0$ & 22 \\
+Nodes from the true conditions & $57.2 \pm 11.8$ & $68.2 \pm 12.7$ & $+11.7 \pm 9.4$ & 21 \\
+Planner with the true rules & $90.9 \pm 6.1$ & $91.7 \pm 5.6$ & $+45.3 \pm 10.5$ & 18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.} Table~\ref{tab:nodes} gives the measurement on new series. With the true conditions as their first
+guess the nodes beat packets by $11.7 \pm 9.4$ points, at the same time per decision: the representation works. With
+Qwen4's guess they are only as good as packets ($+0.4 \pm 5.0$). The agent learns few nodes, and most of them right
+(23 of 33 in 24 series), but it can only confirm what the guess proposed, and the guess misses half of the true links.
+The bottleneck is now the first guess, not the trials. Even with the true conditions most of the gap to the planner that
+knows the rules remains: the nodes assume that a preparation counts only just before, while here it lasts up to four
+actions, and the effects of actions that were rarely done in order are still poorly estimated.
+
+\subsection{What falls short, by task}\label{sec:short}
+
+Table~\ref{tab:short} keeps track of the methods that did not work, and of the task where they failed. From here on they are left
+out of the experiments. A method that fails in one task may still be the right one in another: LinUCB is the clearest case.
+
+\begin{table}[p]
+\centering\small
+\caption{Methods that fall short, by task. Success in \% $\pm U$ ($k=2$); differences in points. Bandit-friendly world: 120 partners
+$\times$ 4 episodes (Table~\ref{tab:main}). Chain world: all 100 attempts of 24 series unless stated.}\label{tab:short}
+\begin{tabular}{p{2.2cm}p{4.3cm}p{6.3cm}}
+\toprule
+Task & Method & Result \\
+\midrule
+Bandit-friendly & LinUCB & \textbf{Sufficient}: $57.9 \pm 4.6$, as good as the conjecture ($-3.0 \pm 4.7$), the best at cold start and
+the fastest (0.2\ms). Kept for this kind of task. \\
+ & The LLM chooses every action & $27.7$--$32.1$ (random $20.3$); reading its own trials does not help ($-2.3 \pm 4.6$). \\
+ & Analogy between actions & $-2.4$ against the conjecture: similar actions can have opposite effects. \\
+ & Forecaster with Thompson sampling, no prior & $44.0 \pm 4.5$; optimism lifts the same forecaster to $63.3 \pm 4.3$. \\
+\midrule
+Chain (general case) & LinUCB & \textbf{Insufficient}: $4.9 \pm 4.0$. A learner of usefulness cannot see that an action works only after another. \\
+ & The LLM chooses every action & Less than 1, also when it reads its past trials (12 series). \\
+ & Planner without rules & $38.6 \pm 14.3$, $25.2 \pm 12.9$ points below the general case. \\
+ & Full chance (Thompson) in the planners & Worse than no chance for the refutation and the planner without rules (series 200--223). \\
+ & Penalties too severe & $-18.3 \pm 14.1$ (actions only, last 30 attempts). \\
+ & Learning the penalties & $-0.8 \pm 12.6$ against the mild table, four times slower. \\
+ & Curiosity about doubtful pairs & No gain in the first 30 attempts; strong: $-14.9 \pm 12.3$. \\
+ & Looking 5 actions ahead instead of 3 & No gain (with full chance). \\
+ & Less feedback without the LLM & Better or worse: $16.3 \pm 11.1$; final success only: $0.1 \pm 0.1$. \\
+ & \dkv{} chooses at every step among the forecasts & $-26.9 \pm 9.9$ against the calculation; when unsure $-8.5 \pm 7.1$; among ties level, 23 times slower (Section~\ref{sec:decide}). \\
+ & Regression trees as forecaster & $19.7 \pm 9.5$, $-49.8 \pm 13.2$ against the refutation. \\
+ & Chronos-2 as forecaster & $0.1 \pm 0.1$; its forecast is worse than assuming no change. \\
+ & After a forecast failure, believing one whole sampled set of rules for an attempt & $-23.0 \pm 8.5$ (series 200--223): it also discards what was already learned. \\
+ & Testing one link at a time & $-7.1 \pm 5.3$ (by belief), $-4.7 \pm 5.0$ (at random), $-1.0 \pm 3.9$ (by \dkv{}); series 200--223 (Section~\ref{sec:packets}). \\
+ & Forecasting the success of an attempt from 30 sampled sets of rules & Ranks the attempts well but is too pessimistic: Brier score 0.32 against 0.19 for a constant forecast. \\
+\midrule
+Chain with conditions & Nodes that only guard the action or raise the planner's belief & $-2.8$ to $-8.5$ against packets (series 200--223, Qwen4's guess). \\
+ & Planning with nodes, effects learned under the old order & True conditions: $-0.4 \pm 7.7$ against packets (series 200--223). \\
+ & Believing Qwen4's whole guess of the conditions & $37.5\%$, $-13.4 \pm 8.3$ against packets: too many wrong nodes (series 200--223). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Discussion}\label{sec:discussion}
+
+\emph{A division of labour.} Across both worlds the LLM is useful for one thing: guessing, before any trial, what
+the actions do and which rules link them. Turning the evidence of the trials into a decision is better done by an
+algorithm. Asking an 8B model to combine five variables, thresholds and effects in one step, or to learn from the record
+of its own trials, does not work: its learning curves are flat, and in the chain world it succeeds in less than 1\% of
+the attempts even when it reads its past trials. Given good examples in digestible form, however, the LLM is the most
+accurate decider of the first world (Section~\ref{sec:fair}): it exploits well and does not explore.
+
+\emph{Robustness for free.} A tool meant to work in any condition must not depend on accidents such as the order in
+which its options are written. Learners that start from nothing break their first ties by position and move by 12.9--16.5
+points across orders; the conjecture breaks the ties by meaning and reduces the spread to 1.7--3.8 points, at the cost of one
+prefix-tree pass per partner. For the first world this leaves two options with the same average success:
+conjecture-optimistic, which is reliable and keeps an LLM in the loop that can explain the choices, and
+forecast-optimistic, which needs no LLM but whose result with one fixed list of options is partly luck. With a larger
+conjecturer, conjecture-ucb is the best long-term choice at 0.2\ms{} per decision.
+
+\emph{The task decides the method.} A learner of usefulness such as LinUCB is enough when one lever works from any
+state, and fails when the right action depends on what came before: 4.9\% of the attempts in the chain world, against
+63.8\% for the refutation of explicit rules (Section~\ref{sec:short}). An agent could measure how bandit-friendly a task
+is from its first trials, or the LLM could recognise it from the description, and pick the method accordingly.
+
+\emph{Trials made on purpose.} An agent that always does what looks best never tries a sequence that pays only at its
+end. A sequence of this kind is found neither by a better forecaster nor by a larger LLM, but by testing pairs of
+actions on purpose and growing the pairs that hold into packets (Section~\ref{sec:packets}). The two parts need each
+other: the true links alone, or the true harmful conditions alone, add $6.6 \pm 7.1$ and $4.2 \pm 5.7$ points;
+together they add $20.5 \pm 10.9$ and close most of the gap to the planner that knows the rules.
+
+\section{Limitations}
+
+The world is synthetic, with a hand-written effects table, and its linear-Gaussian dynamics favour a linear
+forecaster. The format of the conjecture questions was chosen among four formats on 30 effects of the true table at
+$\rho=0$: a mild form of tuning on the test world, declared here. In the first world decisions are one-step and greedy,
+without planning over several steps. The first world turned out to be strongly bandit-friendly (one repeated action reaches
+every goal in 84--100\% of the episodes), which favours learners of usefulness; Section~\ref{sec:chain} adds
+a world where this does not work. There the agent still knows which kinds of rules can exist. The packets
+(Section~\ref{sec:packets}) assume that a preparation counts only for the very next action and that an action has a single prerequisite; the nodes
+(Section~\ref{sec:nodes}) lift the second limit but not the first. All three chain worlds were written by the same author.
+
+\section{Future work}
+
+\paragraph{Homeostatic agents.} Here the state of the partner is visible. The next step is a partner whose inner state must
+be inferred: after showing how a lever works, the agent has to find out whether the partner has understood, and the partner
+can help by asking or by trying. The agent repeats the action until the partner has understood; from then on the goal is
+exhausted and the same action no longer raises cooperation.
+
+\paragraph{Better nodes.} The nodes of Section~\ref{sec:nodes} work when their first guess is right. Two steps are
+left: letting the trials propose nodes that the guess missed (for example from the packets they find), and learning
+how long a condition lasts instead of assuming that it counts only just before.
+
+\paragraph{Finding processes.} In the chain world the list of actions is given. If the LLM also proposes new actions, and the trials tell
+which combinations reach the goal, the method becomes a way to find and compare processes: sequences of steps in a workshop, a
+laboratory or a service. This needs a test on a real process and a comparison with the methods made for it.
+
+\section{Conclusion}
+
+An agent that must bring another system to a wanted state can learn how by trying, without training a model and on one computer. The LLM is most useful before the first
+trial: it guesses what the actions do and which rules link them. From then on a calculation does better than the LLM at every step we compared. It weighs
+the guesses against the trials, plans a few actions ahead and takes milliseconds.
+
+Which method suffices depends on the task. Where one good action reaches the goal, a contextual bandit is as good as the rest and simpler. Where actions work only in
+a certain order, the bandit fails, regression trees and a pretrained time-series model fall short, and explicit hypotheses about the rules are needed. Even these miss a chain
+that pays only at its end, because an agent that always does what looks best never tries it. Trying pairs on purpose and growing them into packets finds such chains
+without knowing their length. The gain is clear on the world used to develop the method and smaller on a second one.
+When an action needs one of several preparations, or two at once, conditions learned as nodes from the LLM's first guess
+beat packets by about twelve points if the guess is right, and only match them with the guess of the model we used:
+what limits the agent there is the quality of its first guess.
+
+\paragraph{Code and data.} The experiments (worlds, effects tables, learners, policies, runners, the LLM guesses and
+the raw results) are in the \texttt{experiments/action} folder of the archive published with this paper on Zenodo.
+\dkv{} is at \url{https://github.com/HGarrone/decidekv}.
+
+\paragraph{AI assistance.} The design, the experiments and the text were developed with the help of an AI assistant
+(Claude); the code was written by local models (qwen3-coder, Inkling 2 Mini and Qwen4) and corrected by the assistant under the author's supervision, and every number was
+measured and checked by the author.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

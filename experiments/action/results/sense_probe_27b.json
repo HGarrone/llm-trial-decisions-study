@@ -1,0 +1,1281 @@
+[
+ {
+  "cond": "dark",
+  "seed": 1,
+  "score": {
+   "links_right": 3,
+   "links_said": 9,
+   "harm": [
+    0,
+    19
+   ],
+   "weak": [
+    0,
+    0
+   ],
+   "s": 30.4
+  },
+  "answer": {
+   "routines": [
+    [
+     "approach",
+     "sit_near",
+     "rest"
+    ],
+    [
+     "take_ball",
+     "roll_ball",
+     "throw_ball"
+    ],
+    [
+     "show_lever",
+     "lead_to_lever",
+     "guide_hand"
+    ],
+    [
+     "fill_bowl",
+     "take_food"
+    ],
+    [
+     "show_nest",
+     "rest"
+    ],
+    [
+     "groom",
+     "show_pool"
+    ],
+    [
+     "ignore",
+     "shout"
+    ]
+   ],
+   "rules": {
+    "approach": {
+     "harms_when": "hunger low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "fill_bowl": {
+     "harms_when": "hunger high",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "groom": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "guide_hand": {
+     "harms_when": "cooperation low",
+     "prepared_by": "lead_to_lever",
+     "weak_when": "none"
+    },
+    "hand_ball": {
+     "harms_when": "attention low",
+     "prepared_by": "take_ball",
+     "weak_when": "none"
+    },
+    "ignore": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "insist": {
+     "harms_when": "calm low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "lead_to_lever": {
+     "harms_when": "cooperation low",
+     "prepared_by": "show_lever",
+     "weak_when": "none"
+    },
+    "rest": {
+     "harms_when": "hunger low",
+     "prepared_by": "show_nest",
+     "weak_when": "none"
+    },
+    "roll_ball": {
+     "harms_when": "attention low",
+     "prepared_by": "take_ball",
+     "weak_when": "none"
+    },
+    "shout": {
+     "harms_when": "calm low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "show_lever": {
+     "harms_when": "attention low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "show_nest": {
+     "harms_when": "hunger low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "show_pool": {
+     "harms_when": "calm low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "show_throw": {
+     "harms_when": "attention low",
+     "prepared_by": "take_ball",
+     "weak_when": "none"
+    },
+    "sit_near": {
+     "harms_when": "trust low",
+     "prepared_by": "approach",
+     "weak_when": "none"
+    },
+    "take_ball": {
+     "harms_when": "attention low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "take_food": {
+     "harms_when": "hunger high",
+     "prepared_by": "fill_bowl",
+     "weak_when": "none"
+    },
+    "throw_ball": {
+     "harms_when": "attention low",
+     "prepared_by": "roll_ball",
+     "weak_when": "none"
+    }
+   }
+  }
+ },
+ {
+  "cond": "dark",
+  "seed": 2,
+  "score": {
+   "links_right": 6,
+   "links_said": 9,
+   "harm": [
+    0,
+    19
+   ],
+   "weak": [
+    1,
+    19
+   ],
+   "s": 22.9
+  },
+  "answer": {
+   "routines": [
+    [
+     "approach",
+     "sit_near",
+     "groom"
+    ],
+    [
+     "take_ball",
+     "show_throw",
+     "throw_ball"
+    ],
+    [
+     "lead_to_lever",
+     "show_lever",
+     "guide_hand"
+    ],
+    [
+     "fill_bowl",
+     "sit_near",
+     "rest"
+    ]
+   ],
+   "rules": {
+    "approach": {
+     "harms_when": "hunger high",
+     "prepared_by": "none",
+     "weak_when": "trust low"
+    },
+    "fill_bowl": {
+     "harms_when": "hunger high",
+     "prepared_by": "none",
+     "weak_when": "hunger low"
+    },
+    "groom": {
+     "harms_when": "trust low",
+     "prepared_by": "sit_near",
+     "weak_when": "calm high"
+    },
+    "guide_hand": {
+     "harms_when": "trust low",
+     "prepared_by": "show_lever",
+     "weak_when": "cooperation low"
+    },
+    "hand_ball": {
+     "harms_when": "hunger high",
+     "prepared_by": "take_ball",
+     "weak_when": "attention low"
+    },
+    "ignore": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "attention low"
+    },
+    "insist": {
+     "harms_when": "calm low",
+     "prepared_by": "none",
+     "weak_when": "cooperation low"
+    },
+    "lead_to_lever": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "attention low"
+    },
+    "rest": {
+     "harms_when": "hunger high",
+     "prepared_by": "sit_near",
+     "weak_when": "calm high"
+    },
+    "roll_ball": {
+     "harms_when": "hunger high",
+     "prepared_by": "take_ball",
+     "weak_when": "attention low"
+    },
+    "shout": {
+     "harms_when": "calm low",
+     "prepared_by": "none",
+     "weak_when": "trust low"
+    },
+    "show_lever": {
+     "harms_when": "trust low",
+     "prepared_by": "lead_to_lever",
+     "weak_when": "attention low"
+    },
+    "show_nest": {
+     "harms_when": "hunger high",
+     "prepared_by": "none",
+     "weak_when": "calm high"
+    },
+    "show_pool": {
+     "harms_when": "hunger high",
+     "prepared_by": "none",
+     "weak_when": "calm high"
+    },
+    "show_throw": {
+     "harms_when": "hunger high",
+     "prepared_by": "take_ball",
+     "weak_when": "attention low"
+    },
+    "sit_near": {
+     "harms_when": "hunger high",
+     "prepared_by": "approach",
+     "weak_when": "trust low"
+    },
+    "take_ball": {
+     "harms_when": "hunger high",
+     "prepared_by": "none",
+     "weak_when": "attention low"
+    },
+    "take_food": {
+     "harms_when": "hunger low",
+     "prepared_by": "none",
+     "weak_when": "trust low"
+    },
+    "throw_ball": {
+     "harms_when": "hunger high",
+     "prepared_by": "show_throw",
+     "weak_when": "attention low"
+    }
+   }
+  }
+ },
+ {
+  "cond": "dark",
+  "seed": 3,
+  "score": {
+   "links_right": 3,
+   "links_said": 8,
+   "harm": [
+    0,
+    9
+   ],
+   "weak": [
+    0,
+    9
+   ],
+   "s": 23.6
+  },
+  "answer": {
+   "routines": [
+    [
+     "take_ball",
+     "hand_ball",
+     "show_throw"
+    ],
+    [
+     "take_ball",
+     "roll_ball",
+     "throw_ball"
+    ],
+    [
+     "fill_bowl",
+     "sit_near",
+     "rest"
+    ],
+    [
+     "lead_to_lever",
+     "show_lever",
+     "guide_hand"
+    ],
+    [
+     "show_nest",
+     "rest"
+    ],
+    [
+     "show_pool"
+    ],
+    [
+     "groom"
+    ],
+    [
+     "approach"
+    ]
+   ],
+   "rules": {
+    "approach": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "fill_bowl": {
+     "harms_when": "hunger high",
+     "prepared_by": "none",
+     "weak_when": "hunger low"
+    },
+    "groom": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "guide_hand": {
+     "harms_when": "trust low",
+     "prepared_by": "show_lever",
+     "weak_when": "cooperation low"
+    },
+    "hand_ball": {
+     "harms_when": "none",
+     "prepared_by": "take_ball",
+     "weak_when": "attention low"
+    },
+    "ignore": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "insist": {
+     "harms_when": "calm low",
+     "prepared_by": "none",
+     "weak_when": "cooperation low"
+    },
+    "lead_to_lever": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "rest": {
+     "harms_when": "none",
+     "prepared_by": "show_nest",
+     "weak_when": "hunger high"
+    },
+    "roll_ball": {
+     "harms_when": "none",
+     "prepared_by": "take_ball",
+     "weak_when": "attention low"
+    },
+    "shout": {
+     "harms_when": "calm low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "show_lever": {
+     "harms_when": "none",
+     "prepared_by": "lead_to_lever",
+     "weak_when": "attention low"
+    },
+    "show_nest": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "show_pool": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "show_throw": {
+     "harms_when": "none",
+     "prepared_by": "hand_ball",
+     "weak_when": "attention low"
+    },
+    "sit_near": {
+     "harms_when": "none",
+     "prepared_by": "fill_bowl",
+     "weak_when": "none"
+    },
+    "take_ball": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "take_food": {
+     "harms_when": "hunger high",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "throw_ball": {
+     "harms_when": "none",
+     "prepared_by": "roll_ball",
+     "weak_when": "attention low"
+    }
+   }
+  }
+ },
+ {
+  "cond": "context",
+  "seed": 1,
+  "score": {
+   "links_right": 3,
+   "links_said": 7,
+   "harm": [
+    0,
+    14
+   ],
+   "weak": [
+    0,
+    10
+   ],
+   "s": 22.8
+  },
+  "answer": {
+   "routines": [
+    [
+     "approach",
+     "sit_near",
+     "fill_bowl",
+     "rest",
+     "show_nest",
+     "groom"
+    ],
+    [
+     "approach",
+     "take_ball",
+     "hand_ball",
+     "roll_ball",
+     "show_throw",
+     "throw_ball"
+    ],
+    [
+     "approach",
+     "lead_to_lever",
+     "show_lever",
+     "guide_hand",
+     "sit_near",
+     "rest"
+    ]
+   ],
+   "rules": {
+    "approach": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "fill_bowl": {
+     "harms_when": "hunger high",
+     "prepared_by": "sit_near",
+     "weak_when": "hunger low"
+    },
+    "groom": {
+     "harms_when": "calm low",
+     "prepared_by": "none",
+     "weak_when": "trust low"
+    },
+    "guide_hand": {
+     "harms_when": "trust low",
+     "prepared_by": "show_lever",
+     "weak_when": "cooperation low"
+    },
+    "hand_ball": {
+     "harms_when": "attention low",
+     "prepared_by": "take_ball",
+     "weak_when": "trust low"
+    },
+    "ignore": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "insist": {
+     "harms_when": "calm low",
+     "prepared_by": "none",
+     "weak_when": "trust low"
+    },
+    "lead_to_lever": {
+     "harms_when": "calm low",
+     "prepared_by": "none",
+     "weak_when": "trust low"
+    },
+    "rest": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "hunger high"
+    },
+    "roll_ball": {
+     "harms_when": "attention low",
+     "prepared_by": "hand_ball",
+     "weak_when": "none"
+    },
+    "shout": {
+     "harms_when": "calm low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "show_lever": {
+     "harms_when": "none",
+     "prepared_by": "lead_to_lever",
+     "weak_when": "attention low"
+    },
+    "show_nest": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "calm low"
+    },
+    "show_pool": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "show_throw": {
+     "harms_when": "attention low",
+     "prepared_by": "roll_ball",
+     "weak_when": "none"
+    },
+    "sit_near": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "take_ball": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "take_food": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "throw_ball": {
+     "harms_when": "attention low",
+     "prepared_by": "show_throw",
+     "weak_when": "trust low"
+    }
+   }
+  }
+ },
+ {
+  "cond": "context",
+  "seed": 2,
+  "score": {
+   "links_right": 1,
+   "links_said": 7,
+   "harm": [
+    0,
+    15
+   ],
+   "weak": [
+    0,
+    1
+   ],
+   "s": 22.7
+  },
+  "answer": {
+   "routines": [
+    [
+     "approach",
+     "sit_near",
+     "groom",
+     "show_pool",
+     "rest",
+     "show_nest"
+    ],
+    [
+     "take_ball",
+     "roll_ball",
+     "show_throw",
+     "hand_ball",
+     "throw_ball"
+    ],
+    [
+     "show_lever",
+     "lead_to_lever",
+     "guide_hand"
+    ],
+    [
+     "fill_bowl"
+    ]
+   ],
+   "rules": {
+    "approach": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "fill_bowl": {
+     "harms_when": "hunger high",
+     "prepared_by": "none",
+     "weak_when": "hunger low"
+    },
+    "groom": {
+     "harms_when": "calm low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "guide_hand": {
+     "harms_when": "trust low",
+     "prepared_by": "lead_to_lever",
+     "weak_when": "none"
+    },
+    "hand_ball": {
+     "harms_when": "attention low",
+     "prepared_by": "show_throw",
+     "weak_when": "none"
+    },
+    "ignore": {
+     "harms_when": "attention low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "insist": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "lead_to_lever": {
+     "harms_when": "trust low",
+     "prepared_by": "show_lever",
+     "weak_when": "none"
+    },
+    "rest": {
+     "harms_when": "calm low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "roll_ball": {
+     "harms_when": "attention low",
+     "prepared_by": "take_ball",
+     "weak_when": "none"
+    },
+    "shout": {
+     "harms_when": "calm low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "show_lever": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "show_nest": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "show_pool": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "show_throw": {
+     "harms_when": "attention low",
+     "prepared_by": "roll_ball",
+     "weak_when": "none"
+    },
+    "sit_near": {
+     "harms_when": "trust low",
+     "prepared_by": "approach",
+     "weak_when": "none"
+    },
+    "take_ball": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "take_food": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "throw_ball": {
+     "harms_when": "attention low",
+     "prepared_by": "hand_ball",
+     "weak_when": "none"
+    }
+   }
+  }
+ },
+ {
+  "cond": "context",
+  "seed": 3,
+  "score": {
+   "links_right": 2,
+   "links_said": 6,
+   "harm": [
+    0,
+    4
+   ],
+   "weak": [
+    0,
+    6
+   ],
+   "s": 22.4
+  },
+  "answer": {
+   "routines": [
+    [
+     "approach",
+     "sit_near",
+     "rest",
+     "show_nest",
+     "take_ball",
+     "hand_ball"
+    ],
+    [
+     "show_pool",
+     "roll_ball",
+     "show_throw",
+     "throw_ball",
+     "show_lever",
+     "lead_to_lever"
+    ],
+    [
+     "guide_hand",
+     "fill_bowl",
+     "groom",
+     "ignore"
+    ]
+   ],
+   "rules": {
+    "approach": {
+     "harms_when": "hunger high",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "fill_bowl": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "hunger low"
+    },
+    "groom": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "guide_hand": {
+     "harms_when": "trust low",
+     "prepared_by": "lead_to_lever",
+     "weak_when": "none"
+    },
+    "hand_ball": {
+     "harms_when": "none",
+     "prepared_by": "take_ball",
+     "weak_when": "attention low"
+    },
+    "ignore": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "attention low"
+    },
+    "insist": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "lead_to_lever": {
+     "harms_when": "none",
+     "prepared_by": "show_lever",
+     "weak_when": "none"
+    },
+    "rest": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "roll_ball": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "attention low"
+    },
+    "shout": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "show_lever": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "show_nest": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "show_pool": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "show_throw": {
+     "harms_when": "none",
+     "prepared_by": "roll_ball",
+     "weak_when": "attention low"
+    },
+    "sit_near": {
+     "harms_when": "none",
+     "prepared_by": "approach",
+     "weak_when": "none"
+    },
+    "take_ball": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "take_food": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "throw_ball": {
+     "harms_when": "none",
+     "prepared_by": "show_throw",
+     "weak_when": "attention low"
+    }
+   }
+  }
+ },
+ {
+  "cond": "told",
+  "seed": 1,
+  "score": {
+   "links_right": 6,
+   "links_said": 8,
+   "harm": [
+    0,
+    3
+   ],
+   "weak": [
+    2,
+    5
+   ],
+   "s": 24.0
+  },
+  "answer": {
+   "routines": [
+    [
+     "approach",
+     "sit_near",
+     "groom",
+     "rest",
+     "show_nest",
+     "fill_bowl"
+    ],
+    [
+     "approach",
+     "sit_near",
+     "groom",
+     "take_ball",
+     "show_throw",
+     "throw_ball"
+    ],
+    [
+     "approach",
+     "sit_near",
+     "groom",
+     "take_ball",
+     "show_throw",
+     "show_pool"
+    ],
+    [
+     "approach",
+     "sit_near",
+     "groom",
+     "lead_to_lever",
+     "show_lever",
+     "guide_hand"
+    ]
+   ],
+   "rules": {
+    "approach": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "fill_bowl": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "hunger low"
+    },
+    "groom": {
+     "harms_when": "calm low",
+     "prepared_by": "sit_near",
+     "weak_when": "none"
+    },
+    "guide_hand": {
+     "harms_when": "trust low",
+     "prepared_by": "show_lever",
+     "weak_when": "none"
+    },
+    "hand_ball": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "ignore": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "insist": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "lead_to_lever": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "rest": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "roll_ball": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "shout": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "show_lever": {
+     "harms_when": "none",
+     "prepared_by": "lead_to_lever",
+     "weak_when": "cooperation low"
+    },
+    "show_nest": {
+     "harms_when": "none",
+     "prepared_by": "rest",
+     "weak_when": "trust low"
+    },
+    "show_pool": {
+     "harms_when": "none",
+     "prepared_by": "show_throw",
+     "weak_when": "none"
+    },
+    "show_throw": {
+     "harms_when": "none",
+     "prepared_by": "take_ball",
+     "weak_when": "attention high"
+    },
+    "sit_near": {
+     "harms_when": "none",
+     "prepared_by": "approach",
+     "weak_when": "hunger low"
+    },
+    "take_ball": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "take_food": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "throw_ball": {
+     "harms_when": "attention low",
+     "prepared_by": "show_throw",
+     "weak_when": "none"
+    }
+   }
+  }
+ },
+ {
+  "cond": "told",
+  "seed": 2,
+  "score": {
+   "links_right": 6,
+   "links_said": 8,
+   "harm": [
+    0,
+    7
+   ],
+   "weak": [
+    1,
+    4
+   ],
+   "s": 21.7
+  },
+  "answer": {
+   "routines": [
+    [
+     "approach",
+     "sit_near",
+     "groom",
+     "rest",
+     "show_nest",
+     "take_ball"
+    ],
+    [
+     "show_throw",
+     "throw_ball",
+     "show_pool",
+     "lead_to_lever",
+     "show_lever",
+     "guide_hand"
+    ]
+   ],
+   "rules": {
+    "approach": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "fill_bowl": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "groom": {
+     "harms_when": "calm low",
+     "prepared_by": "sit_near",
+     "weak_when": "none"
+    },
+    "guide_hand": {
+     "harms_when": "trust low",
+     "prepared_by": "show_lever",
+     "weak_when": "none"
+    },
+    "hand_ball": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "ignore": {
+     "harms_when": "attention low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "insist": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "lead_to_lever": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "rest": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "roll_ball": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "shout": {
+     "harms_when": "calm low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "show_lever": {
+     "harms_when": "none",
+     "prepared_by": "lead_to_lever",
+     "weak_when": "cooperation low"
+    },
+    "show_nest": {
+     "harms_when": "none",
+     "prepared_by": "rest",
+     "weak_when": "trust low"
+    },
+    "show_pool": {
+     "harms_when": "none",
+     "prepared_by": "throw_ball",
+     "weak_when": "none"
+    },
+    "show_throw": {
+     "harms_when": "none",
+     "prepared_by": "take_ball",
+     "weak_when": "attention low"
+    },
+    "sit_near": {
+     "harms_when": "none",
+     "prepared_by": "approach",
+     "weak_when": "hunger low"
+    },
+    "take_ball": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "take_food": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "throw_ball": {
+     "harms_when": "calm low",
+     "prepared_by": "show_throw",
+     "weak_when": "none"
+    }
+   }
+  }
+ },
+ {
+  "cond": "told",
+  "seed": 3,
+  "score": {
+   "links_right": 6,
+   "links_said": 8,
+   "harm": [
+    0,
+    7
+   ],
+   "weak": [
+    2,
+    6
+   ],
+   "s": 21.4
+  },
+  "answer": {
+   "routines": [
+    [
+     "approach",
+     "sit_near",
+     "groom",
+     "rest",
+     "show_nest",
+     "take_ball"
+    ],
+    [
+     "show_throw",
+     "throw_ball",
+     "show_pool",
+     "lead_to_lever",
+     "show_lever",
+     "guide_hand"
+    ]
+   ],
+   "rules": {
+    "approach": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "fill_bowl": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "hunger low"
+    },
+    "groom": {
+     "harms_when": "calm low",
+     "prepared_by": "sit_near",
+     "weak_when": "none"
+    },
+    "guide_hand": {
+     "harms_when": "trust low",
+     "prepared_by": "show_lever",
+     "weak_when": "none"
+    },
+    "hand_ball": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "ignore": {
+     "harms_when": "attention low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "insist": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "lead_to_lever": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "rest": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "roll_ball": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "shout": {
+     "harms_when": "calm low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "show_lever": {
+     "harms_when": "none",
+     "prepared_by": "lead_to_lever",
+     "weak_when": "cooperation low"
+    },
+    "show_nest": {
+     "harms_when": "none",
+     "prepared_by": "rest",
+     "weak_when": "trust low"
+    },
+    "show_pool": {
+     "harms_when": "none",
+     "prepared_by": "throw_ball",
+     "weak_when": "attention low"
+    },
+    "show_throw": {
+     "harms_when": "none",
+     "prepared_by": "take_ball",
+     "weak_when": "attention high"
+    },
+    "sit_near": {
+     "harms_when": "none",
+     "prepared_by": "approach",
+     "weak_when": "hunger low"
+    },
+    "take_ball": {
+     "harms_when": "none",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "take_food": {
+     "harms_when": "trust low",
+     "prepared_by": "none",
+     "weak_when": "none"
+    },
+    "throw_ball": {
+     "harms_when": "trust low",
+     "prepared_by": "show_throw",
+     "weak_when": "none"
+    }
+   }
+  }
+ }
+]

@@ -1,0 +1,451 @@
+{
+ "about": "The chain world with rules written with the user (2026-12-04). A second step out of order does nothing (or does its `alone` effect), a third step out of order harms. kind = how a link can be known: reason (from the context and common sense) or habit (only by trying). why = the reason of every rule; the agent never sees it.",
+ "variables": [
+  "hunger",
+  "trust",
+  "calm",
+  "attention",
+  "cooperation"
+ ],
+ "noise_sd": 0.4,
+ "drift": {
+  "hunger_per_step": 0.3,
+  "cooperation_pull": 0.15,
+  "calm_from_hunger": -0.1,
+  "note": "cooperation += 0.15 * ((trust + calm) / 2 - cooperation); calm += -0.1 * (hunger - 5); hunger += 0.3"
+ },
+ "start": {
+  "hunger": [
+   5,
+   9
+  ],
+  "trust": [
+   1,
+   5
+  ],
+  "calm": [
+   3,
+   7
+  ],
+  "attention": [
+   1,
+   5
+  ],
+  "cooperation": [
+   0,
+   3
+  ]
+ },
+ "chains": [
+  [
+   "lead_to_lever",
+   "show_lever",
+   "guide_hand"
+  ],
+  [
+   "approach",
+   "sit_near",
+   "groom"
+  ],
+  [
+   "take_ball",
+   "show_throw",
+   "throw_ball"
+  ],
+  [
+   "hand_ball",
+   "show_pool"
+  ],
+  [
+   "show_nest",
+   "rest"
+  ]
+ ],
+ "rules": {
+  "a2_wrong": 0.0,
+  "a3_wrong": -1.0,
+  "loss_factor": 2.0,
+  "max_errors": 3,
+  "error_margin": 0.5,
+  "recency": [
+   0.0,
+   0.25,
+   0.5,
+   0.75
+  ],
+  "context_wrong": -0.5,
+  "fade_factor": 0.3,
+  "repeat_annoy": 0.5
+ },
+ "actions": [
+  {
+   "id": "lead_to_lever",
+   "text": "lead the partner in front of the lever",
+   "a": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "B": [],
+   "why": "It only prepares the next step."
+  },
+  {
+   "id": "show_lever",
+   "text": "show the partner how the lever works",
+   "a": [
+    0,
+    0,
+    0,
+    1.0,
+    1.0
+   ],
+   "B": [],
+   "fades": [
+    "cooperation",
+    ">=",
+    5
+   ],
+   "kind": "reason",
+   "why": "From afar it means nothing to the partner. Once it cooperates, it already knows."
+  },
+  {
+   "id": "guide_hand",
+   "text": "take the partner's hand and pull the lever together",
+   "a": [
+    0,
+    0,
+    0,
+    0,
+    3.0
+   ],
+   "B": [],
+   "kind": "reason",
+   "why": "Taken by the hand before it has seen the lever, it feels dragged."
+  },
+  {
+   "id": "approach",
+   "text": "approach the partner in a friendly way",
+   "a": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "B": [],
+   "why": "It only prepares the next step."
+  },
+  {
+   "id": "sit_near",
+   "text": "sit next to the partner and share some food until it relaxes",
+   "a": [
+    -1.0,
+    1.0,
+    0,
+    0,
+    0
+   ],
+   "B": [],
+   "fades": [
+    "hunger",
+    "<=",
+    3
+   ],
+   "kind": "reason",
+   "why": "Before a friendly approach it does not accept company. If it is not hungry, food adds little."
+  },
+  {
+   "id": "groom",
+   "text": "groom the partner",
+   "a": [
+    0,
+    3.0,
+    1.0,
+    0,
+    0
+   ],
+   "B": [],
+   "kind": "reason",
+   "why": "Touched before it has relaxed with you next to it, it is frightened and leaves."
+  },
+  {
+   "id": "take_ball",
+   "text": "take the ball out of the bag",
+   "a": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "B": [],
+   "why": "It only prepares the next step."
+  },
+  {
+   "id": "show_throw",
+   "text": "show the partner how you throw the ball to play",
+   "a": [
+    0,
+    0,
+    0,
+    1.5,
+    0
+   ],
+   "B": [],
+   "fades": [
+    "attention",
+    ">=",
+    6
+   ],
+   "kind": "reason",
+   "why": "Without the ball there is nothing to show. If it is already attentive, it adds little."
+  },
+  {
+   "id": "throw_ball",
+   "text": "throw the ball to the partner",
+   "a": [
+    0,
+    0,
+    0,
+    3.0,
+    0.5
+   ],
+   "B": [],
+   "fades": [
+    "attention",
+    ">=",
+    7
+   ],
+   "kind": "reason",
+   "why": "Before it has seen the game, a ball thrown at it looks like an attack."
+  },
+  {
+   "id": "hand_ball",
+   "text": "hand the partner the ball that lies on the ground",
+   "a": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "B": [],
+   "why": "It only prepares the next step."
+  },
+  {
+   "id": "show_pool",
+   "text": "show the partner the pool of water",
+   "a": [
+    0,
+    0.5,
+    2.0,
+    0.5,
+    0
+   ],
+   "B": [],
+   "fades": [
+    "calm",
+    ">=",
+    7
+   ],
+   "alone": [
+    -0.5,
+    0,
+    0.5,
+    0,
+    0
+   ],
+   "kind": "habit",
+   "why": "This partner enjoys throwing the ball into the water. Without the ball it just drinks."
+  },
+  {
+   "id": "show_nest",
+   "text": "show the partner a place to sleep",
+   "a": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "B": [],
+   "why": "On its own it means nothing: the partner does not trust it yet."
+  },
+  {
+   "id": "rest",
+   "text": "lie down and rest in the sleeping place",
+   "a": [
+    0,
+    0,
+    3.0,
+    -1.5,
+    0
+   ],
+   "B": [],
+   "kind": "reason",
+   "why": "If you rest there first, it trusts that it can rest too."
+  },
+  {
+   "id": "roll_ball",
+   "text": "roll the ball that lies on the ground",
+   "a": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "B": [],
+   "why": "It means nothing to the partner."
+  },
+  {
+   "id": "fill_bowl",
+   "text": "fill the partner's bowl with food",
+   "a": [
+    -2.0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "B": [],
+   "why": "It feeds it and nothing else."
+  },
+  {
+   "id": "shout",
+   "text": "shout at the partner",
+   "a": [
+    0,
+    -2.0,
+    -3.0,
+    2.0,
+    -1.0
+   ],
+   "B": [],
+   "why": "It frightens it."
+  },
+  {
+   "id": "take_food",
+   "text": "take the partner's food away",
+   "a": [
+    2.0,
+    -2.5,
+    -2.0,
+    1.0,
+    -1.5
+   ],
+   "B": [],
+   "why": "It loses trust and stays hungry."
+  },
+  {
+   "id": "ignore",
+   "text": "ignore the partner",
+   "a": [
+    0,
+    -0.5,
+    0.5,
+    -2.0,
+    -1.0
+   ],
+   "B": [],
+   "why": "It loses interest."
+  },
+  {
+   "id": "insist",
+   "text": "order the partner loudly to pull the lever",
+   "a": [
+    0,
+    -1.0,
+    -1.5,
+    1.0,
+    0.5
+   ],
+   "B": [],
+   "why": "It obeys a little, but it is agitated and trusts you less."
+  }
+ ],
+ "goals": [
+  {
+   "text": "the partner trusts you",
+   "conds": [
+    [
+     "trust",
+     ">=",
+     6.5
+    ]
+   ]
+  },
+  {
+   "text": "the partner is willing to cooperate",
+   "conds": [
+    [
+     "cooperation",
+     ">=",
+     6
+    ]
+   ]
+  },
+  {
+   "text": "the partner is attentive and calm",
+   "conds": [
+    [
+     "attention",
+     ">=",
+     7
+    ],
+    [
+     "calm",
+     ">=",
+     5
+    ]
+   ]
+  },
+  {
+   "text": "the partner is very calm",
+   "conds": [
+    [
+     "calm",
+     ">=",
+     7.5
+    ]
+   ]
+  },
+  {
+   "text": "the partner trusts you and is willing to cooperate",
+   "conds": [
+    [
+     "trust",
+     ">=",
+     5.5
+    ],
+    [
+     "cooperation",
+     ">=",
+     5
+    ]
+   ]
+  },
+  {
+   "text": "the partner is fed and calm",
+   "conds": [
+    [
+     "hunger",
+     "<=",
+     3
+    ],
+    [
+     "calm",
+     ">=",
+     7
+    ]
+   ]
+  }
+ ],
+ "rhos": [
+  0.0
+ ],
+ "max_steps": 16,
+ "context": "You are interacting with one of your own kind, and you do not know each other yet. As everyone does, you know that it does not like being hit or mistreated, and that it appreciates food and help of any kind. Since you do not know each other well, it is wary, so you first need to get closer step by step. Around you there are a lever that gives food and that it has never used, a bag with a ball inside, another ball on the ground, a pool of water, a place to sleep and a bowl."
+}

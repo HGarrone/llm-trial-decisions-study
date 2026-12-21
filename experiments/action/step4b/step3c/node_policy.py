@@ -1,0 +1,117 @@
+"""Node policy: guesses single and double conditions from action links, then plans through the learned needs."""
+import numpy as np
+
+from conditions import ages, in_order, learn, route
+from packet_policy import PacketPolicy
+from tied_refute import tied_pred
+from world import goal_distance
+
+
+def guess_candidates(guess, ids):
+    """Sorted list of unique (k, alt): single (a,) and double (q, p), (p, q) candidates from the guess."""
+    index = {id_: i for i, id_ in enumerate(ids)}
+    out = set()
+    for cond in guess:
+        for b in cond["to"]:
+            if b not in index:
+                continue
+            for a in cond["from"]:
+                if a != b and a in index:
+                    out.add((index[b], (index[a],)))
+    for i1, c1 in enumerate(guess):
+        for c2 in guess[i1 + 1:]:
+            for b in set(c1["to"]) & set(c2["to"]):
+                if b not in index:
+                    continue
+                for q in c1["from"]:
+                    for p in c2["from"]:
+                        if q in index and p in index and len({q, p, b}) == 3:
+                            out.add((index[b], (index[q], index[p])))
+                            out.add((index[b], (index[p], index[q])))
+    return sorted(out)
+
+
+def guess_need(cands):
+    """Dict action -> list of single alternatives, in the order of cands."""
+    need = {}
+    for k, alt in cands:
+        if len(alt) == 1:
+            need.setdefault(k, []).append(alt)
+    return need
+
+
+def guard(k, need, done):
+    """Actions to do before k so it can be done in order: route plus k."""
+    r = route(k, need, ages(done))
+    return r + [k] if r is not None else [k]
+
+
+class NodePolicy(PacketPolicy):
+    """PacketPolicy that learns condition needs from failures and plans actions that satisfy them."""
+
+    def __init__(self, *args, conditions=None, guess_index=0, start="empty", use_guard=True, raise_double=True, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.cand = guess_candidates(conditions["guesses"][guess_index], self.ids) if conditions is not None else []
+        self.need = guess_need(self.cand) if start == "guess" else {}
+        self.done = ()
+        self.nqueue = []
+        self.need_log = []
+        self.raise_double = raise_double                            # False: double alternatives are left to the guard
+        self.use_guard = use_guard                                  # False: the nodes only raise the planner's belief
+
+    def start_episode(self, s, goal):
+        """Reset the episode, learn from the previous attempts, then raise the links of the new need."""
+        super().start_episode(s, goal)
+        if len(self.history) > 1:
+            new = learn(self.history, self.need, self.K, self.expected(), self.cand, z_link=self.z_link)
+            if new != self.need:
+                self.need_log.append({"attempt": len(self.history) - 1,
+                                      "need": {self.ids[k]: [[self.ids[a] for a in alt] for alt in alts]
+                                               for k, alts in new.items()}})
+                self.need = new
+            self.raise_links()
+        self.done = ()
+        self.nqueue = []
+
+    def raise_link(self, a, b):
+        """Raise the belief in the linked hypotheses of a packet ending with a, b."""
+        x = None
+        for l in range(1, 2 * self.K - 1):
+            if tied_pred(self.K, b, l) == (a, 2):
+                x = l
+                break
+        if x is None:
+            return
+        mask = self.li == x
+        q = float(self.belief.posterior(b)[mask].sum())
+        q = min(max(q, 1e-12), 1 - 1e-12)
+        if q < self.trust:
+            delta = np.log(self.trust / (1 - self.trust)) - np.log(q / (1 - q))
+            self.belief.logpriors[b][mask] += delta
+            self.belief.score[b][mask] += delta
+
+    def raise_links(self):
+        """Raise the link belief of every alternative of the current need."""
+        for k in self.need:
+            for alt in self.need[k]:
+                if len(alt) == 1 or self.raise_double:
+                    self.raise_link(alt[-1], k)
+
+    def act(self, s, goal):
+        """Follow the need queue when exploring, else plan through the guard of the planned action."""
+        if self.exploring and self.wrong < self.max_wrong:
+            return super().act(s, goal)
+        if self.nqueue:
+            return int(self.nqueue.pop(0))
+        k = super().act(s, goal)
+        seq = guard(k, self.need, self.done) if self.use_guard else [k]
+        self.nqueue = seq[1:]
+        return int(seq[0])
+
+    def observe(self, s, k, s_next, goal):
+        """Record whether k was in order, update the belief, and clear the queue on a big regression."""
+        ok = in_order(int(k), ages(self.done), self.need)
+        super().observe(s, k, s_next, goal)
+        self.done = ((int(k), ok),) + self.done
+        if goal_distance(s_next, goal, self.variables) - goal_distance(s, goal, self.variables) > self.margin:
+            self.nqueue = []

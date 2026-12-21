@@ -1,0 +1,251 @@
+\begin{thebibliography}{39}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ansari et~al.(2025)]{chronos2}
+Abdul~Fatir Ansari et~al.
+\newblock Chronos-2: From univariate to universal forecasting.
+\newblock \emph{arXiv preprint arXiv:2510.15821}, 2025.
+
+\bibitem[Arumugam and Griffiths(2026)]{arumugam2026}
+Dilip Arumugam and Thomas~L. Griffiths.
+\newblock Toward efficient exploration by large language model agents.
+\newblock In \emph{International Conference on Learning Representations}, 2026.
+\newblock arXiv:2504.20997.
+
+\bibitem[Branchi et~al.(2022)Branchi, Di~Francescomarino, Ghidini, Massimo,
+  Ricci, and Ronzani]{branchi2022}
+Stefano Branchi, Chiara Di~Francescomarino, Chiara Ghidini, David Massimo,
+  Francesco Ricci, and Massimiliano Ronzani.
+\newblock Learning to act: a reinforcement learning approach to recommend the
+  best next activities.
+\newblock \emph{arXiv preprint arXiv:2203.15398}, 2022.
+
+\bibitem[Brown et~al.(2020)]{brown2020}
+Tom~B. Brown et~al.
+\newblock Language models are few-shot learners.
+\newblock \emph{Advances in Neural Information Processing Systems}, 33, 2020.
+
+\bibitem[Capstick et~al.(2025)Capstick, Krishnan, and Barnaghi]{autoelicit}
+Alexander Capstick, Rahul~G. Krishnan, and Payam Barnaghi.
+\newblock {AutoElicit}: Using large language models for expert prior
+  elicitation in predictive modelling.
+\newblock In \emph{International Conference on Machine Learning}, 2025.
+
+\bibitem[Deisenroth and Rasmussen(2011)]{pilco}
+Marc~Peter Deisenroth and Carl~Edward Rasmussen.
+\newblock {PILCO}: A model-based and data-efficient approach to policy search.
+\newblock In \emph{International Conference on Machine Learning}, 2011.
+
+\bibitem[Dong et~al.(2025)Dong, Liu, Aloui, Tarokh, and Carlson]{care}
+Juncheng Dong, Yiling Liu, Ahmed Aloui, Vahid Tarokh, and David Carlson.
+\newblock {CARE}: Turning {LLMs} into causal reasoning expert.
+\newblock \emph{arXiv preprint arXiv:2511.16016}, 2025.
+
+\bibitem[Garrone(2026)]{decidekv}
+Hobey Garrone.
+\newblock {DecideKV}: a free, ready-to-use tool for fast typed decisions with
+  any local {LLM}.
+\newblock Zenodo, \url{https://doi.org/10.5281/zenodo.24323634}, 2026.
+\newblock Code: \url{https://github.com/HGarrone/decidekv}.
+
+\bibitem[Huang et~al.(2025)]{popperagent}
+Kexin Huang et~al.
+\newblock Automated hypothesis validation with agentic sequential
+  falsifications.
+\newblock In \emph{International Conference on Machine Learning}, 2025.
+
+\bibitem[{JCGM}(2008)]{gum}
+{JCGM}.
+\newblock \emph{Evaluation of Measurement Data -- Guide to the Expression of
+  Uncertainty in Measurement}.
+\newblock Joint Committee for Guides in Metrology, 2008.
+\newblock JCGM 100:2008.
+
+\bibitem[Jewett et~al.(2026)Jewett, Solow, and Saisubramanian]{ohcam}
+Jeffrey Jewett, William Solow, and Sandhya Saisubramanian.
+\newblock Learning action models with conditional and quantified effects via
+  uncertainty-guided exploration.
+\newblock \emph{arXiv preprint arXiv:2608.30955}, 2026.
+
+\bibitem[Konidaris and Barto(2009)]{skillchaining}
+George Konidaris and Andrew Barto.
+\newblock Skill discovery in continuous reinforcement learning domains using
+  skill chaining.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~22, 2009.
+
+\bibitem[Li et~al.(2010)Li, Chu, Langford, and Schapire]{linucb}
+Lihong Li, Wei Chu, John Langford, and Robert~E. Schapire.
+\newblock A contextual-bandit approach to personalized news article
+  recommendation.
+\newblock In \emph{Proceedings of the 19th International Conference on World
+  Wide Web}, pages 661--670, 2010.
+
+\bibitem[Mahdavi et~al.(2024)Mahdavi, Aoki, Tang, and Cao]{mahdavi2024}
+Sadegh Mahdavi, Raquel Aoki, Keyi Tang, and Yanshuai Cao.
+\newblock Leveraging environment interaction for automated {PDDL} translation
+  and planning with large language models.
+\newblock \emph{arXiv preprint arXiv:2407.12979}, 2024.
+
+\bibitem[Mordoch et~al.(2026)Mordoch, Benyamin, Shperberg, Juba, and
+  Stern]{noam}
+Argaman Mordoch, Yarin Benyamin, Shahaf~S. Shperberg, Brendan Juba, and Roni
+  Stern.
+\newblock Online learning of numeric action models for planning.
+\newblock In \emph{Proc. of the 25th International Conference on Autonomous
+  Agents and Multiagent Systems (AAMAS)}, 2026.
+
+\bibitem[Nottingham et~al.(2023)Nottingham, Ammanabrolu, Suhr, Choi,
+  Hajishirzi, Singh, and Fox]{deckard}
+Kolby Nottingham, Prithviraj Ammanabrolu, Alane Suhr, Yejin Choi, Hannaneh
+  Hajishirzi, Sameer Singh, and Roy Fox.
+\newblock Do embodied agents dream of pixelated sheep? embodied decision making
+  using language guided world modelling.
+\newblock In \emph{International Conference on Machine Learning}, 2023.
+
+\bibitem[{OPINE-World authors}(2026)]{opineworld}
+{OPINE-World authors}.
+\newblock {OPINE-World}: Programmatic world modeling with {LLM} agents.
+\newblock \emph{arXiv preprint arXiv:2607.01531}, 2026.
+
+\bibitem[{Partner-modelling authors}(2026)]{partnermodel}
+{Partner-modelling authors}.
+\newblock {Bayesian} partner modelling enables adaptive replanning for {LLM}
+  coordination.
+\newblock \emph{arXiv preprint arXiv:2608.18490}, 2026.
+
+\bibitem[Pearl(2009)]{pearl2009}
+Judea Pearl.
+\newblock \emph{Causality: Models, Reasoning, and Inference}.
+\newblock Cambridge University Press, 2 edition, 2009.
+
+\bibitem[Popper(1963)]{popper1963}
+Karl~R. Popper.
+\newblock \emph{Conjectures and Refutations: The Growth of Scientific
+  Knowledge}.
+\newblock Routledge, 1963.
+
+\bibitem[{Qwen Team}(2025)]{qwen3}
+{Qwen Team}.
+\newblock {Qwen3} technical report.
+\newblock \emph{arXiv preprint arXiv:2505.09388}, 2025.
+
+\bibitem[Russo et~al.(2018)Russo, Van~Roy, Kazerouni, Osband, and
+  Wen]{russo2018}
+Daniel~J. Russo, Benjamin Van~Roy, Abbas Kazerouni, Ian Osband, and Zheng Wen.
+\newblock A tutorial on {Thompson} sampling.
+\newblock \emph{Foundations and Trends in Machine Learning}, 11\penalty0
+  (1):\penalty0 1--96, 2018.
+
+\bibitem[Selby et~al.(2024)]{selby2024}
+David Selby et~al.
+\newblock Had enough of experts? elicitation and evaluation of {Bayesian}
+  priors from large language models.
+\newblock In \emph{NeurIPS Workshop on Bayesian Decision-making and
+  Uncertainty}, 2024.
+
+\bibitem[Sohn et~al.(2020)Sohn, Woo, Choi, and Lee]{msgi}
+Sungryull Sohn, Hyunjae Woo, Jongwook Choi, and Honglak Lee.
+\newblock Meta reinforcement learning with autonomous inference of subtask
+  dependencies.
+\newblock \emph{arXiv preprint arXiv:2001.00248}, 2020.
+
+\bibitem[{SToM authors}(2025)]{stom}
+{SToM authors}.
+\newblock Probabilistic modeling of intentions in socially intelligent {LLM}
+  agents.
+\newblock \emph{arXiv preprint arXiv:2510.18476}, 2025.
+
+\bibitem[Thompson(1933)]{thompson1933}
+William~R. Thompson.
+\newblock On the likelihood that one unknown probability exceeds another in
+  view of the evidence of two samples.
+\newblock \emph{Biometrika}, 25\penalty0 (3/4):\penalty0 285--294, 1933.
+
+\bibitem[Tomasello(2009)]{tomasello2009}
+Michael Tomasello.
+\newblock \emph{Why We Cooperate}.
+\newblock MIT Press, 2009.
+
+\bibitem[Toro~Icarte et~al.(2019)Toro~Icarte, Waldie, Klassen, Valenzano,
+  Castro, and McIlraith]{lrm}
+Rodrigo Toro~Icarte, Ethan Waldie, Toryn Klassen, Richard Valenzano, Margarita
+  Castro, and Sheila McIlraith.
+\newblock Learning reward machines for partially observable reinforcement
+  learning.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~32, 2019.
+
+\bibitem[Torresi and Friederich(2025)]{torresi2025}
+Luca Torresi and Pascal Friederich.
+\newblock Multi-stage {Bayesian} optimisation for dynamic decision-making in
+  self-driving labs.
+\newblock \emph{arXiv preprint arXiv:2512.15483}, 2025.
+
+\bibitem[{TS-LLM authors}(2025)]{tsllm}
+{TS-LLM authors}.
+\newblock Large language model-enhanced multi-armed bandits.
+\newblock \emph{arXiv preprint arXiv:2502.01118}, 2025.
+
+\bibitem[Wan et~al.(2025)Wan, Lu, Wu, Hu, and Li]{wan2025}
+Guangya Wan, Yunsheng Lu, Yuqi Wu, Mengxuan Hu, and Sheng Li.
+\newblock Large language models for causal discovery: Current landscape and
+  future directions.
+\newblock \emph{arXiv preprint arXiv:2402.11068}, 2025.
+
+\bibitem[Wang et~al.(2026)Wang, Guo, Xiang, Yuan, Dong, Kobayashi, Chang,
+  Reddy, and Jiang]{evobelief}
+Janet Wang, Jiang Guo, Yi~Xiang, Jiaqing Yuan, Mingwen Dong, Hideo Kobayashi,
+  Shuaichen Chang, Chandan~K. Reddy, and Jiarong Jiang.
+\newblock {EvoBelief}: Falsifiable world models for self-improving {LLM}
+  agents.
+\newblock \emph{arXiv preprint arXiv:2610.12789}, 2026.
+
+\bibitem[{WorldLLM authors}(2025)]{worldllm}
+{WorldLLM authors}.
+\newblock {WorldLLM}: Improving {LLMs}' world modeling using curiosity-driven
+  theory-making.
+\newblock \emph{arXiv preprint arXiv:2506.06725}, 2025.
+
+\bibitem[Xiong et~al.(2026)Xiong, Pu, Tang, and Niu]{priorzero}
+Junyu Xiong, Yuan Pu, Jia Tang, and Yazhe Niu.
+\newblock {PriorZero}: Bridging language priors and world models for decision
+  making.
+\newblock \emph{arXiv preprint arXiv:2605.12289}, 2026.
+
+\bibitem[Yan et~al.(2025)]{yan2025}
+Xue Yan et~al.
+\newblock Efficient reinforcement learning with large language model priors.
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+
+\bibitem[Yunis et~al.(2023)Yunis, Jung, Dai, and Walter]{subwords}
+David Yunis, Justin Jung, Falcon Dai, and Matthew Walter.
+\newblock Subwords as skills: Tokenization for sparse-reward reinforcement
+  learning.
+\newblock \emph{arXiv preprint arXiv:2309.04459}, 2023.
+
+\bibitem[Zhang et~al.(2025)Zhang, Zhang, Kordjamshidi, and Cui]{promptbn}
+Yinghuan Zhang, Yufei Zhang, Parisa Kordjamshidi, and Zijun Cui.
+\newblock {Bayesian} network structure discovery using large language models.
+\newblock \emph{arXiv preprint arXiv:2511.00574}, 2025.
+
+\bibitem[Zhao et~al.(2024)Zhao, Ma, Wang, Su, Kong, Xu, Deng, and
+  Yang]{learnact}
+Haiteng Zhao, Chang Ma, Guoyin Wang, Jing Su, Lingpeng Kong, Jingjing Xu,
+  Zhi-Hong Deng, and Hongxia Yang.
+\newblock Empowering large language model agents through action learning.
+\newblock \emph{arXiv preprint arXiv:2402.15809}, 2024.
+
+\bibitem[Zheng et~al.(2024)Zheng, Cheng, Daum{\'e}~III, Huang, and
+  Kolobov]{prise}
+Ruijie Zheng, Ching-An Cheng, Hal Daum{\'e}~III, Furong Huang, and Andrey
+  Kolobov.
+\newblock {PRISE}: {LLM}-style sequence compression for learning temporal
+  action abstractions in control.
+\newblock \emph{arXiv preprint arXiv:2402.10450}, 2024.
+
+\end{thebibliography}

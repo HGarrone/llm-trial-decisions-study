@@ -1,0 +1,69 @@
+{
+ "guesses": [
+  [
+   {
+    "name": "watching",
+    "from": [
+     "eye_contact",
+     "say_name"
+    ],
+    "to": [
+     "demo_lever",
+     "show_object"
+    ]
+   },
+   {
+    "name": "near",
+    "from": [
+     "sit_near"
+    ],
+    "to": [
+     "offer_treat",
+     "start_game"
+    ]
+   },
+   {
+    "name": "lever_seen",
+    "from": [
+     "demo_lever"
+    ],
+    "to": [
+     "guide_hand"
+    ]
+   },
+   {
+    "name": "object_seen",
+    "from": [
+     "show_object"
+    ],
+    "to": [
+     "start_game"
+    ]
+   },
+   {
+    "name": "relaxed",
+    "from": [
+     "offer_treat",
+     "calm_gesture"
+    ],
+    "to": [
+     "groom",
+     "quiet_corner"
+    ]
+   },
+   {
+    "name": "quiet",
+    "from": [
+     "lower_voice"
+    ],
+    "to": [
+     "calm_gesture"
+    ]
+   }
+  ]
+ ],
+ "s": [
+  0
+ ],
+ "note": "the true conditions of effects_cond.json written as a guess (reference, not an LLM)"
+}
