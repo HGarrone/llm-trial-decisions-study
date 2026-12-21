@@ -4,7 +4,7 @@
 [`paper/main.pdf`](paper/main.pdf) (*Deciding by Trial: a Local LLM Conjectures, a Bayesian Forecaster Corroborates*).
 The next step is a test on a real case (PAI-Society); the paper will be published on Zenodo after that.
 This is not a library. The library it uses, [DecideKV](https://github.com/HGarrone/decidekv)
-(DOI [10.5281/zenodo.24323634](https://doi.org/10.5281/zenodo.24323634)), is a separate, finished tool.
+(DOI [10.5281/zenodo.24323633](https://doi.org/10.5281/zenodo.24323633)), is a separate, finished tool.
 
 ## The question
 

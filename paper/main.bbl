@@ -49,7 +49,7 @@ Juncheng Dong, Yiling Liu, Ahmed Aloui, Vahid Tarokh, and David Carlson.
 Hobey Garrone.
 \newblock {DecideKV}: a free, ready-to-use tool for fast typed decisions with
   any local {LLM}.
-\newblock Zenodo, \url{https://doi.org/10.5281/zenodo.24323634}, 2026.
+\newblock Zenodo, \url{https://doi.org/10.5281/zenodo.24323633}, 2026.
 \newblock Code: \url{https://github.com/HGarrone/decidekv}.
 
 \bibitem[Huang et~al.(2025)]{popperagent}
