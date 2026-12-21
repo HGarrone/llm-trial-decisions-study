@@ -22,12 +22,12 @@ import sys
 import time
 import warnings
 
+os.environ.setdefault("OMP_NUM_THREADS", "1")                      # small matrices: one BLAS thread is ~80x faster
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
-from decidekv import KV  # noqa: E402
-from decidekv.llamacpp import LlamaCppEncoder  # noqa: E402
 import policies  # noqa: E402
 from antibandit import RULES as CHAIN_RULES, ChainPartner  # noqa: E402
 from chain_policies import (ForecastPlanPolicy, OraclePlanPolicy, RuleInfo, generic_features,  # noqa: E402
@@ -61,6 +61,7 @@ def embeddings(texts, model):
         e = np.load(path)
         if e.shape[0] == len(texts):
             return e
+    from decidekv.llamacpp import LlamaCppEncoder              # only when the embeddings are not cached
     enc = LlamaCppEncoder(model)
     try:
         e = np.asarray(enc(texts), dtype=np.float64)
@@ -408,10 +409,21 @@ def main():
     rhos = [p.rho for p in partners]
     per_partner = a.order.startswith("partner")
     sim = similarity_matrix(embeddings(texts, a.embed)) if "conjecture-analogy" in names else None
-    need = any(n.startswith(("llm", "conjecture", "hybrid")) for n in names)
+    need = any(n.startswith(("llm", "hybrid")) for n in names)    # conjectures alone may all be in the cache
     path = os.path.join(HERE, "results", a.out)
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    if need:                                                     # only when an LLM is really asked
+        from decidekv import KV
     kv = KV(a.model, n_ctx=8192, kv_type="q8_0", resident=a.resident) if need else None
+    lazy = {"kv": kv}
+
+    def get_kv():
+        """The LLM, started the first time a conjecture is not in the cache (with the same warm-up)."""
+        if lazy["kv"] is None:
+            from decidekv import KV
+            lazy["kv"] = KV(a.model, n_ctx=8192, kv_type="q8_0", resident=a.resident)
+            conjecture(lazy["kv"], texts, V, np.full(5, 5.0))
+        return lazy["kv"]
     world_tag = "_chain" if chain else ""
     cache_path = os.path.join(HERE, "results",
                               f"conjecture_cache{world_tag}_{a.model.replace(':', '_').replace('/', '_')}.json")
@@ -430,7 +442,7 @@ def main():
     def conjecturer(s):
         key = tuple(round(float(x), 6) for x in s)
         if key not in cache:
-            cache[key] = conjecture(kv, texts, V, s)
+            cache[key] = conjecture(get_kv(), texts, V, s)
             save_cache()
         return cache[key]
 
@@ -476,8 +488,8 @@ def main():
                 with open(path, "w", encoding="utf8") as f:
                     json.dump({"partial": True, "raw": runs}, f)
     finally:
-        if kv is not None:
-            kv.close()
+        if lazy["kv"] is not None:
+            lazy["kv"].close()
         save_cache()
 
     conj_ms = [v[1] for v in cache.values()]

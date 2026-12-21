@@ -73,6 +73,11 @@ Arguments: first series, number of series, parallel workers, then `label=module.
 attempt by attempt. The settings of every run in the paper are stored under `spec` in the `results_*.json` files.
 The unit tests (`test_*.py`) run from the same flat folder.
 
+**Times.** The runners limit the linear-algebra library to one thread (`OMP_NUM_THREADS=1`): with many threads, the
+small matrices of the forecaster take about 100 ms per decision instead of about 1 ms (measured with NumPy on
+OpenBLAS 0.3.30, 28 logical cores). Times depend on the machine and the Python environment; the paper's were measured
+on the author's PC (RTX 4070 SUPER, 12 GB) with the environment of the time.
+
 **Asking the LLM again.** The scripts that ask a local LLM (conjectures, guesses) need DecideKV with llama.cpp and a
 GGUF model (Qwen3-8B, Qwen3.8-27B or Qwen4 in the paper). The paper used an earlier version of DecideKV. With DecideKV
 1.4.1, on three saved states, the conjectures of Qwen3-8B differ from the saved ones by 0.09–0.11 on average on a
