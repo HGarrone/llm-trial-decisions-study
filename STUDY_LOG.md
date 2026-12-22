@@ -70,6 +70,14 @@ Code: `experiments/action/`, `experiments/society/` (real case). Raw results: `e
 - PAI-Society: remembering within an attempt which actions changed nothing (no repeats) — not done, same reason.
 - Selector, "cost rule": when the bandit succeeds as often as packets, move to the bandit and stop updating packets
   (about 20 times faster) — proposed 2026-12-22, postponed by the author in favour of the test on all worlds.
+- A world made for a numeric predictor (the author's idea, 2026-12-22): only the past course of the quantities and
+  numeric answers are known, so a forecaster of the series (or a bandit) starts with the advantage; the test is whether
+  the selector then picks it. If such a method wins only on its own world, it is useful only as an arm of the
+  selector, feeding the rest of the program. Not done yet.
+- Selector with three arms (packets, refutation, bandit): the refutation alone wins PAI-Society masso_leva with the
+  shaped goal (51.3 against 38.0 for the selector). Not done yet.
+- Once the selector has chosen, stop updating the losing arm (the author's note; it is the "cost rule" above): the
+  cost of learning would then be that of the chosen arm only.
 - Decomposer (the author's idea, 2026-12-22): the packets found become new macro-actions, and the selector starts again
   on the richer set (selector -> method -> decomposer -> selector ...); a world split into elementary actions may need
   packets, the same world seen through the packets may be bandit-friendly — postponed until after the selector.
