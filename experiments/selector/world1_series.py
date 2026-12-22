@@ -52,6 +52,19 @@ def one(job):
         pol.mean_effect = M0[::N_FEAT]
         pol.sd[6] = 1.0
         pol.tau = pol.chance = 0.0
+    elif method.startswith("nsel-"):                 # selector_policy_n variants (selector_variants.py)
+        from selector_policy_n import SelectorPolicy as SelectorN
+        from selector_variants import VARIANTS
+        v = dict(VARIANTS[method[len("nsel-"):]])
+        if "nodes" in v["arms"]:                        # Qwen4's first guess of the conditions, raise_double off
+            with open("results/qc_w1.json", encoding="utf8") as fh:
+                v["node_kwargs"] = {"conditions": json.load(fh), "raise_double": False}
+        s0 = episode_setup(eff, i, 0)[0]
+        M0 = conj(s0)[0]
+        pol = SelectorN("selector", V, ids, shown, RULES, seed=seed, width=20, **v)
+        pol.mean_effect = M0[::N_FEAT]
+        pol.set_sd(6, 1.0)
+        pol.tau = pol.chance = 0.0
     else:
         raise ValueError(f"unknown method {method!r}")
     t0 = time.perf_counter()
@@ -62,6 +75,7 @@ def one(job):
             "ms": [m for e in eps for m in e["ms"]],
             "obs_ms": getattr(pol, "observe_ms", None),
             "choice": getattr(pol, "choice_log", None),
+            "freeze": getattr(pol, "freeze_log", None),
             "wall_s": wall}
 
 

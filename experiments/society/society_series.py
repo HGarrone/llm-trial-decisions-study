@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
 STUDY = HERE.parent / "action"
-for p in (str(HERE), str(STUDY), str(STUDY / "step4b"), str(HERE.parent / "selector")):
+for p in (str(HERE), str(STUDY), str(STUDY / "step4b"), str(STUDY / "step4b" / "step3c"), str(HERE.parent / "selector")):
     if p not in sys.path:
         sys.path.insert(0, p)
 from policies import RandomPolicy, LinUCBPolicy, ConjectureUCBPolicy, N_FEAT   # from STUDY (do not look for them)
@@ -56,6 +56,18 @@ def make_policy(method, s, ids, texts, guess):
         p.mean_effect = np.array([guess["effects"][i] for i in ids], dtype=float)
         p.sd[6] = 1.0
         p.tau = p.chance = 0.0
+    elif method.startswith("nsel-"):                     # selector_policy_n variants (../selector/selector_variants.py)
+        from selector_policy_n import SelectorPolicy as SelectorN
+        from selector_variants import VARIANTS
+        v = dict(VARIANTS[method[len("nsel-"):]])
+        if "nodes" in v["arms"]:                            # Qwen4's first guess of the conditions (raise_double off,
+            with open(HERE / "results" / "qc_society.json", encoding="utf8") as fh:   # as on the third world)
+                v["node_kwargs"] = {"conditions": json.load(fh), "raise_double": False}
+        p = SelectorN("selector", VARIABLES, ids, texts, RULES, answers=guess["answers"], width=20,
+                      seed=seed, z_link=2.5, **v)
+        p.mean_effect = np.array([guess["effects"][i] for i in ids], dtype=float)
+        p.set_sd(6, 1.0)
+        p.tau = p.chance = 0.0
     elif method == "heuristic":
         return None
     else:
@@ -102,7 +114,8 @@ def run_series(job):
     for a in range(attempts):
         seed = 1000 * s + a
         runs.append(play(env, pol, perm, seed))
-    return {"series": s, "runs": runs, "choice": getattr(pol, "choice_log", None), "obs_ms": getattr(pol, "observe_ms", None)}
+    return {"series": s, "runs": runs, "choice": getattr(pol, "choice_log", None), "obs_ms": getattr(pol, "observe_ms", None),
+            "freeze": getattr(pol, "freeze_log", None)}
 
 
 def summary(res):

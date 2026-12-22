@@ -33,7 +33,16 @@ paper (`paper/main.pdf`) and, step by step, in the original development branch (
   - [x] Chain world, third world, chain world without rules (600–623), PAI-Society 6 cases (series 0–23), 2026-12-22.
         `run4b.py` fixed: it now resets the world and its rules at every job (a mixed call had failed).
   - [x] Analysis (`an_selector.py`), selector README, main README; rerun from the repository: identical.
-  - [ ] Paper (a short section) and Zenodo — waiting for the author's decision.
+  - [ ] Paper (a short section) and Zenodo v2.0 — agreed with the author (2026-12-22): written after the selector with
+        more arms, one Zenodo version with everything (v2.0 not uploaded yet).
+- [x] **Selector with more arms** (agreed 2026-12-22): packets, refutation, nodes, conjecture-ucb; option "switch off
+      the losing arm". Code and results in `experiments/selector/` (`selector_policy_n.py`, README section "More arms").
+  - [x] `selector_policy_n.py` and test (Qwen4, `COMPITO_22.md`); two fixes by Claude (`prior` renamed `arm_prior`;
+        `sd` written on every arm). Checks: two arms = old selector; locked = saved refutation and nodes.
+  - [x] Qwen4's guess of the conditions for PAI-Society and the first world (same prompt as the third world).
+  - [x] Runs on all worlds (first world, three chain worlds, PAI-Society 6 cases), 54 min; analysis `an_selector_n.py`.
+- [ ] Next, after the paper: decomposer (packets as macro-actions, the selector starts again), with the numeric
+      world as one of its tests (the author: a numeric-predictor world only together with other pieces).
 
 ## 2. Tests done (summary; numbers with U, k = 2)
 
@@ -51,6 +60,9 @@ paper (`paper/main.pdf`) and, step by step, in the original development branch (
 | PAI-Society, goal that also rewards opening the way | LinUCB 35.0 → 77.2% on the heavy boulder: its failure came from the missing signal, not from the method | fair-test check |
 | PAI-Society, boulder on the lever (new) | best: refutation 51.3 ± 6.0% (second goal), +15.2 ± 7.2 over packets; packets 33.4 ± 7.0 (first goal); hand-written policy 0 | partial: the quantities do not show the block; the planner repeats actions that change nothing |
 | Selector, packets or conjecture-ucb chosen by Thompson sampling, all worlds (2026-12-22) | within U of the better arm in all 10 cases (largest gap −6.0 ± 8.4, PAI-Society masso_leva); −0.4/−0.5 points near the ceiling; never above "always packets" | works as a safeguard, gains nothing: the bandit never wins |
+| Selector with four arms (packets, refutation, nodes, bandit), all worlds (2026-12-22) | within U of the best single method in all 10 cases (old selector: −13.2 ± 6.2 in masso_leva shaped, now −4.9 ± 10.8); PAI masso_leva prize 39.0 ± 4.7, above every single method (+4.2 ± 6.5) and +11.6 ± 7.2 over the old selector; learning ×3 | works: the arms complement each other where the problem is hard |
+| Switching off the losing arm (freeze, threshold 5%, not tuned) | −16 to −28% learning time, no loss (largest −1.3 ± 2.2); never in the first world (4 attempts) | works, small gain: the three refutation arms win at similar rates |
+| Nodes outside the third world (first run there) | best single method in PAI masso_pesante (93.7 ± 4.5) and masso_leva prize (34.8 ± 6.1), within U of packets; chain world 78.0 (packets 79.6) | works, as good as packets |
 | Packets on the first world (never run there before) | 71.5 ± 5.3% against 64.8 (forecast-optimistic, best before), +6.7 ± 5.8; +10.6 ± 4.2 over conjecture-ucb | works: the "bandit-friendly" world is not a bandit's win |
 | Order score of the selector (how much the refutation believes in order links) | does not fall when the order does not matter (0.52–0.62, rules off); 0.96 with a flat rule guess | not calibrated; the choice comes from the successes |
 | DecideKV 1.4.1 instead of the version used in the paper | conjectures differ by 0.09–0.11 on average, same sign 94–98%, 2.3 s instead of 3.3 s (3 states) | compatible, not identical |
@@ -73,11 +85,11 @@ Code: `experiments/action/`, `experiments/society/` (real case). Raw results: `e
 - A world made for a numeric predictor (the author's idea, 2026-12-22): only the past course of the quantities and
   numeric answers are known, so a forecaster of the series (or a bandit) starts with the advantage; the test is whether
   the selector then picks it. If such a method wins only on its own world, it is useful only as an arm of the
-  selector, feeding the rest of the program. Not done yet.
-- Selector with three arms (packets, refutation, bandit): the refutation alone wins PAI-Society masso_leva with the
-  shaped goal (51.3 against 38.0 for the selector). Not done yet.
-- Once the selector has chosen, stop updating the losing arm (the author's note; it is the "cost rule" above): the
-  cost of learning would then be that of the chosen arm only.
+  selector, feeding the rest of the program. Postponed by the author (2026-12-22): only together with the decomposer or other pieces, since a
+  forecaster alone (Chronos) already exists.
+- Selector with three arms (packets, refutation, bandit): done, with the nodes as fourth arm (section 2).
+- Once the selector has chosen, stop updating the losing arm: done as option `freeze` (section 2); a stronger rule
+  (higher threshold, or switching off earlier) would save more, not tried to avoid tuning on these results.
 - Decomposer (the author's idea, 2026-12-22): the packets found become new macro-actions, and the selector starts again
   on the richer set (selector -> method -> decomposer -> selector ...); a world split into elementary actions may need
   packets, the same world seen through the packets may be bandit-friendly — postponed until after the selector.
@@ -121,6 +133,12 @@ Code: `experiments/action/`, `experiments/society/` (real case). Raw results: `e
   the prior of Thompson sampling.
 - *Best fixed method / oracle*: the method with the highest success in a world, chosen after the fact.
 - *Chain world without rules* (`"_rules": []`): the chain world with chains, recency, context and costly mistakes off.
+- *Selector with more arms* (`selector_policy_n.SelectorPolicy`): arms `order` (packets), `refute` (refutation alone),
+  `nodes` (conditions as nodes, from Qwen4's guess), `bandit` (conjecture-ucb). Variants (`selector_variants.py`):
+  `sel2` / `sel3` / `sel4` = 2 / 3 / 4 arms; final `f` = with *freeze*; `lock-refute`, `lock-nodes` = one arm only.
+- *Freeze* ("switch off the losing arm"): an arm whose probability of being the best falls below 5%, after at least
+  3 attempts, stops learning and is never chosen again.
+- *Best single method*: the best of all methods measured on a world, chosen after the runs.
 - *Cost rule*, *decomposer*: ideas postponed (section 3).
 
 **Measures**

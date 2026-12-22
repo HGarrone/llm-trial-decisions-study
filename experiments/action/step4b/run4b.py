@@ -20,7 +20,7 @@ def one(job):
     series.ChainPartner = antibandit.ChainPartner
     if pr: kw["pair_prior"] = json.load(open(f"results/{pr}.json"))["pairs"]
     cd = kw.pop("_conds", None)                                  # the LLM's first guess of the conditions (node_policy)
-    if cd: kw["conditions"] = json.load(open(f"results/{cd}.json"))
+    if cd: (kw.setdefault("node_kwargs", {}) if "arms" in kw else kw)["conditions"] = json.load(open(f"results/{cd}.json"))  # selector: to its nodes arm
     cp = kw.pop("_causes", None)                                  # DecideKV's ordered causes of every action -> priority 1, 1/2, 1/3 ...
     if cp: kw["pair_prior"] = {f"{a}>{b}": 1 / (i + 1) for b, l in json.load(open(f"results/{cp}.json"))["causes"][str(s)].items() for i, a in enumerate(l)}
     tb = kw.pop("_table", None)
@@ -48,7 +48,8 @@ def one(job):
             "actions": [r["actions"] for r in runs], "ms": [m for r in runs for m in r["ms"]],
             "explore": getattr(p, "explore_log", None), "n_explore": getattr(p, "n_explore", 0), "packets": [[ids[a] for a in x] for x in sorted(getattr(p, "packets", []))], "need": getattr(p, "need_log", None),
             "watch": [{k: v for k, v in l.items() if k != "path"} for l in getattr(p, "watch_log", [])],
-            "choice": getattr(p, "choice_log", None), "obs_ms": getattr(p, "observe_ms", None)}
+            "choice": getattr(p, "choice_log", None), "obs_ms": getattr(p, "observe_ms", None),
+            "freeze": getattr(p, "freeze_log", None)}
 def main():
     first, n, w = map(int, sys.argv[1:4]); os.makedirs("r4b", exist_ok=True)
     specs = [a.split("=", 1) for a in sys.argv[4:]]

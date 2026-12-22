@@ -53,18 +53,91 @@ What it shows:
   Times come from runs with 8 parallel processes. Times of different sessions are not comparable: compare only
   rows of the same run (for example the chain world without rules, where all three ran together).
 
+## More arms, and switching off the losing arm (2026-12-22)
+
+`selector_policy_n.py` (Qwen4, `COMPITO_22.md`; two fixes by Claude, see below) holds any number of arms:
+**packets** (`order`), **refutation** alone (`refute`, `TiedRefutePolicy`), **nodes** (`nodes`, `NodeLearnPolicy`,
+started from Qwen4's first guess of the conditions) and **conjecture-ucb** (`bandit`). The refutation-based arms
+start from the order score q, the bandit from 1 − q; packets keep the 0.05 bonus. With the option `freeze`, after every
+attempt the selector estimates, from the same Beta distributions, the probability that each arm is the best; an arm
+below 5% that has played at least 3 attempts stops learning and is never chosen again. The variants are listed in
+`selector_variants.py`:
+
+- `sel2f`: packets and bandit, with freeze;
+- `sel3`: packets, refutation, bandit;
+- `sel4`: packets, refutation, nodes, bandit; `sel4f`: the same with freeze;
+- `lock-refute`, `lock-nodes`: one arm only, to fill the missing baselines (refutation on the first world, the chain
+  world without rules and the third world; nodes on the first world, the two chain worlds and PAI-Society).
+
+Checks before the runs: with two arms the new class repeats the old selector (choices and actions: chain world
+600–601, PAI-Society masso_pesante 0–1, first world 8 partners); locked on one arm it repeats the saved refutation
+(chain world 600–601, PAI-Society masso_pesante and masso_leva shaped 0–1) and the saved nodes (third world 600–601).
+The nodes on PAI-Society and on the first world use a new guess of the conditions (Qwen4, same prompt as the third
+world, 3 answers, 36–58 s each): `../society/results/qc_society.json`, `results/qc_w1.json`.
+
+| World | Best single method | Old selector | sel3 | sel4 | sel4f | sel4 − best single | sel4 − old selector | Learning, ms per series: old / sel4 / sel4f |
+|---|---|---|---|---|---|---|---|---|
+| First world | refutation 71.9 ± 5.1 | 71.5 | 72.1 | 71.2 ± 5.3 | 71.2 | −0.6 ± 1.1 | −0.2 ± 1.1 | 1047 / 3315 / 3389 |
+| Chain world, rules off | conjecture-ucb 99.6 ± 0.3 | 99.3 | 99.5 | 99.3 ± 0.4 | 99.3 | −0.3 ± 0.4 | +0.0 ± 0.4 | 4096 / 13400 / 10373 |
+| Chain world | packets 79.6 ± 7.6 | 76.0 | 74.8 | 78.8 ± 7.6 | 79.5 | −0.9 ± 3.9 | +2.7 ± 4.0 | 9328 / 28794 / 20899 |
+| Third world (conditions) | nodes 46.0 ± 13.5 | 46.1 | 49.1 | 48.6 ± 12.3 | 48.0 | +2.6 ± 8.3 | +2.5 ± 6.8 | 11426 / 35868 / 29772 |
+| PAI leva_doppia, prize | packets 99.7 ± 0.3 | 99.6 | 99.3 | 99.3 ± 0.7 | 99.3 | −0.4 ± 0.5 | −0.3 ± 0.7 | 1894 / 5478 / 4158 |
+| PAI masso_pesante, prize | nodes 93.7 ± 4.5 | 90.9 | 92.5 | 90.0 ± 6.7 | 90.3 | −3.7 ± 4.1 | −0.9 ± 5.8 | 3173 / 9347 / 7402 |
+| PAI masso_leva, prize | nodes 34.8 ± 6.1 | 27.4 | 34.0 | **39.0 ± 4.7** | 37.8 | +4.2 ± 6.5 | **+11.6 ± 7.2** | 7733 / 21216 / 17895 |
+| PAI leva_doppia, shaped | refutation 99.8 ± 0.2 | 99.3 | 99.5 | 99.3 ± 0.3 | 99.3 | −0.5 ± 0.3 | +0.0 ± 0.4 | 1677 / 4844 / 3741 |
+| PAI masso_pesante, shaped | refutation 100.0 ± 0.1 | 99.5 | 99.8 | 99.8 ± 0.2 | 99.8 | −0.2 ± 0.2 | +0.2 ± 0.4 | 2141 / 6005 / 4351 |
+| PAI masso_leva, shaped | refutation 51.3 ± 5.9 | 38.0 | 44.5 | 46.4 ± 7.0 | 45.9 | −4.9 ± 10.8 | +8.4 ± 8.5 | 7284 / 19857 / 15516 |
+
+"Best single method" is the best of all methods measured on that world, chosen after the runs; this favours it.
+
+What it shows:
+
+- **With four arms the selector is within U of the best single method in all ten cases.** The old selector lost
+  13.2 ± 6.2 points to the refutation in PAI masso_leva with the shaped goal; with the refutation among its arms the
+  gap is −4.9 ± 10.8, not significant.
+- **In the hardest case it beats every single method.** PAI masso_leva with the prize goal: 39.0 ± 4.7, against 34.8
+  for the nodes and 33.4 for packets (+4.2 ± 6.5 over the best, not significant) and +11.6 ± 7.2 over the old
+  selector (significant). The arms share the attempts (packets 38%, refutation 30%, nodes 29%): when one gets stuck,
+  another one plays.
+- **The nodes, run for the first time outside the third world, are the best single method in two PAI-Society cases**
+  (masso_pesante and masso_leva with the prize goal, within U of packets) and reach 78.0 in the chain world (packets
+  79.6). The selector uses them in 17–33% of the attempts where the problem is hard.
+- **The nodes arm counts where the order is hard.** Without it (`sel3`) the selector is 4.8 ± 6.9 below packets in
+  the chain world (78.8 with it) and reaches 34.0 instead of 39.0 in masso_leva prize; elsewhere `sel3` and `sel4` are
+  within U of each other (in the third world `sel3` is even slightly higher, 49.1 against 48.6).
+- **The bandit is almost never chosen** (0–4% of the attempts with four arms). In these worlds it is a safeguard, not a
+  contributor; its world, the numeric one, is postponed with the decomposer.
+- **Switching off the losing arm saves 16–28% of the learning time without losing success** (`sel4f − sel4` within U
+  everywhere; largest −1.3 ± 2.2). It does not reach the cost of one arm: packets, refutation and nodes win at similar
+  rates, so an arm rarely falls below 5% early; it happens late in the series (in 20–24 of 24 series). In the first
+  world (4 attempts per partner) it never happens. The threshold was not tuned.
+- **Cost.** Scoring a decision costs as much as the arm that plays (1.5–10 ms). Learning costs the sum of the arms that
+  learn: about 3 times the old selector with four arms (5 ms → 15 ms per transition in PAI-Society, 12 ms → 40 ms in
+  the chain worlds), about 2.3 times with freeze. Times from runs with 8 parallel processes; compare only rows of the
+  same run.
+
+Two fixes by Claude to `selector_policy_n.py`: the method `prior` was renamed `arm_prior`, because the chain-world
+runner writes an attribute `prior` on the policy; `sd` returns a view, so that `p.sd[6] = 1.0` (written by the runners)
+reaches every arm, not only packets. The test was updated accordingly.
+
 ## Files
 
 - `selector_policy.py`, `test_selector_policy.py`: the selector and its test (written by Qwen4, `COMPITO_20.md`).
 - `world1_series.py`: the first world in parallel, with the selector and the methods of `run.py` (Qwen4,
   `COMPITO_21.md`; one fix by Claude, the timer).
+- `selector_policy_n.py`, `test_selector_policy_n.py`, `selector_variants.py`: the selector with more arms
+  (`COMPITO_22.md`); `an_selector_n.py`: its table (writes `selector_n_summary.json`).
 - `an_selector.py`: the table above (`python an_selector.py`, from this folder; writes `selector_summary.json`).
 - `results/`:
   - `w1_*.json`: first world, one entry per partner and run;
   - `ch_*`, `co_*`, `fr_*`: chain world, third world and chain world without rules; `sel` = selector,
     `ban` = locked on the bandit, `ord` = locked on packets.
 
-  The PAI-Society runs of the selector are in `../society/results/` (`*_selector_*`).
+  - `w1_nsel-*`, `ch3_*`, `fr3_*`, `co3_*`: the variants of `selector_variants.py`; `qc_w1.json`: Qwen4's guess of
+    the conditions on the first world.
+
+  The PAI-Society runs of the selector are in `../society/results/` (`*_selector_*`, `*_nsel-*`; `qc_society.json`
+  is the guess of the conditions).
 
 ## How to rerun
 
@@ -80,6 +153,11 @@ python run4b.py 600 24 8 'fr_sel=selector_policy.SelectorPolicy:{"_answers":"mix
 `_rules` chooses which rules of the chain world are on (default: all; `[]`: none); `"mode":"order"` or
 `"mode":"bandit"` locks the selector on one arm. PAI-Society, from `../society/`:
 `python society_series.py masso_pesante 0 24 8 q4_society_0.json selector` (and `GOAL_MODE=shaped`).
+
+Variants with more arms: `python test_selector_policy_n.py`; `python world1_series.py 120 8 nsel-sel2f nsel-sel3
+nsel-sel4 nsel-sel4f nsel-lock-refute nsel-lock-nodes`; for the chain worlds `python gen_chain.py ch` prints the
+`run4b.py` arguments (`ch`, `fr`, `co`); PAI-Society: `python society_series.py masso_leva 0 24 8 q4_society_0.json
+nsel-sel2f nsel-sel3 nsel-sel4 nsel-sel4f nsel-lock-nodes`. Then `python an_selector_n.py`.
 
 `run4b.py` now resets the world and its rules at the start of every job. Before, a process that had run a job of the
 third world kept its partner for the next job. This broke a call that mixed worlds during this test. The saved
