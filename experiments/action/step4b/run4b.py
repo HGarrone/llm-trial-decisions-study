@@ -14,6 +14,10 @@ def one(job):
     args = argparse.Namespace(width=20, attempts=100, jitter=0.3, order="partner1", seed=0, effect_prior=ep,
                               tau=0.0, depth=0, believe=bel)
     world = kw.pop("_world", "effects_sense.json"); pr = kw.pop("_pairs", None)
+    rl = kw.pop("_rules", None)                                   # rules of the chain world switched on (default: all)
+    import antibandit                                             # a worker process runs many jobs: reset what a job may change
+    series.RULES = antibandit.RULES if rl is None else tuple(rl)
+    series.ChainPartner = antibandit.ChainPartner
     if pr: kw["pair_prior"] = json.load(open(f"results/{pr}.json"))["pairs"]
     cd = kw.pop("_conds", None)                                  # the LLM's first guess of the conditions (node_policy)
     if cd: kw["conditions"] = json.load(open(f"results/{cd}.json"))
@@ -43,7 +47,8 @@ def one(job):
     return {"series": s, "ids": ids, "links": links, "succ": [r["success"] for r in runs], "wrong": [r["wrong"] for r in runs],
             "actions": [r["actions"] for r in runs], "ms": [m for r in runs for m in r["ms"]],
             "explore": getattr(p, "explore_log", None), "n_explore": getattr(p, "n_explore", 0), "packets": [[ids[a] for a in x] for x in sorted(getattr(p, "packets", []))], "need": getattr(p, "need_log", None),
-            "watch": [{k: v for k, v in l.items() if k != "path"} for l in getattr(p, "watch_log", [])]}
+            "watch": [{k: v for k, v in l.items() if k != "path"} for l in getattr(p, "watch_log", [])],
+            "choice": getattr(p, "choice_log", None), "obs_ms": getattr(p, "observe_ms", None)}
 def main():
     first, n, w = map(int, sys.argv[1:4]); os.makedirs("r4b", exist_ok=True)
     specs = [a.split("=", 1) for a in sys.argv[4:]]

@@ -21,6 +21,19 @@ paper (`paper/main.pdf`) and, step by step, in the original development branch (
 - [x] Paper and archive published on Zenodo as v1.0 (2026-12-21).
 - [x] Real case added to the paper (Section 7, abstract, limitations, conclusion).
 - [ ] Zenodo v2.0 ("New version" of the study record) with the real case.
+- [ ] **Selector** (agreed 2026-12-22): before every attempt, Thompson sampling chooses which arm plays — packets
+      (order arm) or conjecture-ucb (bandit arm); both arms learn from every transition; the prior comes from the
+      "order score" (how much the refutation believes some action works only after another). Run on all the worlds
+      already measured, without telling it which method is best. Code and results in `experiments/selector/`.
+  - [x] `selector_policy.py` and its test (Qwen4); locked on one arm it repeats packets (chain world, third world,
+        PAI-Society) and conjecture-ucb (PAI-Society, first world) attempt by attempt.
+  - [x] Pilot, chain world with the rules off (series 200–203): all methods ≈ 100%; the order score does not fall
+        (0.52–0.62), so the planned "structural check" (switch to the bandit when the order is refuted) does not work.
+  - [x] First world (`world1_series.py`, Qwen4): the four saved methods are repeated on all 240 partners.
+  - [x] Chain world, third world, chain world without rules (600–623), PAI-Society 6 cases (series 0–23), 2026-12-22.
+        `run4b.py` fixed: it now resets the world and its rules at every job (a mixed call had failed).
+  - [x] Analysis (`an_selector.py`), selector README, main README; rerun from the repository: identical.
+  - [ ] Paper (a short section) and Zenodo — waiting for the author's decision.
 
 ## 2. Tests done (summary; numbers with U, k = 2)
 
@@ -37,6 +50,9 @@ paper (`paper/main.pdf`) and, step by step, in the original development branch (
 | PAI-Society, double lever | random already 82.6%; refutation and packets 99–100%, like the hand-written policy | too easy to separate the methods |
 | PAI-Society, goal that also rewards opening the way | LinUCB 35.0 → 77.2% on the heavy boulder: its failure came from the missing signal, not from the method | fair-test check |
 | PAI-Society, boulder on the lever (new) | best: refutation 51.3 ± 6.0% (second goal), +15.2 ± 7.2 over packets; packets 33.4 ± 7.0 (first goal); hand-written policy 0 | partial: the quantities do not show the block; the planner repeats actions that change nothing |
+| Selector, packets or conjecture-ucb chosen by Thompson sampling, all worlds (2026-12-22) | within U of the better arm in all 10 cases (largest gap −6.0 ± 8.4, PAI-Society masso_leva); −0.4/−0.5 points near the ceiling; never above "always packets" | works as a safeguard, gains nothing: the bandit never wins |
+| Packets on the first world (never run there before) | 71.5 ± 5.3% against 64.8 (forecast-optimistic, best before), +6.7 ± 5.8; +10.6 ± 4.2 over conjecture-ucb | works: the "bandit-friendly" world is not a bandit's win |
+| Order score of the selector (how much the refutation believes in order links) | does not fall when the order does not matter (0.52–0.62, rules off); 0.96 with a flat rule guess | not calibrated; the choice comes from the successes |
 | DecideKV 1.4.1 instead of the version used in the paper | conjectures differ by 0.09–0.11 on average, same sign 94–98%, 2.3 s instead of 3.3 s (3 states) | compatible, not identical |
 
 Code: `experiments/action/`, `experiments/society/` (real case). Raw results: `experiments/action/results/`, `step4b/results_*.json`,
@@ -52,8 +68,11 @@ Code: `experiments/action/`, `experiments/society/` (real case). Raw results: `e
 - PAI-Society: a sixth quantity "my lever can be reached" (the refutation has 5 state variables: needs a change to
   the method) — not done, needs the author's decision.
 - PAI-Society: remembering within an attempt which actions changed nothing (no repeats) — not done, same reason.
-- PAI-Society: the selector between bandit and refutation — not done (time); the scenarios and goals already show when
-  each one is enough.
+- Selector, "cost rule": when the bandit succeeds as often as packets, move to the bandit and stop updating packets
+  (about 20 times faster) — proposed 2026-12-22, postponed by the author in favour of the test on all worlds.
+- Decomposer (the author's idea, 2026-12-22): the packets found become new macro-actions, and the selector starts again
+  on the richer set (selector -> method -> decomposer -> selector ...); a world split into elementary actions may need
+  packets, the same world seen through the packets may be bandit-friendly — postponed until after the selector.
 - The LLM proposing new actions; a partner played by an LLM; reuse across similar tasks — not started.
 
 ## 4. Vocabulary
@@ -86,6 +105,15 @@ Code: `experiments/action/`, `experiments/society/` (real case). Raw results: `e
 - *Scenarios*: `leva_doppia` (two levers held in the same turn open the door), `masso_pesante` (a boulder that moves
   only if both push), `masso_leva` (new: a light boulder blocks Ada's lever and must be pushed away first).
 - *Adapter* (`society_adapter.py`): turns the world into this decision problem.
+
+**Selector**
+- *Selector* (`SelectorPolicy`): before every attempt chooses which arm plays; both arms learn from every trial.
+- *Order arm*: packets. *Bandit arm*: conjecture-ucb. *Locked* (mode `order` / `bandit`): always the same arm.
+- *Order score*: mean over the actions of the believed probability that the action works only after another; it shifts
+  the prior of Thompson sampling.
+- *Best fixed method / oracle*: the method with the highest success in a world, chosen after the fact.
+- *Chain world without rules* (`"_rules": []`): the chain world with chains, recency, context and costly mistakes off.
+- *Cost rule*, *decomposer*: ideas postponed (section 3).
 
 **Measures**
 - *Series*: one task repeated for 100 attempts. Series 200–223: used to develop the methods; 600–623: new, run once.

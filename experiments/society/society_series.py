@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
 STUDY = HERE.parent / "action"
-for p in (str(HERE), str(STUDY), str(STUDY / "step4b")):
+for p in (str(HERE), str(STUDY), str(STUDY / "step4b"), str(HERE.parent / "selector")):
     if p not in sys.path:
         sys.path.insert(0, p)
 from policies import RandomPolicy, LinUCBPolicy, ConjectureUCBPolicy, N_FEAT   # from STUDY (do not look for them)
@@ -45,6 +45,14 @@ def make_policy(method, s, ids, texts, guess):
     elif method == "packets":
         p = PacketPolicy("packets", VARIABLES, ids, texts, RULES, answers=guess["answers"], width=20,
                          seed=seed, z_link=2.5)
+        p.mean_effect = np.array([guess["effects"][i] for i in ids], dtype=float)
+        p.sd[6] = 1.0
+        p.tau = p.chance = 0.0
+    elif method.startswith("selector"):                  # selector, selector-order, selector-bandit (the modes)
+        from selector_policy import SelectorPolicy        # from ../selector
+        mode = method.split("-", 1)[1] if "-" in method else "select"
+        p = SelectorPolicy("selector", VARIABLES, ids, texts, RULES, answers=guess["answers"], width=20,
+                           seed=seed, mode=mode, z_link=2.5)
         p.mean_effect = np.array([guess["effects"][i] for i in ids], dtype=float)
         p.sd[6] = 1.0
         p.tau = p.chance = 0.0
@@ -94,7 +102,7 @@ def run_series(job):
     for a in range(attempts):
         seed = 1000 * s + a
         runs.append(play(env, pol, perm, seed))
-    return {"series": s, "runs": runs}
+    return {"series": s, "runs": runs, "choice": getattr(pol, "choice_log", None), "obs_ms": getattr(pol, "observe_ms", None)}
 
 
 def summary(res):

@@ -28,6 +28,7 @@ did not work, are in the paper.
 | Chain world (an action works only after another) | A contextual bandit reaches 4.9 ± 4.0%; refuting the LLM's guessed rules reaches 63.8 ± 14.4%. Trying pairs of actions on purpose and growing them into packets: on new tasks, success in the last 30 of 100 attempts rises from 65.7 ± 14.5% to 87.3 ± 7.7%, at 8 ms per decision. |
 | Real case: PAI-Society (grid room of joint tasks, world not changed; 8 macro-actions, 5 observed quantities) | Where two agents must move a heavy boulder together, packets with Qwen4's guess win 92.7 ± 5.6% of the attempts (LinUCB 35.0 ± 1.7, random 36.1 ± 2.1, a policy written by hand for the task 100), at 4–8 ms per decision; Qwen4's guess is worth +16.2 ± 10.0 points. In a new task where a boulder blocks a lever (hand-written policy 0%), the best method wins 51.3 ± 6.0%: the observed quantities do not show the block. Code in `experiments/society/`. |
 | Chain world with conditions (alternative and double preparations) | Conditions learned as nodes from the LLM's first guess: +11.7 ± 9.4 points over packets when the guess is right, +0.4 ± 5.0 with the guess of the LLM we used (Qwen4). The planner that knows the true rules reaches 90.9 ± 6.1%: much of the gap remains. |
+| Selector (all worlds above, not told which method is best) | Before every attempt it chooses packets or a bandit (conjecture-ucb) by Thompson sampling; both learn from every trial. It stays within U of the better of the two in all ten cases (largest gap −6.0 ± 8.4) and gains nothing over always using packets: the bandit never wins. In the first world packets, never tried there before, beat the best earlier method by 6.7 ± 5.8 points (71.5% against 64.8%). Code in `experiments/selector/`. |
 
 Limits: all worlds, and PAI-Society, were written by the author; the agent knows which kinds of rules can exist; there is no direct
 comparison yet with methods built for subtask graphs or with reinforcement learning.
@@ -41,6 +42,7 @@ comparison yet with methods built for subtask graphs or with reinforcement learn
 | `experiments/action/step4b/` | Packets of actions (`packets.py`, `packet_policy.py`), the methods that fell short, `run4b.py` (runner), `guesses/` (LLM guesses), `results_200.json` (tuning series), `results_600.json` (new series) |
 | `experiments/society/` | The real case: adapter of PAI-Society (`society_adapter.py`, the PAI-Society code itself is not included), runner (`society_series.py`), Qwen4's guess, raw results, `an_society.py` (table); see its README |
 | `experiments/action/step4b/step3c/` | Third world (`effects_cond.json`, `condition_world.py`) and conditions as nodes (`conditions.py`, `node_policy.py`, `node_plan_policy.py`, `node_learn_policy.py`), results on tuning and new series |
+| `experiments/selector/` | The selector (`selector_policy.py`), the first world in parallel (`world1_series.py`), results and table (`an_selector.py`); see its README |
 | `STUDY_LOG.md` | The log of the study: what is done, what is next, what was tried, vocabulary |
 
 `COMPITO_*.md` files are the task specifications given to the local model that wrote most of the code.
@@ -61,7 +63,7 @@ python experiments/action/run.py --partners 120 --runs 2 --order partner1 \
 
 ```
 mkdir run && cp experiments/action/*.py experiments/action/*.json experiments/action/step4b/*.py \
-   experiments/action/step4b/step3c/*.py experiments/action/step4b/step3c/*.json run/
+   experiments/action/step4b/step3c/*.py experiments/action/step4b/step3c/*.json experiments/selector/*.py run/
 mkdir run/results && cp experiments/action/results/*.json experiments/action/step4b/guesses/*.json run/results/
 cd run
 python run4b.py 600 24 8 'final=packet_policy.PacketPolicy:{"_answers":"mix_sense_0","_pairs":"q4_sense_0","z_link":2.5}'
