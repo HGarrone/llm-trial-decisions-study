@@ -46,6 +46,13 @@ def node_features(s, j, memory, ok, K, grid, needs_conds, fades_conds, recency, 
 class NodeLearnPolicy(NodePlanPolicy):
     """NodePlanPolicy with a learned belief that uses the node in-order rule for all hypotheses."""
 
+    def __init__(self, *args, avoid_noop=False, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.avoid_noop = avoid_noop
+        self.noop = set()               # actions that left the state unchanged since the last change
+        self.noop_avoided = 0           # how many times an action was replaced
+        self.noop_rng = np.random.default_rng(kwargs.get("seed", 0) + 3)
+
     def features(self, s, k):
         """Features of every hypothesis of k: in-order from the learned need when k is in self.need."""
         if k in self.need:
@@ -70,6 +77,26 @@ class NodeLearnPolicy(NodePlanPolicy):
         self.memory = (-1, (), False)
         self.done = ()
 
+    def act(self, s, goal):
+        """Plan as usual but avoid repeating an action that left the state unchanged."""
+        a = int(super().act(s, goal))
+        if self.avoid_noop and a in self.noop:
+            others = [j for j in range(self.K) if j not in self.noop]
+            if others:
+                a = int(self.noop_rng.choice(others))
+                self.nqueue = []
+                self.noop_avoided += 1
+        return a
+
+    def observe(self, s, k, s_next, goal):
+        """Update as usual and remember actions that left the state unchanged."""
+        super().observe(s, k, s_next, goal)
+        if self.avoid_noop:
+            if np.allclose(np.asarray(s, float), np.asarray(s_next, float), atol=1e-9):
+                self.noop.add(int(k))
+            else:
+                self.noop = set()
+
     def start_episode(self, s, goal):
         """Reset the episode, learn from previous attempts, replay and raise links if the need changed."""
         old = {k: list(v) for k, v in self.need.items()}
@@ -81,3 +108,4 @@ class NodeLearnPolicy(NodePlanPolicy):
         self.memory = (-1, (), False)
         self.done = ()
         self.nqueue = []
+        self.noop = set()

@@ -8,4 +8,16 @@ VARIANTS = {
     "sel4f": dict(arms=ALL, freeze=True),
     "lock-refute": dict(arms=("order", "refute"), mode="refute"),  # one arm only: checks and missing baselines
     "lock-nodes": dict(arms=("order", "nodes"), mode="nodes"),
+    # nodes improved (2026-12-22): node_extra goes to NodeLearnPolicy
+    "nodes-all": dict(arms=("order", "nodes"), mode="nodes", node_extra={"guess_index": "all"}),
+    "nodes-all-pk": dict(arms=("order", "nodes"), mode="nodes", node_extra={"guess_index": "all", "from_packets": True}),
+    "lock-order": dict(arms=("order",), mode="order"),              # packets alone (final measure on new series)
+    "lock-bandit": dict(arms=("order", "bandit"), mode="bandit"),   # conjecture-ucb alone
+    "nodes-v2": dict(arms=("order", "nodes"), mode="nodes",         # chosen on the development series (best mean)
+                     node_extra={"guess_index": "all", "from_packets": True, "avoid_noop": True}),
+    "sel4v2": dict(arms=ALL, node_extra={"guess_index": "all", "from_packets": True, "avoid_noop": True}),
+    "nodes-noop": dict(arms=("order", "nodes"), mode="nodes", node_extra={"avoid_noop": True}),
+    "nodes-all-noop": dict(arms=("order", "nodes"), mode="nodes", node_extra={"guess_index": "all", "avoid_noop": True}),
+    "nodes-all-pk-noop": dict(arms=("order", "nodes"), mode="nodes",
+                              node_extra={"guess_index": "all", "from_packets": True, "avoid_noop": True}),
 }

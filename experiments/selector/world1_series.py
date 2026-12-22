@@ -56,9 +56,10 @@ def one(job):
         from selector_policy_n import SelectorPolicy as SelectorN
         from selector_variants import VARIANTS
         v = dict(VARIANTS[method[len("nsel-"):]])
+        node_extra = v.pop("node_extra", {})
         if "nodes" in v["arms"]:                        # Qwen4's first guess of the conditions, raise_double off
             with open("results/qc_w1.json", encoding="utf8") as fh:
-                v["node_kwargs"] = {"conditions": json.load(fh), "raise_double": False}
+                v["node_kwargs"] = {"conditions": json.load(fh), "raise_double": False, **node_extra}
         s0 = episode_setup(eff, i, 0)[0]
         M0 = conj(s0)[0]
         pol = SelectorN("selector", V, ids, shown, RULES, seed=seed, width=20, **v)

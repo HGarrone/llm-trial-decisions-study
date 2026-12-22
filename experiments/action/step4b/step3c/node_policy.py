@@ -49,9 +49,14 @@ def guard(k, need, done):
 class NodePolicy(PacketPolicy):
     """PacketPolicy that learns condition needs from failures and plans actions that satisfy them."""
 
-    def __init__(self, *args, conditions=None, guess_index=0, start="empty", use_guard=True, raise_double=True, **kwargs):
+    def __init__(self, *args, conditions=None, guess_index=0, from_packets=False, start="empty", use_guard=True, raise_double=True, **kwargs):
         super().__init__(*args, **kwargs)
-        self.cand = guess_candidates(conditions["guesses"][guess_index], self.ids) if conditions is not None else []
+        if guess_index == "all":
+            self.cand = sorted(set().union(*(guess_candidates(g, self.ids) for g in conditions["guesses"])))
+        else:
+            self.cand = guess_candidates(conditions["guesses"][guess_index], self.ids) if conditions is not None else []
+        self.from_packets = from_packets
+        self.packet_cand_log = []
         self.need = guess_need(self.cand) if start == "guess" else {}
         self.done = ()
         self.nqueue = []
@@ -62,6 +67,8 @@ class NodePolicy(PacketPolicy):
     def start_episode(self, s, goal):
         """Reset the episode, learn from the previous attempts, then raise the links of the new need."""
         super().start_episode(s, goal)
+        if self.from_packets:
+            self.add_packet_candidates()
         if len(self.history) > 1:
             new = learn(self.history, self.need, self.K, self.expected(), self.cand, z_link=self.z_link)
             if new != self.need:
@@ -72,6 +79,24 @@ class NodePolicy(PacketPolicy):
             self.raise_links()
         self.done = ()
         self.nqueue = []
+
+    def add_packet_candidates(self):
+        """Every consecutive pair (a, b) of every packet in self.packets becomes the single candidate (b, (a,))
+        if it is not already in self.cand; self.cand stays a sorted list without repeats. Returns the list of the
+        candidates added (as tuples)."""
+        added = []
+        for packet in sorted(self.packets):
+            for a, b in zip(packet, packet[1:]):
+                c = (b, (a,))
+                if c not in self.cand:
+                    self.cand.append(c)
+                    added.append(c)
+        self.cand = sorted(self.cand)
+        added = sorted(added)
+        if added:
+            self.packet_cand_log.append({"attempt": len(self.history) - 1,
+                                         "added": [[self.ids[b]] + [self.ids[a] for a in alt] for b, alt in added]})
+        return added
 
     def raise_link(self, a, b):
         """Raise the belief in the linked hypotheses of a packet ending with a, b."""

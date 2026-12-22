@@ -60,9 +60,10 @@ def make_policy(method, s, ids, texts, guess):
         from selector_policy_n import SelectorPolicy as SelectorN
         from selector_variants import VARIANTS
         v = dict(VARIANTS[method[len("nsel-"):]])
+        node_extra = v.pop("node_extra", {})
         if "nodes" in v["arms"]:                            # Qwen4's first guess of the conditions (raise_double off,
             with open(HERE / "results" / "qc_society.json", encoding="utf8") as fh:   # as on the third world)
-                v["node_kwargs"] = {"conditions": json.load(fh), "raise_double": False}
+                v["node_kwargs"] = {"conditions": json.load(fh), "raise_double": False, **node_extra}
         p = SelectorN("selector", VARIABLES, ids, texts, RULES, answers=guess["answers"], width=20,
                       seed=seed, z_link=2.5, **v)
         p.mean_effect = np.array([guess["effects"][i] for i in ids], dtype=float)

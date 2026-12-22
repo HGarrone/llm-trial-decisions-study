@@ -51,12 +51,15 @@ preparations, conditions learned as nodes from the LLM's first guess add $11.7 \
 guess is right, and nothing with the guess of the LLM we used. On a real case, a grid room of joint tasks whose world
 was not changed (PAI-Society), refutation and packets with the LLM's guess win $92.7 \pm 5.6\%$ of the attempts where
 a heavy boulder must be moved together, against $35.0 \pm 1.7\%$ for the bandit, at 4--8\ms{} per decision; in a new
-task where a boulder blocks a lever they win at most half, because the observed quantities do not show the block.
+task where a boulder blocks a lever they win at most half, because the observed quantities do not show the block and
+the planner repeats actions that change nothing; nodes that also never repeat such an action win $83.6 \pm 4.6\%$ there.
 Since the right method depends on the task, a selector lets the trials choose it: before every attempt Thompson
 sampling picks one of four methods (packets, refutation, nodes, a bandit), and all of them learn from every trial.
 Without being told which method is best, it stays within the uncertainty of the best single method in all ten cases
 tested; where a boulder blocks the lever it wins $39.0 \pm 4.7\%$ of the attempts, the highest of all methods (the best
-single one wins $34.8 \pm 6.1\%$) and $11.6 \pm 7.2$ points more than a selector without the nodes and the refutation. On
+single one wins $34.8 \pm 6.1\%$) and $11.6 \pm 7.2$ points more than a selector without the nodes and the refutation.
+When one method is far better than the others, as the improved nodes are there, the selector stays $24.4 \pm 8.6$
+points below it: in 100 attempts it does not concentrate fast enough. On
 the first world, packets also beat every bandit ($71.5 \pm 5.3\%$ against $64.8 \pm 4.1\%$).
 \end{abstract}
 
@@ -1061,7 +1064,7 @@ here has five state variables, so this test needs a small change to the method a
 the method: a macro-action that changes nothing (going to the prize while the door is closed) leaves the state as it
 was, and a planner without chance chooses it again until the 16 decisions are used up. In the synthetic worlds every
 action changed the state and this did not happen. Remembering, within an attempt, which actions changed nothing is
-the obvious remedy.
+the obvious remedy; Section~\ref{sec:nodes2} tests it.
 
 \section{Choosing the method by trial: the selector}\label{sec:selector}
 
@@ -1142,6 +1145,63 @@ paired difference $-1.3 \pm 2.2$ points). It does not reach the cost of one arm,
 win at similar rates and an arm rarely falls below the threshold early; with four attempts per partner, in the first
 world, it never happens.
 
+\subsection{Improving the nodes}\label{sec:nodes2}
+
+The nodes were the arm that helped in the hard cases, but they can confirm only what their first guess proposes, and
+in PAI-Society they share the weakness of every planner here: an action that changes nothing is chosen again. Two
+counts show the first limit: the first answer of Qwen4 contains 4 of the 13 true links of the third world (3 of 8 in
+the chain world), the union of its three answers 7 of 13 (6 of 8). We tried three changes, each an option of the nodes
+learner: (N1) take the candidate nodes from all three answers of the LLM; (N2) turn every consecutive pair of a packet
+found by the trials into a candidate node; (N3) within an attempt, never repeat an action that left the state exactly
+as it was until the state changes, and play a random other action instead. N3 acts only where the state can stay
+exactly the same, that is in PAI-Society: in the synthetic worlds the noise always changes it. We developed on series
+200--223 of the chain worlds and 100--123 of PAI-Society. Mean success over five cases: 60.2\% for the nodes, 60.2 with
+N1, 57.1 with N1 and N2, 75.1 with all three, 74.2 with N3 alone. The rule fixed before the final measure was to keep
+the best mean, all three changes (``nodes-v2''), and to measure N3 alone as well. Table~\ref{tab:nodes2} gives the
+final measure on new series (700--723 and 200--223), with every method rerun in the same job.
+
+\begin{table}[t]
+\centering
+\caption{Improved nodes on new series: success in \% $\pm U$ ($k=2$, bootstrap over 24 series). Nodes-v2: candidates
+from all answers of the LLM, nodes from the packets found, no repeat of an action that changed nothing; N3 alone: only
+the last change. The selectors have four arms (packets, refutation, nodes, conjecture-ucb); in the last column the
+nodes arm is nodes-v2. On the easy cases (chain world with the rules off, double lever, heavy boulder with the second
+goal) every method wins 99.0--100\%. P, W: PAI-Society goals as in Table~\ref{tab:selector}.}\label{tab:nodes2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+World & Packets & Refutation & Nodes & Nodes-v2 & N3 alone & Selector & Selector, nodes-v2 \\
+\midrule
+Chain world & $78.7 \pm 8.5$ & $68.6 \pm 12.1$ & $78.2 \pm 8.2$ & $80.0 \pm 7.0$ & $78.2 \pm 8.2$ & $79.4 \pm 7.3$ & $79.0 \pm 7.7$ \\
+Third world & $\mathbf{54.8 \pm 11.1}$ & $45.6 \pm 13.5$ & $52.6 \pm 10.8$ & $51.9 \pm 12.4$ & $52.6 \pm 10.8$ & $47.1 \pm 13.7$ & $47.8 \pm 12.8$ \\
+PAI heavy boulder, P & $92.0 \pm 5.5$ & $87.2 \pm 9.2$ & $93.5 \pm 5.3$ & $\mathbf{99.4 \pm 0.3}$ & $99.5 \pm 0.3$ & $93.8 \pm 3.5$ & $96.3 \pm 1.7$ \\
+PAI boulder on lever, P & $34.5 \pm 5.7$ & $35.2 \pm 6.3$ & $39.3 \pm 5.8$ & $\mathbf{83.6 \pm 4.6}$ & $59.5 \pm 8.5$ & $34.8 \pm 4.6$ & $59.2 \pm 7.9$ \\
+PAI boulder on lever, W & $38.2 \pm 7.2$ & $52.6 \pm 6.1$ & $47.5 \pm 8.8$ & $70.3 \pm 8.8$ & $\mathbf{81.2 \pm 5.4}$ & $44.5 \pm 7.5$ & $61.8 \pm 6.0$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Results.} Not repeating an action that changed nothing is the change that matters where a boulder blocks
+the lever. With the goal ``prize taken'' nodes-v2 wins $83.6 \pm 4.6\%$ of the attempts, $44.3 \pm 6.6$ points more
+than the nodes and $49.1 \pm 5.9$ more than packets; the sequences played are real solutions (go to the boulder, push
+it, go to the lever, pull, go to the prize). With the second goal it wins $70.3 \pm 8.8\%$ ($+22.9 \pm 12.8$ over the
+nodes), and N3 alone does better still ($81.2 \pm 5.4\%$, $10.8 \pm 7.9$ points more than nodes-v2); with the first
+goal it is the other way round (nodes-v2 $24.1 \pm 9.6$ points above N3 alone). On the heavy boulder nodes-v2 reaches
+$99.4 \pm 0.3\%$ ($+6.0 \pm 5.2$ over the nodes). In the synthetic worlds nothing changes: the chain world gains
+$1.9 \pm 4.8$ points, and the gain of N2 seen in the third world during development did not come back on new series
+($-0.7 \pm 8.6$ against the nodes). Decisions and learning per transition cost as for the nodes (1.4--10\ms{} per
+decision, 10\ms{} per transition in PAI-Society, 24--27\ms{} in the chain worlds); learning between attempts grows with
+the candidates of N1, and in the third world a run took about five times as long as with the nodes.
+
+\paragraph{The selector and a far better arm.} With nodes-v2 among its arms the selector gains $24.5 \pm 8.4$ points on
+the boulder on the lever, but stays $24.4 \pm 8.6$ points below nodes-v2 alone, and with the second goal
+$19.4 \pm 8.0$ below N3 alone; elsewhere it is within $U$ of the best. It gives 30\% of the attempts to the other arms,
+which still repeat the actions that change nothing. The finding of Table~\ref{tab:selector}, within $U$ of the best
+single method everywhere, holds when the arms are of similar strength; with one arm twice as good, Thompson sampling
+attempt by attempt, starting from a prior that favours none of the structure arms, concentrates too slowly in 100
+attempts. The cause is in the selector, not in the test: switching off the losing arms sooner, or letting every arm
+avoid the actions that change nothing, are the corrections to measure next.
+
 \clearpage
 \section{Discussion}\label{sec:discussion}
 
@@ -1166,7 +1226,8 @@ state, and fails when the right action depends on what came before: 4.9\% of the
 63.8\% for the refutation of explicit rules (Section~\ref{sec:short}). The user need not know which case applies: a
 selector that lets the trials choose among the methods, while all of them keep learning, stays within the uncertainty
 of the best one on every world we tried, and in the hardest case it has the highest success of all, though within
-the uncertainty of the best single method (Section~\ref{sec:selector}).
+the uncertainty of the best single method (Section~\ref{sec:selector}). This holds while the methods are of similar
+strength: against one method far better than the rest it falls well behind it (Section~\ref{sec:nodes2}).
 
 \emph{Trials made on purpose.} An agent that always does what looks best never tries a sequence that pays only at its
 end. A sequence of this kind is found neither by a better forecaster nor by a larger LLM, but by testing pairs of
@@ -1196,9 +1257,10 @@ be inferred: after showing how a lever works, the agent has to find out whether 
 can help by asking or by trying. The agent repeats the action until the partner has understood; from then on the goal is
 exhausted and the same action no longer raises cooperation.
 
-\paragraph{Better nodes.} The nodes of Section~\ref{sec:nodes} work when their first guess is right. Two steps are
-left: letting the trials propose nodes that the guess missed (for example from the packets they find), and learning
-how long a condition lasts instead of assuming that it counts only just before.
+\paragraph{Better nodes, faster selector.} Nodes proposed by the packets found did not help on new series
+(Section~\ref{sec:nodes2}); learning how long a condition lasts, instead of assuming that it counts only just before,
+is still to be tried. The selector must concentrate faster on an arm that is far better than the others, and the
+other arms should also stop repeating actions that change nothing.
 
 \paragraph{A decomposer.} The packets found by the trials could become new macro-actions, and the selector would start
 again on the richer set of actions. A task split into elementary actions may need packets; the same task seen through
@@ -1227,8 +1289,9 @@ best of them on every world tested, and in the hardest case its success is the h
 
 On a real case, PAI-Society, the same methods with the same settings carry over: where two agents must move a boulder
 together, the LLM's guess and the refutation bring the agent within a few points of a policy written by hand for the
-task. Where a boulder blocks a lever, no method goes beyond half of the attempts, and the reason is instructive: what the
-agent observes must contain what the task depends on, and an agent should remember which actions changed nothing.
+task. Where a boulder blocks a lever, the methods as first built win at most half of the attempts, because what the
+agent observes does not show the block and the planner repeats actions that change nothing. Nodes that never repeat
+such an action win $83.6\%$ there. The selector does not yet follow so strong an arm: it remains $24$ points below it.
 
 \paragraph{Code and data.} The experiments (worlds, effects tables, learners, policies, runners, the LLM guesses and
 the raw results) are in the \texttt{experiments/action} folder of

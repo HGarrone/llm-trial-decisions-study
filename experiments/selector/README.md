@@ -120,6 +120,57 @@ Two fixes by Claude to `selector_policy_n.py`: the method `prior` was renamed `a
 runner writes an attribute `prior` on the policy; `sd` returns a view, so that `p.sd[6] = 1.0` (written by the runners)
 reaches every arm, not only packets. The test was updated accordingly.
 
+## Improved nodes (2026-12-22/23)
+
+Diagnosis: the nodes learn conditions only among candidates taken from the LLM's first answer, and that answer
+contained 4 of the 13 true links of the third world (3 of 8 in the chain world); the union of Qwen4's three answers
+contains 7 of 13 (6 of 8). In PAI-Society the planner repeats a macro-action that leaves the state unchanged. Three
+options of `NodeLearnPolicy` (Qwen4, `../action/step4b/step3c/COMPITO_23.md`, `COMPITO_24.md`; one fix by Claude,
+packets read in sorted order):
+
+- **N1** `guess_index="all"`: candidates from all the LLM's answers;
+- **N2** `from_packets=True`: every consecutive pair of a packet found by the trials becomes a candidate;
+- **N3** `avoid_noop=True`: within an attempt, an action that left the state exactly unchanged is not chosen again
+  until the state changes (a random other action instead). It acts only where the state can stay exactly the same
+  (PAI-Society), not in the synthetic worlds, whose noise always changes it.
+
+Development (series 200–223 chain worlds, 100–123 PAI-Society; mean over five cases): base 60.2, N1 60.2, N1+N2
+57.1, **N1+N2+N3 75.1**, N3 only 74.2, N1+N3 73.9. The rule fixed before the final measure: keep the best mean,
+N1+N2+N3 = **nodes-v2** (variant `nodes-v2`; `sel4v2` = four-arm selector with nodes-v2).
+
+Final measure on new series (chain worlds 700–723, PAI-Society 200–223), every method rerun in the same job
+(`an_nodes_v2.py`, `nodes_v2_summary.json`; success % ± U, k = 2; differences paired by series):
+
+| Case | Packets | Refutation | Nodes | Nodes-v2 | N3 only | Selector, 4 arms | Selector with nodes-v2 |
+|---|---|---|---|---|---|---|---|
+| Chain world | 78.7 ± 8.5 | 68.6 | 78.2 | 80.0 ± 7.0 | 78.2 | 79.4 | 79.0 |
+| Third world (conditions) | **54.8 ± 11.1** | 45.6 | 52.6 | 51.9 ± 12.4 | 52.6 | 47.1 | 47.8 |
+| PAI heavy boulder, prize | 92.0 ± 5.5 | 87.2 | 93.5 | **99.4 ± 0.3** | 99.5 | 93.8 | 96.3 |
+| PAI boulder on lever, prize | 34.5 ± 5.7 | 35.2 | 39.3 | **83.6 ± 4.6** | 59.5 | 34.8 | 59.2 |
+| PAI boulder on lever, shaped | 38.2 ± 7.2 | 52.6 | 47.5 | 70.3 ± 8.8 | **81.2 ± 5.4** | 44.5 | 61.8 |
+| Easy cases (rules off, double lever ×2, heavy boulder shaped) | 99.0–99.9 | 99.0–99.9 | 99.0–99.8 | 99.0–100 | 99.0–100 | 99.2–99.7 | 99.2–99.8 |
+
+conjecture-ucb: 9–10% in the chain worlds, 21–88% in PAI-Society.
+
+What it shows:
+
+- **Not repeating an action that changed nothing is the decisive fix where a boulder blocks the lever.** Nodes-v2
+  wins 83.6 ± 4.6% with the goal "prize taken", +44.3 ± 6.6 over the nodes and +49.1 ± 5.9 over packets; with the
+  second goal 70.3 ± 8.8% (+22.9 ± 12.8 over the nodes). The sequences played are real solutions (go to the boulder,
+  push, go to the lever, pull, go to the prize). On the heavy boulder it reaches 99.4 ± 0.3 (+6.0 ± 5.2 over the nodes).
+- **N1 and N2 help only together with N3, and not everywhere.** With the goal "prize taken", nodes-v2 beats N3 alone by
+  24.1 ± 9.6; with the second goal N3 alone is better by 10.8 ± 7.9. The development gain of N2 in the third world
+  (+4.8) did not repeat on the new series (nodes-v2 − nodes −0.7 ± 8.6).
+- **The selector does not keep up with an arm that is much better.** With nodes-v2 among its arms it gains 24.5 ± 8.4
+  points over the old four-arm selector on the boulder on the lever, but it stays 24.4 ± 8.6 below nodes-v2 alone (it
+  gives 30% of the attempts to the other arms, which repeat the empty actions). The earlier finding "within U of the
+  best single method in all cases" held with arms of similar strength; with one arm twice as good it fails. Faster
+  concentration (switching off the losing arms, a weaker prior) is the next test.
+- **Cost.** Decisions and learning per transition cost as for the nodes (1.4–10 ms; 10 ms per transition in
+  PAI-Society, 24–27 ms in the chain worlds). Learning between attempts costs more with N1: in the third world a series
+  of nodes-v2 took about 5 times as long as one of the nodes (about 620 s against 130 s for 24 series on 8 processes),
+  in the other worlds about the same.
+
 ## Files
 
 - `selector_policy.py`, `test_selector_policy.py`: the selector and its test (written by Qwen4, `COMPITO_20.md`).
@@ -127,12 +178,15 @@ reaches every arm, not only packets. The test was updated accordingly.
   `COMPITO_21.md`; one fix by Claude, the timer).
 - `selector_policy_n.py`, `test_selector_policy_n.py`, `selector_variants.py`: the selector with more arms
   (`COMPITO_22.md`); `an_selector_n.py`: its table (writes `selector_n_summary.json`).
+- `an_nodes_v2.py`: final measure of the improved nodes (writes `nodes_v2_summary.json`); `gen_nodes_dev.py` prints the
+  `run4b.py` arguments of the node variants (`python gen_nodes_dev.py co lock-nodes nodes-v2 ...`).
 - `an_selector.py`: the table above (`python an_selector.py`, from this folder; writes `selector_summary.json`).
 - `results/`:
   - `w1_*.json`: first world, one entry per partner and run;
   - `ch_*`, `co_*`, `fr_*`: chain world, third world and chain world without rules; `sel` = selector,
     `ban` = locked on the bandit, `ord` = locked on packets.
 
+  - `chN_*`, `frN_*`, `coN_*` (`_200` development, `_700` final): node variants and methods of the final measure;
   - `w1_nsel-*`, `ch3_*`, `fr3_*`, `co3_*`: the variants of `selector_variants.py`; `qc_w1.json`: Qwen4's guess of
     the conditions on the first world.
 

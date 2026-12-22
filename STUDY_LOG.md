@@ -43,10 +43,19 @@ paper (`paper/main.pdf`) and, step by step, in the original development branch (
         `sd` written on every arm). Checks: two arms = old selector; locked = saved refutation and nodes.
   - [x] Qwen4's guess of the conditions for PAI-Society and the first world (same prompt as the third world).
   - [x] Runs on all worlds (first world, three chain worlds, PAI-Society 6 cases), 54 min; analysis `an_selector_n.py`.
-- [ ] **Optimise the nodes** (agreed 2026-12-22; they are the arm that helps in the hard cases): diagnosis, then N1 all
-      three answers of Qwen4, N2 nodes proposed by the packets found, N3 memory of actions that changed nothing, N4
-      duration of a condition (if time allows); development on series 200–223 (chain worlds) and 100–123 (PAI-Society),
-      final measure on new series 700–723 and 200–223 with packets, refutation and the four-arm selector rerun.
+- [x] **Optimise the nodes** (agreed 2026-12-22, done 2026-12-23; README of `experiments/selector/`, section "Improved
+      nodes"): diagnosis, then N1 all three answers of Qwen4, N2 nodes proposed by the packets found, N3 no repeat of
+      actions that changed nothing; development on series 200–223 (chain worlds) and 100–123 (PAI-Society), final
+      measure on new series 700–723 and 200–223 with every method rerun.
+  - [x] Diagnosis: the first answer of Qwen4 holds 4 of the 13 true links of the third world (3 of 8 chain world);
+        the union of the three answers 7 of 13 (6 of 8).
+  - [x] N1, N2 in `node_policy.py` (Qwen4, `COMPITO_23.md`; Claude: packets read in sorted order), N3 in
+        `node_learn_policy.py` (Qwen4, `COMPITO_24.md`); tests `test_node_policy_opts.py`, `test_node_learn_policy.py`.
+  - [x] Development, mean of five cases: base 60.2, N1 60.2, N1+N2 57.1, N1+N2+N3 75.1, N3 74.2, N1+N3 73.9. Kept
+        N1+N2+N3 (*nodes-v2*, rule fixed before the final measure), N3 alone measured as well.
+  - [x] Final measure, analysis `an_nodes_v2.py` (section 2).
+  - [ ] N4 duration of a condition: not done (no time, no sign it is the bottleneck now).
+- [x] Paper: Section 8.1 "Improving the nodes" (Table 13), abstract, Section 7 remedy, discussion, future work, conclusion (2026-12-23).
 - [ ] Next, after the nodes: decomposer (packets as macro-actions, the selector starts again), with the numeric
       world as one of its tests (the author: a numeric-predictor world only together with other pieces).
 
@@ -70,6 +79,8 @@ paper (`paper/main.pdf`) and, step by step, in the original development branch (
 | Switching off the losing arm (freeze, threshold 5%, not tuned) | −16 to −28% learning time, no loss (largest −1.3 ± 2.2); never in the first world (4 attempts) | works, small gain: the three refutation arms win at similar rates |
 | Nodes outside the third world (first run there) | best single method in PAI masso_pesante (93.7 ± 4.5) and masso_leva prize (34.8 ± 6.1), within U of packets; chain world 78.0 (packets 79.6) | works, as good as packets |
 | Packets on the first world (never run there before) | 71.5 ± 5.3% against 64.8 (forecast-optimistic, best before), +6.7 ± 5.8; +10.6 ± 4.2 over conjecture-ucb | works: the "bandit-friendly" world is not a bandit's win |
+| Improved nodes, nodes-v2 = all answers + nodes from packets + no repeat of actions that changed nothing (new series, 2026-12-23) | PAI masso_leva prize 83.6 ± 4.6% (nodes 39.3, packets 34.5; +44.3 ± 6.6 over nodes); masso_leva shaped 70.3 ± 8.8 (+22.9 ± 12.8), with N3 alone 81.2 ± 5.4; masso_pesante 99.4 ± 0.3 (+6.0 ± 5.2); chain world 80.0 (+1.9 ± 4.8); third world 51.9 (−0.7 ± 8.6, the development gain of N2 did not repeat); same cost per step | works where actions can change nothing (PAI-Society); no gain in the synthetic worlds |
+| Selector with nodes-v2 among its arms | masso_leva prize 59.2 ± 7.9: +24.5 ± 8.4 over the four-arm selector but −24.4 ± 8.6 below nodes-v2 alone (nodes chosen 70%); masso_leva shaped −19.4 ± 8.0 below N3 alone; elsewhere within U | falls short when one arm is far better: Thompson sampling per attempt concentrates too slowly in 100 attempts |
 | Order score of the selector (how much the refutation believes in order links) | does not fall when the order does not matter (0.52–0.62, rules off); 0.96 with a flat rule guess | not calibrated; the choice comes from the successes |
 | DecideKV 1.4.1 instead of the version used in the paper | conjectures differ by 0.09–0.11 on average, same sign 94–98%, 2.3 s instead of 3.3 s (3 states) | compatible, not identical |
 
@@ -78,14 +89,17 @@ Code: `experiments/action/`, `experiments/society/` (real case). Raw results: `e
 
 ## 3. Ideas not done
 
-- Nodes proposed by the trials, not only by the LLM's first guess (e.g. from the packets found) — postponed.
+- Nodes proposed by the trials: done as N2 (section 2), gain in development not confirmed on new series.
+- Selector that concentrates faster on a far better arm (freeze with nodes-v2, weaker prior, all arms avoiding
+  actions that changed nothing) — proposed 2026-12-23, waiting for the author's decision.
 - Learning how long a condition lasts, instead of assuming it counts only just before — postponed.
 - Chronos as a watcher of the planned path; a weighted forecaster — postponed (no sign of a gain).
 - Comparison with methods built for subtask graphs (MSGI) or with reinforcement learning — needed for credibility,
   not done.
 - PAI-Society: a sixth quantity "my lever can be reached" (the refutation has 5 state variables: needs a change to
   the method) — not done, needs the author's decision.
-- PAI-Society: remembering within an attempt which actions changed nothing (no repeats) — not done, same reason.
+- PAI-Society: remembering within an attempt which actions changed nothing (no repeats): done as N3 for the nodes
+  (section 2), not yet for packets and refutation.
 - Selector, "cost rule": when the bandit succeeds as often as packets, move to the bandit and stop updating packets
   (about 20 times faster) — proposed 2026-12-22, postponed by the author in favour of the test on all worlds.
 - A world made for a numeric predictor (the author's idea, 2026-12-22): only the past course of the quantities and
@@ -147,6 +161,14 @@ Code: `experiments/action/`, `experiments/society/` (real case). Raw results: `e
 - *Best single method*: the best of all methods measured on a world, chosen after the runs.
 - *Cost rule*, *decomposer*: ideas postponed (section 3).
 
+**Improved nodes** (options of `NodeLearnPolicy`, variants in `selector_variants.py`)
+- *N1* (`guess_index="all"`): node candidates from all three answers of the LLM, not only the first.
+- *N2* (`from_packets=True`): every consecutive pair of a packet found by the trials becomes a node candidate.
+- *N3* (`avoid_noop=True`, "no repeat"): within an attempt, an action that left the state exactly the same is not
+  chosen again until the state changes; a random other action is played instead.
+- *nodes-v2*: N1 + N2 + N3. *nodes-noop*: N3 only. *sel4v2*: the four-arm selector with nodes-v2 as nodes arm.
+
 **Measures**
-- *Series*: one task repeated for 100 attempts. Series 200–223: used to develop the methods; 600–623: new, run once.
+- *Series*: one task repeated for 100 attempts. Series 200–223: used to develop the methods; 600–623: new, run once; 700–723 (chain worlds) and 200–223
+  (PAI-Society): new series for the improved nodes, after development on 200–223 and 100–123.
 - *Last 30*: success in the last 30 attempts of a series. *U*: expanded uncertainty, k = 2, bootstrap over series.
