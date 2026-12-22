@@ -33,15 +33,21 @@ paper (`paper/main.pdf`) and, step by step, in the original development branch (
   - [x] Chain world, third world, chain world without rules (600–623), PAI-Society 6 cases (series 0–23), 2026-12-22.
         `run4b.py` fixed: it now resets the world and its rules at every job (a mixed call had failed).
   - [x] Analysis (`an_selector.py`), selector README, main README; rerun from the repository: identical.
-  - [ ] Paper (a short section) and Zenodo v2.0 — agreed with the author (2026-12-22): written after the selector with
-        more arms, one Zenodo version with everything (v2.0 not uploaded yet).
+  - [x] Paper: Section 8 "Choosing the method by trial: the selector" (Table 12), abstract, Section 5 note, discussion,
+        limitations, future work (decomposer), conclusion (2026-12-22).
+  - [ ] Zenodo v2.0, one version with everything — the author uploads it after Christmas; the package in
+        `E:\AI\PAI_1shot\Zenodo_Deciding_by_Trial` must be rebuilt with the new paper first.
 - [x] **Selector with more arms** (agreed 2026-12-22): packets, refutation, nodes, conjecture-ucb; option "switch off
       the losing arm". Code and results in `experiments/selector/` (`selector_policy_n.py`, README section "More arms").
   - [x] `selector_policy_n.py` and test (Qwen4, `COMPITO_22.md`); two fixes by Claude (`prior` renamed `arm_prior`;
         `sd` written on every arm). Checks: two arms = old selector; locked = saved refutation and nodes.
   - [x] Qwen4's guess of the conditions for PAI-Society and the first world (same prompt as the third world).
   - [x] Runs on all worlds (first world, three chain worlds, PAI-Society 6 cases), 54 min; analysis `an_selector_n.py`.
-- [ ] Next, after the paper: decomposer (packets as macro-actions, the selector starts again), with the numeric
+- [ ] **Optimise the nodes** (agreed 2026-12-22; they are the arm that helps in the hard cases): diagnosis, then N1 all
+      three answers of Qwen4, N2 nodes proposed by the packets found, N3 memory of actions that changed nothing, N4
+      duration of a condition (if time allows); development on series 200–223 (chain worlds) and 100–123 (PAI-Society),
+      final measure on new series 700–723 and 200–223 with packets, refutation and the four-arm selector rerun.
+- [ ] Next, after the nodes: decomposer (packets as macro-actions, the selector starts again), with the numeric
       world as one of its tests (the author: a numeric-predictor world only together with other pieces).
 
 ## 2. Tests done (summary; numbers with U, k = 2)
