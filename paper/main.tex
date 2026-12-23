@@ -60,8 +60,8 @@ tested; where a boulder blocks the lever it wins $39.0 \pm 4.7\%$ of the attempt
 single one wins $34.8 \pm 6.1\%$) and $11.6 \pm 7.2$ points more than a selector without the nodes and the refutation.
 When the improved nodes are far better than the other methods there, the selector first stays $24.4 \pm 8.6$ points
 below them; once every method, inside the selector too, stops repeating such actions, it is within the uncertainty of
-the best method in every case of the real task, but still $10.8 \pm 9.0$ points below packets in the synthetic world
-with conditions. On
+the best method in every case of the real task; in the synthetic world with conditions, given 300 attempts instead of
+100, it ends $9.2 \pm 8.8$ points above packets. On
 the first world, packets also beat every bandit ($71.5 \pm 5.3\%$ against $64.8 \pm 4.1\%$).
 \end{abstract}
 
@@ -1240,11 +1240,22 @@ The selector with this rule gains $18.7 \pm 11.5$ and $20.0 \pm 9.5$ points on t
 $U$ of the best single method in every case of PAI-Society, over all attempts and over the last 30. The election brings
 no gain in success ($-2.2$ to $+0.4$ points, always within $U$): it fires late, around attempt 40 to 63, when Thompson
 sampling already plays mostly the best arm; where one arm clearly wins it cuts the learning cost from 15 to 6\ms{} per
-transition. In the third world the selector still falls short: $10.8 \pm 9.0$ points below packets over all attempts
-and $16.0 \pm 11.8$ in the last 30. There the arms win at similar rates for a long time and the attempts stay split
-(packets 41\%, refutation 33\%, nodes 21\%); packets learn mostly from the pairs they try on purpose, and those trials
-happen only when they play. Every arm sees every transition, but not the deliberate exploration of the others: sharing
-it is the next correction.
+transition. In the third world the selector falls short on these series: $10.8 \pm 9.0$ points below packets over
+all attempts and $16.0 \pm 11.8$ in the last 30. There the arms win at similar rates for a long time and the attempts
+stay split (packets 41\%, refutation 33\%, nodes 21\%); packets learn mostly from the pairs they try on purpose, and
+those trials happen only when they play.
+
+\paragraph{Longer series.} A selector has to choose first, and the chosen method should then go on until it
+converges; 100 attempts may cut it short. We ran the third world once more on new series (900--923) with 300 attempts,
+packets against the selector with both options. Packets converge by about attempt 150: $43.7$, $61.8$ and $62.2\%$ in
+attempts 1--100, 101--200 and 201--300. The selector wins $48.8$, $68.5$ and $71.3\%$: $+5.1 \pm 5.8$, $+6.7 \pm 7.5$
+and $+9.2 \pm 8.8$ points ($+8.7 \pm 8.0$ in the last 30). The share of packets grows from 43 to 63\% of the
+attempts, and one arm is elected in 19 of 24 series. Over the first 100 attempts the difference from packets was
+$-7.0 \pm 7.6$, $-10.8 \pm 9.0$ and $+5.1 \pm 5.8$ on three sets of new series (700, 800, 900): the gap of
+Table~\ref{tab:selfix} depends on the series and is not established. The price is time: 2829\,s against 213\,s for
+packets (24 series on 8 processes), because the refutation and the nodes relearn from all trials at every update, so
+their cost grows faster than the number of attempts. Long tasks need the election and a learning that updates instead
+of starting again.
 
 
 \clearpage
@@ -1273,8 +1284,9 @@ selector that lets the trials choose among the methods, while all of them keep l
 of the best one on every world we tried, and in the hardest case it has the highest success of all, though within
 the uncertainty of the best single method (Section~\ref{sec:selector}). This holds while the methods are of similar
 strength: against one method far better than the rest it fell well behind it, until every method stopped repeating
-the actions that change nothing (Sections~\ref{sec:nodes2} and \ref{sec:selfix}); where packets need their own
-deliberate trials, as in the third world, splitting the attempts still costs about ten points.
+the actions that change nothing (Sections~\ref{sec:nodes2} and \ref{sec:selfix}). Where packets need their own
+deliberate trials, as in the third world, splitting the attempts costs in the first 100 attempts on some series, but
+with 300 attempts the selector ends above packets; what grows is the cost of learning.
 
 \emph{Trials made on purpose.} An agent that always does what looks best never tries a sequence that pays only at its
 end. A sequence of this kind is found neither by a better forecaster nor by a larger LLM, but by testing pairs of
@@ -1307,8 +1319,10 @@ exhausted and the same action no longer raises cooperation.
 \paragraph{Better nodes, faster selector.} Nodes proposed by the packets found did not help on new series
 (Section~\ref{sec:nodes2}); learning how long a condition lasts, instead of assuming that it counts only just before,
 is still to be tried. The selector should share the deliberate exploration of its arms (the pairs tried on purpose
-by packets), so that splitting the attempts does not slow down the arm that needs it; one graph of the actions,
-holding the link probabilities of the refutation, the packets and the nodes, would give all arms one state.
+by packets), so that splitting the attempts does not slow down the arm that needs it, and its arms should update their
+beliefs with each trial instead of relearning from all trials, so that long tasks stay cheap. One graph of the
+actions, holding the link probabilities of the refutation, the packets and the nodes, would give all arms one state
+and serve both aims.
 
 \paragraph{A decomposer.} The packets found by the trials could become new macro-actions, and the selector would start
 again on the richer set of actions. A task split into elementary actions may need packets; the same task seen through
@@ -1341,7 +1355,8 @@ task. Where a boulder blocks a lever, the methods as first built win at most hal
 agent observes does not show the block and the planner repeats actions that change nothing. Nodes that never repeat
 such an action win $83.6\%$ there, and with the same rule packets and the refutation climb from about a third to
 two thirds or more; a selector that applies it to all its arms is within the uncertainty of the best method in every
-case of the real task. Where packets need many deliberate trials, the selector still loses part of their gain.
+case of the real task. Where packets need many deliberate trials it needs more attempts: with 300 it ends above
+packets, at a learning cost that grows with the length of the task.
 
 \paragraph{Code and data.} The experiments (worlds, effects tables, learners, policies, runners, the LLM guesses and
 the raw results) are in the \texttt{experiments/action} folder of

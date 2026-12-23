@@ -82,6 +82,11 @@ paper (`paper/main.pdf`) and, step by step, in the original development branch (
       against 213 s for packets (24 series, 8 processes): refutation and nodes relearn from all trials, so the cost
       grows faster than the number of attempts.
 - [x] Default selector agreed with the author: C always on, A on (no loss, saves time).
+- [x] Paper corrected (2026-12-23): Section 8.2 paragraph "Longer series", abstract, discussion, future work,
+      conclusion; the third-world gap is no longer claimed.
+- [ ] **Incremental learning** (agreed 2026-12-23): refutation and nodes update their beliefs with each trial
+      instead of relearning from all trials, so that long tasks stay cheap (300 attempts: 2829 s against 213 s for
+      packets); together with the election. To plan with the shared graph.
 - [ ] Next: graph view and decomposer (packets as macro-actions, the selector starts again), with the numeric
       world as one of its tests (the author: a numeric-predictor world only together with other pieces).
 
