@@ -11,7 +11,7 @@ def one(job):
     from world import load_effects, make_partners
     warnings.simplefilter("ignore")
     path, kw = spec.split(":", 1); mod, cls = path.split("."); C = getattr(importlib.import_module(mod), cls); kw = json.loads(kw); af = kw.pop("_answers", "rep_context_8b_0"); bel = kw.pop("_believe", MILD); ep = kw.pop("_effects", "results/effects_guess_27b.json")
-    args = argparse.Namespace(width=20, attempts=100, jitter=0.3, order="partner1", seed=0, effect_prior=ep,
+    args = argparse.Namespace(width=20, attempts=int(os.environ.get("ATTEMPTS", 100)), jitter=0.3, order="partner1", seed=0, effect_prior=ep,
                               tau=0.0, depth=0, believe=bel)
     world = kw.pop("_world", "effects_sense.json"); pr = kw.pop("_pairs", None)
     rl = kw.pop("_rules", None)                                   # rules of the chain world switched on (default: all)

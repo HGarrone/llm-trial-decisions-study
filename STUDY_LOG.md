@@ -70,6 +70,18 @@ paper (`paper/main.pdf`) and, step by step, in the original development branch (
         third world (+0.1 ± 0.1).
   - [x] Final measure on new series (chain worlds 800–823, PAI-Society 300–323, first world), analysis
         `an_selector_fix.py` (section 2); paper Section 8.2.
+- [x] **Longer series for the selector** (the author, 2026-12-23): the third-world gap may come from our budget of
+      100 attempts (packets play about 41 of them inside the selector), not from the selector; a selector must choose,
+      then the chosen method goes on until it converges. Test: third world, new series 900–923, 300 attempts, packets
+      against the selector with A + C (`ATTEMPTS=300` in `run4b.py`). Done 2026-12-23: packets 43.7 / 61.8 / 62.2%
+      in attempts 1–100 / 101–200 / 201–300 (they converge by about attempt 150); selector 48.8 / 68.5 / 71.3%,
+      differences +5.1 ± 5.8, +6.7 ± 7.5, +9.2 ± 8.8 (last 30: +8.7 ± 8.0). Packets' share grows 43 → 63%; election in
+      19 of 24 series (order 13, refutation 5, nodes 1). On these series the selector is not below packets even in the
+      first 100 attempts: over three sets of new series the first-100 difference is −7.0 ± 7.6 (700), −10.8 ± 9.0
+      (800), +5.1 ± 5.8 (900), so the third-world gap depends on the series and is not established. Cost: 2829 s
+      against 213 s for packets (24 series, 8 processes): refutation and nodes relearn from all trials, so the cost
+      grows faster than the number of attempts.
+- [x] Default selector agreed with the author: C always on, A on (no loss, saves time).
 - [ ] Next: graph view and decomposer (packets as macro-actions, the selector starts again), with the numeric
       world as one of its tests (the author: a numeric-predictor world only together with other pieces).
 
@@ -135,6 +147,10 @@ Code: `experiments/action/`, `experiments/society/` (real case). Raw results: `e
 - Decomposer (the author's idea, 2026-12-22): the packets found become new macro-actions, and the selector starts again
   on the richer set (selector -> method -> decomposer -> selector ...); a world split into elementary actions may need
   packets, the same world seen through the packets may be bandit-friendly — postponed until after the selector.
+- *Second-best fallback* (the author, 2026-12-23): when the chosen method converges to an unconvincing level, try the
+  second in the ranking; a selector may err now and then to be faster. Not started.
+- *A selector that learns* (the author, 2026-12-23): today the selector starts from zero on every task and learns
+  nothing across tasks; the case library (below) and the shared graph are two ways to give it memory.
 - *Case library for the selector* (the author, 2026-12-23): for each arm a set of clear example problems on which it
   is known to win; an LLM, DecideKV or an embedding space finds the example closest to the current problem, and that
   sets the selector's starting prior (instead of the order score). Not started; to plan with the decomposer.
@@ -147,6 +163,8 @@ Code: `experiments/action/`, `experiments/society/` (real case). Raw results: `e
   save the fine graph, load only the coarse one (packets as single nodes) when working on it, then go back to the
   fine graph and remove the links the coarse work showed useless; the arm may change by subnetwork. Planned as the
   data structure of the decomposer (first step: a read-only graph view of the current methods), not a spin-off.
+  The author (2026-12-23): sharing alone is worth it, and splitting the graph may show why one method beats another
+  in a region; it should also help the hand-written heuristics, which this application has many of.
 - The LLM proposing new actions; a partner played by an LLM; reuse across similar tasks — not started.
 
 ## 4. Vocabulary
