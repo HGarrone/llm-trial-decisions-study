@@ -32,7 +32,8 @@ class SelectorPolicy:
 
     def __init__(self, name, variables, ids, texts, rules, answers=None, seed=0, mode="select",
                  arms=("order", "bandit"), prior_weight=4.0, bias=0.05,
-                 freeze=False, freeze_p=0.05, freeze_min=3, freeze_draws=400, node_kwargs=None,
+                 freeze=False, freeze_p=0.05, freeze_min=3, freeze_draws=400, elect=False, elect_p=0.95,
+                 elect_min=10, avoid_noop=False, node_kwargs=None,
                  **packet_kwargs):
         arms = list(arms)
         for a in arms:
@@ -72,14 +73,22 @@ class SelectorPolicy:
         self.choice_log = []
         self.observe_ms = []
         self.freeze_log = []
+        self.elect_log = []
         self.prior_weight = prior_weight
         self.bias = bias
         self.freeze = freeze
         self.freeze_p = freeze_p
         self.freeze_min = freeze_min
         self.freeze_draws = freeze_draws
+        self.elect = elect
+        self.elect_p = elect_p
+        self.elect_min = elect_min
+        self.avoid_noop = avoid_noop
         self.rng = np.random.default_rng(seed + 1)
         self.frng = np.random.default_rng(seed + 2)
+        self.noop = set()
+        self.noop_avoided = 0
+        self.noop_rng = np.random.default_rng(seed + 4)
 
     def _structure(self):
         """Every arm except the bandit."""
@@ -157,6 +166,7 @@ class SelectorPolicy:
         self.active = list(self.arm_names)
         self.current = None
         self.last_state = None
+        self.noop = set()
 
     def order_score(self):
         """How much the order arm believes that some action works only right after another, in [0, 1]."""
@@ -202,11 +212,12 @@ class SelectorPolicy:
         self.current = None
         if self.freeze:
             self.maybe_freeze()
+        if self.elect:
+            self.maybe_elect()
 
-    def maybe_freeze(self):
-        """Switch off arms that rarely win: draw the same Betas as choose() with self.frng and compare."""
-        if self.mode != "select" or len(self.active) < 2:
-            return
+    def p_best(self):
+        """{arm: probability of being the best} over the active arms: draw the same Betas as choose() with
+        self.frng, in the same order, and count the argmax."""
         q = self.order_score()
         draws = []
         for arm in self.active:
@@ -217,15 +228,34 @@ class SelectorPolicy:
             draws.append(d)
         M = np.stack(draws, axis=0)
         best = np.argmax(M, axis=0)
+        return {arm: float(np.mean(best == i)) for i, arm in enumerate(self.active)}
+
+    def maybe_freeze(self):
+        """Switch off arms that rarely win: draw the same Betas as choose() with self.frng and compare."""
+        if self.mode != "select" or len(self.active) < 2:
+            return
+        pb = self.p_best()
         for i, arm in enumerate(list(self.active)):
-            p_best = float(np.mean(best == i))
+            p_best = pb[arm]
             if p_best < self.freeze_p and self.plays[arm] >= self.freeze_min and len(self.active) > 1:
                 self.active.remove(arm)
                 self.freeze_log.append({"attempt": len(self.choice_log), "arm": arm, "p_best": p_best})
 
+    def maybe_elect(self):
+        """Make one very probably best arm the only active arm: the others stop playing and learning."""
+        if self.mode != "select" or len(self.active) < 2:
+            return
+        pb = self.p_best()
+        for arm in self.active:
+            if pb[arm] >= self.elect_p and self.plays[arm] >= self.elect_min:
+                self.active = [arm]
+                self.elect_log.append({"attempt": len(self.choice_log), "arm": arm, "p_best": pb[arm]})
+                return
+
     def start_episode(self, s, goal):
         """Settle the previous attempt, reset the active arms, and choose the arm of this attempt."""
         self.settle()
+        self.noop = set()
         for arm in self.active:
             self.arms[arm].start_episode(s, goal)
         self.current = self.choose()
@@ -234,8 +264,18 @@ class SelectorPolicy:
         self.goal = goal
 
     def act(self, s, goal):
-        """The action of the arm chosen for this attempt."""
-        return int(self.arms[self.current].act(s, goal))
+        """The action of the arm chosen for this attempt; with avoid_noop, a repeated noop is replaced."""
+        arm = self.arms[self.current]
+        a = int(arm.act(s, goal))
+        if self.avoid_noop and a in self.noop:
+            others = [j for j in range(self.K) if j not in self.noop]
+            if others:
+                a = int(self.noop_rng.choice(others))
+                self.noop_avoided += 1
+                for attr in ("queue", "nqueue"):
+                    if hasattr(arm, attr):
+                        setattr(arm, attr, [])
+        return a
 
     def observe(self, s, k, s_next, goal):
         """Every active arm observes every transition; time the updates together."""
@@ -244,3 +284,8 @@ class SelectorPolicy:
             self.arms[arm].observe(s, k, s_next, goal)
         self.observe_ms.append(1000 * (time.perf_counter() - t0))
         self.last_state = np.asarray(s_next, dtype=float).copy()
+        if self.avoid_noop:
+            if np.allclose(np.asarray(s, dtype=float), np.asarray(s_next, dtype=float), atol=1e-9):
+                self.noop.add(int(k))
+            else:
+                self.noop = set()

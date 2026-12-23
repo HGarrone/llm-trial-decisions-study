@@ -76,7 +76,8 @@ def one(job):
             "ms": [m for e in eps for m in e["ms"]],
             "obs_ms": getattr(pol, "observe_ms", None),
             "choice": getattr(pol, "choice_log", None),
-            "freeze": getattr(pol, "freeze_log", None),
+            "freeze": getattr(pol, "freeze_log", None), "elect": getattr(pol, "elect_log", None),
+            "noop_avoided": getattr(pol, "noop_avoided", None),
             "wall_s": wall}
 
 

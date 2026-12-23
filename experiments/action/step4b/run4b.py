@@ -49,7 +49,8 @@ def one(job):
             "explore": getattr(p, "explore_log", None), "n_explore": getattr(p, "n_explore", 0), "packets": [[ids[a] for a in x] for x in sorted(getattr(p, "packets", []))], "need": getattr(p, "need_log", None),
             "watch": [{k: v for k, v in l.items() if k != "path"} for l in getattr(p, "watch_log", [])],
             "choice": getattr(p, "choice_log", None), "obs_ms": getattr(p, "observe_ms", None),
-            "freeze": getattr(p, "freeze_log", None)}
+            "freeze": getattr(p, "freeze_log", None), "elect": getattr(p, "elect_log", None),
+            "noop_avoided": getattr(p, "noop_avoided", None)}
 def main():
     first, n, w = map(int, sys.argv[1:4]); os.makedirs("r4b", exist_ok=True)
     specs = [a.split("=", 1) for a in sys.argv[4:]]

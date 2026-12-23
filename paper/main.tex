@@ -58,8 +58,10 @@ sampling picks one of four methods (packets, refutation, nodes, a bandit), and a
 Without being told which method is best, it stays within the uncertainty of the best single method in all ten cases
 tested; where a boulder blocks the lever it wins $39.0 \pm 4.7\%$ of the attempts, the highest of all methods (the best
 single one wins $34.8 \pm 6.1\%$) and $11.6 \pm 7.2$ points more than a selector without the nodes and the refutation.
-When one method is far better than the others, as the improved nodes are there, the selector stays $24.4 \pm 8.6$
-points below it: in 100 attempts it does not concentrate fast enough. On
+When the improved nodes are far better than the other methods there, the selector first stays $24.4 \pm 8.6$ points
+below them; once every method, inside the selector too, stops repeating such actions, it is within the uncertainty of
+the best method in every case of the real task, but still $10.8 \pm 9.0$ points below packets in the synthetic world
+with conditions. On
 the first world, packets also beat every bandit ($71.5 \pm 5.3\%$ against $64.8 \pm 4.1\%$).
 \end{abstract}
 
@@ -1199,8 +1201,51 @@ $19.4 \pm 8.0$ below N3 alone; elsewhere it is within $U$ of the best. It gives 
 which still repeat the actions that change nothing. The finding of Table~\ref{tab:selector}, within $U$ of the best
 single method everywhere, holds when the arms are of similar strength; with one arm twice as good, Thompson sampling
 attempt by attempt, starting from a prior that favours none of the structure arms, concentrates too slowly in 100
-attempts. The cause is in the selector, not in the test: switching off the losing arms sooner, or letting every arm
-avoid the actions that change nothing, are the corrections to measure next.
+attempts. The cause is in the selector, not in the test; Section~\ref{sec:selfix} measures two corrections.
+
+\subsection{Following a far better arm}\label{sec:selfix}
+
+A selector may pay for its choice in the first attempts, but at the end it should do as well as the method it chose.
+We therefore also measure the success in the last 30 of the 100 attempts, and try two options, with threshold and
+minimum fixed before the runs. (A) \emph{Elect}: an arm whose probability of being the best is at least 95\%, after at
+least 10 attempts, becomes the only one that plays and learns. (C) \emph{No repeat for every arm}: the selector itself
+replaces an action that left the state exactly the same, whatever arm proposed it. For a fair comparison the single
+methods are measured with C too. A check on development series passed without changes; Table~\ref{tab:selfix} gives
+the measure on new series (800--823 and 300--323), every method rerun in the same job.
+
+\begin{table}[t]
+\centering
+\caption{Selector options on new series: success in \% over all 100 attempts / over the last 30 ($\pm U$ in the
+differences, $k=2$, paired by series). Best single: the best of all single methods, with or without no repeat, chosen
+after the runs. On the easy cases (chain world with the rules off, double lever, heavy boulder with the second goal)
+every selector wins 99.4--100\%; on the first world 71.2\% (packets 71.5).}\label{tab:selfix}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+World & Best single & Selector & Selector + C & Selector + A + C & C $-$ best, all & C $-$ best, last 30 \\
+\midrule
+Chain world & packets 80.4 / 91.4 & 76.3 / 89.3 & 76.3 / 89.3 & 76.2 / 89.0 & $-4.1 \pm 5.0$ & $-2.1 \pm 6.7$ \\
+Third world & packets 58.8 / 72.4 & 48.0 / 56.4 & 48.0 / 56.4 & 48.1 / 56.8 & $-10.8 \pm 9.0$ & $-16.0 \pm 11.8$ \\
+PAI heavy boulder, P & packets + C 98.6 / 98.9 & 94.4 / 98.9 & 97.2 / 98.2 & 97.2 / 98.3 & $-1.5 \pm 2.1$ & $-0.7 \pm 2.4$ \\
+PAI boulder on lever, P & nodes-v2 80.1 / 85.8 & 57.6 / 70.0 & \textbf{76.3 / 86.8} & 74.6 / 81.8 & $-3.8 \pm 8.1$ & $+1.0 \pm 14.6$ \\
+PAI boulder on lever, W & N3 alone 86.2 / 89.2 & 60.5 / 78.8 & \textbf{80.5 / 84.9} & 80.8 / 86.0 & $-5.8 \pm 7.8$ & $-4.3 \pm 8.5$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Results.} Not repeating an action that changed nothing helps every method in PAI-Society, not only the
+nodes: on the boulder on the lever packets go from 34.0 to 72.0\% (first goal) and from 40.3 to 78.6\% (second goal),
+the refutation from 39.2 to 65.7\% and from 50.5 to 82.9\%; on the double lever conjecture-ucb goes from 90.4 to 99.6\%.
+The selector with this rule gains $18.7 \pm 11.5$ and $20.0 \pm 9.5$ points on the boulder on the lever and is within
+$U$ of the best single method in every case of PAI-Society, over all attempts and over the last 30. The election brings
+no gain in success ($-2.2$ to $+0.4$ points, always within $U$): it fires late, around attempt 40 to 63, when Thompson
+sampling already plays mostly the best arm; where one arm clearly wins it cuts the learning cost from 15 to 6\ms{} per
+transition. In the third world the selector still falls short: $10.8 \pm 9.0$ points below packets over all attempts
+and $16.0 \pm 11.8$ in the last 30. There the arms win at similar rates for a long time and the attempts stay split
+(packets 41\%, refutation 33\%, nodes 21\%); packets learn mostly from the pairs they try on purpose, and those trials
+happen only when they play. Every arm sees every transition, but not the deliberate exploration of the others: sharing
+it is the next correction.
+
 
 \clearpage
 \section{Discussion}\label{sec:discussion}
@@ -1227,7 +1272,9 @@ state, and fails when the right action depends on what came before: 4.9\% of the
 selector that lets the trials choose among the methods, while all of them keep learning, stays within the uncertainty
 of the best one on every world we tried, and in the hardest case it has the highest success of all, though within
 the uncertainty of the best single method (Section~\ref{sec:selector}). This holds while the methods are of similar
-strength: against one method far better than the rest it falls well behind it (Section~\ref{sec:nodes2}).
+strength: against one method far better than the rest it fell well behind it, until every method stopped repeating
+the actions that change nothing (Sections~\ref{sec:nodes2} and \ref{sec:selfix}); where packets need their own
+deliberate trials, as in the third world, splitting the attempts still costs about ten points.
 
 \emph{Trials made on purpose.} An agent that always does what looks best never tries a sequence that pays only at its
 end. A sequence of this kind is found neither by a better forecaster nor by a larger LLM, but by testing pairs of
@@ -1259,8 +1306,9 @@ exhausted and the same action no longer raises cooperation.
 
 \paragraph{Better nodes, faster selector.} Nodes proposed by the packets found did not help on new series
 (Section~\ref{sec:nodes2}); learning how long a condition lasts, instead of assuming that it counts only just before,
-is still to be tried. The selector must concentrate faster on an arm that is far better than the others, and the
-other arms should also stop repeating actions that change nothing.
+is still to be tried. The selector should share the deliberate exploration of its arms (the pairs tried on purpose
+by packets), so that splitting the attempts does not slow down the arm that needs it; one graph of the actions,
+holding the link probabilities of the refutation, the packets and the nodes, would give all arms one state.
 
 \paragraph{A decomposer.} The packets found by the trials could become new macro-actions, and the selector would start
 again on the richer set of actions. A task split into elementary actions may need packets; the same task seen through
@@ -1291,7 +1339,9 @@ On a real case, PAI-Society, the same methods with the same settings carry over:
 together, the LLM's guess and the refutation bring the agent within a few points of a policy written by hand for the
 task. Where a boulder blocks a lever, the methods as first built win at most half of the attempts, because what the
 agent observes does not show the block and the planner repeats actions that change nothing. Nodes that never repeat
-such an action win $83.6\%$ there. The selector does not yet follow so strong an arm: it remains $24$ points below it.
+such an action win $83.6\%$ there, and with the same rule packets and the refutation climb from about a third to
+two thirds or more; a selector that applies it to all its arms is within the uncertainty of the best method in every
+case of the real task. Where packets need many deliberate trials, the selector still loses part of their gain.
 
 \paragraph{Code and data.} The experiments (worlds, effects tables, learners, policies, runners, the LLM guesses and
 the raw results) are in the \texttt{experiments/action} folder of

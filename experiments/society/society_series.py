@@ -116,7 +116,8 @@ def run_series(job):
         seed = 1000 * s + a
         runs.append(play(env, pol, perm, seed))
     return {"series": s, "runs": runs, "choice": getattr(pol, "choice_log", None), "obs_ms": getattr(pol, "observe_ms", None),
-            "freeze": getattr(pol, "freeze_log", None)}
+            "freeze": getattr(pol, "freeze_log", None), "elect": getattr(pol, "elect_log", None),
+            "noop_avoided": getattr(pol, "noop_avoided", None)}
 
 
 def summary(res):

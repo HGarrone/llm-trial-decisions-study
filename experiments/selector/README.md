@@ -171,6 +171,54 @@ What it shows:
   of nodes-v2 took about 5 times as long as one of the nodes (about 620 s against 130 s for 24 series on 8 processes),
   in the other worlds about the same.
 
+## Selector that follows a far better arm (2026-12-23)
+
+With nodes-v2 among its arms the selector stayed 19–24 points below nodes-v2 alone on the boulder on the lever, and
+16 points below it even in the last 30 attempts: it did not concentrate on the best arm. Two options of
+`selector_policy_n.SelectorPolicy` (Qwen4, `COMPITO_25.md`; test `test_selector_elect_noop.py`; with both off the
+results are the same as before):
+
+- **A, elect** (`elect=True`): an arm with probability ≥ 95% of being the best (same draws as freeze) and at least 10
+  attempts played becomes the only arm that plays and learns. Threshold and minimum fixed before the runs.
+- **C, no repeat for every arm** (`avoid_noop=True`): the selector replaces an action that left the state exactly the
+  same with a random other one, whatever arm proposed it (the rule N3 of nodes-v2). For a fair comparison the single
+  methods are measured with C too (`lock-order-n`, `lock-refute-n`, `lock-bandit-n`).
+
+Development check (masso_leva 100–123, third world 200–223) passed without changes; final measure on new series:
+chain worlds 800–823, PAI-Society 300–323, first world (120 partners × 2), every method rerun in the same job
+(`an_selector_fix.py`, `selector_fix_summary_800.json`). Success % over all 100 attempts / over the last 30; "best
+single" is the best of all single methods, with or without C, chosen after the runs.
+
+| Case | Best single | Selector (sel4v2) | Selector + C | Selector + A + C | Selector + C − best (all) | (last 30) |
+|---|---|---|---|---|---|---|
+| Chain world | packets 80.4 / 91.4 | 76.3 / 89.3 | 76.3 / 89.3 | 76.2 / 89.0 | −4.1 ± 5.0 | −2.1 ± 6.7 |
+| Third world | packets 58.8 / 72.4 | 48.0 / 56.4 | 48.0 / 56.4 | 48.1 / 56.8 | **−10.8 ± 9.0** | **−16.0 ± 11.8** |
+| PAI heavy boulder, P | packets + C 98.6 / 98.9 | 94.4 / 98.9 | 97.2 / 98.2 | 97.2 / 98.3 | −1.5 ± 2.1 | −0.7 ± 2.4 |
+| PAI boulder on lever, P | nodes-v2 80.1 / 85.8 | 57.6 / 70.0 | **76.3 / 86.8** | 74.6 / 81.8 | −3.8 ± 8.1 | +1.0 ± 14.6 |
+| PAI boulder on lever, W | nodes, N3 only 86.2 / 89.2 | 60.5 / 78.8 | **80.5 / 84.9** | 80.8 / 86.0 | −5.8 ± 7.8 | −4.3 ± 8.5 |
+| Easy cases (rules off, double lever ×2, heavy boulder W) | 99.4–100 | 99.4–99.9 | 99.4–100 | 99.4–100 | −0.3 to 0.0 | 0.0 |
+| First world | packets 71.5 | 71.2 | 71.2 | 71.2 | | |
+
+What it shows:
+
+- **C is the fix, and not only for the selector.** In PAI-Society, not repeating an action that changed nothing
+  raises every method: packets 34.0 → 72.0% and 40.3 → 78.6% on the boulder on the lever, 90.7 → 98.6% on the heavy
+  boulder; the refutation 39.2 → 65.7% and 50.5 → 82.9%; conjecture-ucb 90.4 → 99.6% and 71.2 → 99.0% on the double
+  lever. The selector with C goes from 57.6 to 76.3% (+18.7 ± 11.5) and from 60.5 to 80.5% (+20.0 ± 9.5) and is within
+  U of the best single method in every PAI case, also in the last 30 attempts. In the synthetic worlds C changes
+  nothing (their noise always changes the state).
+- **A brings no gain in success** (−2.2 to +0.4, always within U). It fires late, around attempt 40–63, in 12–24 of 24
+  series: by then Thompson sampling already plays mostly the best arm. It saves learning time where one arm clearly
+  wins (double lever and heavy boulder W: 15 → 6 ms per transition), and does no harm.
+- **The selector still falls short in the third world**: −10.8 ± 9.0 over all attempts and −16.0 ± 11.8 in the last 30
+  against packets (−7.0 ± 7.6 on the series 700–723 of the previous measure). The arms win at similar rates for a long
+  time, so the attempts stay split (packets 41%, refutation 33%, nodes 21%). Packets learn mostly from the pairs they
+  try on purpose, and those trials happen only when packets play: splitting the attempts slows down exactly the arm
+  that would win. The cause is in the selector (all arms see every transition, but each arm's deliberate exploration
+  is not shared), not in the test.
+- **Cost.** Decisions cost as the arm that plays (1.4–10.7 ms); learning 15–16 ms per transition in PAI-Society and
+  35–40 ms in the chain worlds, 6 ms where the election leaves one arm.
+
 ## Files
 
 - `selector_policy.py`, `test_selector_policy.py`: the selector and its test (written by Qwen4, `COMPITO_20.md`).
@@ -178,6 +226,7 @@ What it shows:
   `COMPITO_21.md`; one fix by Claude, the timer).
 - `selector_policy_n.py`, `test_selector_policy_n.py`, `selector_variants.py`: the selector with more arms
   (`COMPITO_22.md`); `an_selector_n.py`: its table (writes `selector_n_summary.json`).
+- `an_selector_fix.py`: final measure of the selector fixes (all attempts and last 30; writes `selector_fix_summary_800.json`).
 - `an_nodes_v2.py`: final measure of the improved nodes (writes `nodes_v2_summary.json`); `gen_nodes_dev.py` prints the
   `run4b.py` arguments of the node variants (`python gen_nodes_dev.py co lock-nodes nodes-v2 ...`).
 - `an_selector.py`: the table above (`python an_selector.py`, from this folder; writes `selector_summary.json`).

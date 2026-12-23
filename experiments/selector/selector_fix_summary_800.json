@@ -1,0 +1,2603 @@
+[
+ {
+  "cell": "chain world, rules off",
+  "methods": {
+   "packets": {
+    "all": [
+     99.41666666666666,
+     0.3097529369424071
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 2.7298000641167164,
+    "learn_ms_step": 12.523000012151897,
+    "noop_avoided_mean": 0.0
+   },
+   "packets + no repeat": {
+    "all": [
+     99.41666666666666,
+     0.3097529369424071
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 2.7202999917790294,
+    "learn_ms_step": 13.162899995222688,
+    "noop_avoided_mean": 0.0
+   },
+   "refutation": {
+    "all": [
+     99.29166666666667,
+     0.5075093714925675
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 2.7741999947465956,
+    "learn_ms_step": 26.70429996214807,
+    "noop_avoided_mean": 0.0
+   },
+   "refutation + no repeat": {
+    "all": [
+     99.29166666666667,
+     0.5075093714925675
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 2.7680000057443976,
+    "learn_ms_step": 26.985300006344914,
+    "noop_avoided_mean": 0.0
+   },
+   "conjecture-ucb": {
+    "all": [
+     99.625,
+     0.3520412672108846
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 0.25450007524341345,
+    "learn_ms_step": 14.184199972078204,
+    "noop_avoided_mean": 0.0
+   },
+   "conjecture-ucb + no repeat": {
+    "all": [
+     99.625,
+     0.3520412672108846
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 0.25130005087703466,
+    "learn_ms_step": 14.329199912026525,
+    "noop_avoided_mean": 0.0
+   },
+   "nodes-v2": {
+    "all": [
+     99.41666666666666,
+     0.3097529369424071
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 2.7797999791800976,
+    "learn_ms_step": 26.802600012160838,
+    "noop_avoided_mean": 0.0
+   },
+   "nodes, no repeat only": {
+    "all": [
+     99.41666666666666,
+     0.3097529369424071
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 2.7723999228328466,
+    "learn_ms_step": 26.80540003348142,
+    "noop_avoided_mean": 0.0
+   },
+   "selector": {
+    "all": [
+     99.41666666666666,
+     0.3097529369424071
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 2.823400020133704,
+    "learn_ms_step": 40.3856000630185,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + elect": {
+    "all": [
+     99.41666666666666,
+     0.3097529369424071
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 2.7753000613301992,
+    "learn_ms_step": 38.01335004391149,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + no repeat": {
+    "all": [
+     99.41666666666666,
+     0.3097529369424071
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 2.8002000181004405,
+    "learn_ms_step": 40.168800042010844,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + elect + no repeat": {
+    "all": [
+     99.41666666666666,
+     0.3097529369424071
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 2.702099969610572,
+    "learn_ms_step": 32.35639998456463,
+    "noop_avoided_mean": 0.0
+   }
+  },
+  "differences": {
+   "all: selector - best single (conjecture-ucb)": [
+    -0.2083333333333335,
+    0.40988165424438233
+   ],
+   "all: selector + elect - best single (conjecture-ucb)": [
+    -0.2083333333333335,
+    0.40988165424438233
+   ],
+   "all: selector + elect - selector": [
+    0.0,
+    0.0
+   ],
+   "all: selector + no repeat - best single (conjecture-ucb)": [
+    -0.2083333333333335,
+    0.40988165424438233
+   ],
+   "all: selector + no repeat - selector": [
+    0.0,
+    0.0
+   ],
+   "all: selector + elect + no repeat - best single (conjecture-ucb)": [
+    -0.2083333333333335,
+    0.40988165424438233
+   ],
+   "all: selector + elect + no repeat - selector": [
+    0.0,
+    0.0
+   ],
+   "last: selector - best single (packets)": [
+    0.0,
+    0.0
+   ],
+   "last: selector + elect - best single (packets)": [
+    0.0,
+    0.0
+   ],
+   "last: selector + elect - selector": [
+    0.0,
+    0.0
+   ],
+   "last: selector + no repeat - best single (packets)": [
+    0.0,
+    0.0
+   ],
+   "last: selector + no repeat - selector": [
+    0.0,
+    0.0
+   ],
+   "last: selector + elect + no repeat - best single (packets)": [
+    0.0,
+    0.0
+   ],
+   "last: selector + elect + no repeat - selector": [
+    0.0,
+    0.0
+   ]
+  },
+  "selectors": {
+   "selector": {
+    "shares": {
+     "order": 0.7208333333333333,
+     "refute": 0.04791666666666667,
+     "nodes": 0.16875,
+     "bandit": 0.0625
+    },
+    "elected_series": 0,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 0,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": null
+   },
+   "selector + elect": {
+    "shares": {
+     "order": 0.72625,
+     "refute": 0.04666666666666667,
+     "nodes": 0.1675,
+     "bandit": 0.059583333333333335
+    },
+    "elected_series": 20,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 19,
+     "refute": 0,
+     "nodes": 1,
+     "bandit": 0
+    },
+    "elect_attempt_median": 39.5
+   },
+   "selector + no repeat": {
+    "shares": {
+     "order": 0.7208333333333333,
+     "refute": 0.04791666666666667,
+     "nodes": 0.16875,
+     "bandit": 0.0625
+    },
+    "elected_series": 0,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 0,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": null
+   },
+   "selector + elect + no repeat": {
+    "shares": {
+     "order": 0.72625,
+     "refute": 0.04666666666666667,
+     "nodes": 0.1675,
+     "bandit": 0.059583333333333335
+    },
+    "elected_series": 20,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 19,
+     "refute": 0,
+     "nodes": 1,
+     "bandit": 0
+    },
+    "elect_attempt_median": 39.5
+   }
+  }
+ },
+ {
+  "cell": "chain world",
+  "methods": {
+   "packets": {
+    "all": [
+     80.375,
+     6.008581579729147
+    ],
+    "last": [
+     91.38888888888889,
+     4.914440424558578
+    ],
+    "act_ms": 10.526700061745942,
+    "learn_ms_step": 12.747899978421628,
+    "noop_avoided_mean": 0.0
+   },
+   "packets + no repeat": {
+    "all": [
+     80.375,
+     6.008581579729147
+    ],
+    "last": [
+     91.38888888888889,
+     4.914440424558578
+    ],
+    "act_ms": 10.531999985687435,
+    "learn_ms_step": 12.763599981553853,
+    "noop_avoided_mean": 0.0
+   },
+   "refutation": {
+    "all": [
+     68.45833333333333,
+     10.780390773309678
+    ],
+    "last": [
+     76.52777777777779,
+     10.787442844755102
+    ],
+    "act_ms": 10.526700061745942,
+    "learn_ms_step": 26.350000058300793,
+    "noop_avoided_mean": 0.0
+   },
+   "refutation + no repeat": {
+    "all": [
+     68.45833333333333,
+     10.780390773309678
+    ],
+    "last": [
+     76.52777777777779,
+     10.787442844755102
+    ],
+    "act_ms": 10.492849978618324,
+    "learn_ms_step": 26.53990004910156,
+    "noop_avoided_mean": 0.0
+   },
+   "conjecture-ucb": {
+    "all": [
+     9.041666666666666,
+     7.599974496370769
+    ],
+    "last": [
+     12.083333333333334,
+     8.908551039114741
+    ],
+    "act_ms": 0.25219994131475687,
+    "learn_ms_step": 14.215799979865551,
+    "noop_avoided_mean": 0.0
+   },
+   "conjecture-ucb + no repeat": {
+    "all": [
+     9.041666666666666,
+     7.599974496370769
+    ],
+    "last": [
+     12.083333333333334,
+     8.908551039114741
+    ],
+    "act_ms": 0.24730002041906118,
+    "learn_ms_step": 14.348950004205108,
+    "noop_avoided_mean": 0.0
+   },
+   "nodes-v2": {
+    "all": [
+     78.5,
+     6.804307413801233
+    ],
+    "last": [
+     88.33333333333333,
+     5.823051229148166
+    ],
+    "act_ms": 10.72509994264692,
+    "learn_ms_step": 27.118899975903332,
+    "noop_avoided_mean": 0.0
+   },
+   "nodes, no repeat only": {
+    "all": [
+     76.95833333333333,
+     7.4453718647510865
+    ],
+    "last": [
+     88.47222222222223,
+     6.652663968740639
+    ],
+    "act_ms": 10.564799944404513,
+    "learn_ms_step": 27.044599992223084,
+    "noop_avoided_mean": 0.0
+   },
+   "selector": {
+    "all": [
+     76.29166666666669,
+     7.558535079882837
+    ],
+    "last": [
+     89.30555555555554,
+     6.628486713504909
+    ],
+    "act_ms": 10.37999999243766,
+    "learn_ms_step": 40.59350001625717,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + elect": {
+    "all": [
+     76.24999999999999,
+     7.551051589724249
+    ],
+    "last": [
+     89.02777777777779,
+     6.632483065678521
+    ],
+    "act_ms": 10.42040006723255,
+    "learn_ms_step": 39.87460001371801,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + no repeat": {
+    "all": [
+     76.29166666666669,
+     7.558535079882837
+    ],
+    "last": [
+     89.30555555555554,
+     6.628486713504909
+    ],
+    "act_ms": 10.396049998234957,
+    "learn_ms_step": 40.77919997507706,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + elect + no repeat": {
+    "all": [
+     76.24999999999999,
+     7.551051589724249
+    ],
+    "last": [
+     89.02777777777779,
+     6.632483065678521
+    ],
+    "act_ms": 8.929000003263354,
+    "learn_ms_step": 38.992999936454,
+    "noop_avoided_mean": 0.0
+   }
+  },
+  "differences": {
+   "all: selector - best single (packets)": [
+    -4.083333333333332,
+    4.991621206622084
+   ],
+   "all: selector + elect - best single (packets)": [
+    -4.125,
+    5.000844158600737
+   ],
+   "all: selector + elect - selector": [
+    -0.04166666666666717,
+    0.1863516209999405
+   ],
+   "all: selector + no repeat - best single (packets)": [
+    -4.083333333333332,
+    4.991621206622084
+   ],
+   "all: selector + no repeat - selector": [
+    0.0,
+    0.0
+   ],
+   "all: selector + elect + no repeat - best single (packets)": [
+    -4.125,
+    5.000844158600737
+   ],
+   "all: selector + elect + no repeat - selector": [
+    -0.04166666666666717,
+    0.1863516209999405
+   ],
+   "last: selector - best single (packets)": [
+    -2.083333333333333,
+    6.687891184690723
+   ],
+   "last: selector + elect - best single (packets)": [
+    -2.361111111111111,
+    6.708887180596168
+   ],
+   "last: selector + elect - selector": [
+    -0.2777777777777777,
+    0.5479808440093817
+   ],
+   "last: selector + no repeat - best single (packets)": [
+    -2.083333333333333,
+    6.687891184690723
+   ],
+   "last: selector + no repeat - selector": [
+    0.0,
+    0.0
+   ],
+   "last: selector + elect + no repeat - best single (packets)": [
+    -2.361111111111111,
+    6.708887180596168
+   ],
+   "last: selector + elect + no repeat - selector": [
+    -0.2777777777777777,
+    0.5479808440093817
+   ]
+  },
+  "selectors": {
+   "selector": {
+    "shares": {
+     "order": 0.35625,
+     "refute": 0.3954166666666667,
+     "nodes": 0.22583333333333333,
+     "bandit": 0.0225
+    },
+    "elected_series": 0,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 0,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": null
+   },
+   "selector + elect": {
+    "shares": {
+     "order": 0.355,
+     "refute": 0.39875,
+     "nodes": 0.22416666666666665,
+     "bandit": 0.022083333333333333
+    },
+    "elected_series": 19,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 8,
+     "refute": 8,
+     "nodes": 3,
+     "bandit": 0
+    },
+    "elect_attempt_median": 55.0
+   },
+   "selector + no repeat": {
+    "shares": {
+     "order": 0.35625,
+     "refute": 0.3954166666666667,
+     "nodes": 0.22583333333333333,
+     "bandit": 0.0225
+    },
+    "elected_series": 0,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 0,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": null
+   },
+   "selector + elect + no repeat": {
+    "shares": {
+     "order": 0.355,
+     "refute": 0.39875,
+     "nodes": 0.22416666666666665,
+     "bandit": 0.022083333333333333
+    },
+    "elected_series": 19,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 8,
+     "refute": 8,
+     "nodes": 3,
+     "bandit": 0
+    },
+    "elect_attempt_median": 55.0
+   }
+  }
+ },
+ {
+  "cell": "third world (conditions)",
+  "methods": {
+   "packets": {
+    "all": [
+     58.75,
+     11.033529105450954
+    ],
+    "last": [
+     72.36111111111111,
+     11.795957515830487
+    ],
+    "act_ms": 9.308099979534745,
+    "learn_ms_step": 10.987250017933547,
+    "noop_avoided_mean": 0.0
+   },
+   "packets + no repeat": {
+    "all": [
+     58.75,
+     11.033529105450954
+    ],
+    "last": [
+     72.36111111111111,
+     11.795957515830487
+    ],
+    "act_ms": 9.307700034696609,
+    "learn_ms_step": 11.086000013165176,
+    "noop_avoided_mean": 0.0
+   },
+   "refutation": {
+    "all": [
+     38.916666666666664,
+     13.262503436861397
+    ],
+    "last": [
+     48.333333333333336,
+     14.88542723009111
+    ],
+    "act_ms": 9.237000020220876,
+    "learn_ms_step": 23.017900064587593,
+    "noop_avoided_mean": 0.0
+   },
+   "refutation + no repeat": {
+    "all": [
+     38.916666666666664,
+     13.262503436861397
+    ],
+    "last": [
+     48.333333333333336,
+     14.88542723009111
+    ],
+    "act_ms": 9.188299998641014,
+    "learn_ms_step": 23.274899926036596,
+    "noop_avoided_mean": 0.0
+   },
+   "conjecture-ucb": {
+    "all": [
+     8.916666666666668,
+     6.990407298179731
+    ],
+    "last": [
+     9.861111111111114,
+     6.846151423131763
+    ],
+    "act_ms": 0.23210002109408379,
+    "learn_ms_step": 12.469400011468679,
+    "noop_avoided_mean": 0.0
+   },
+   "conjecture-ucb + no repeat": {
+    "all": [
+     8.916666666666668,
+     6.990407298179731
+    ],
+    "last": [
+     9.861111111111114,
+     6.846151423131763
+    ],
+    "act_ms": 0.22639997769147158,
+    "learn_ms_step": 12.602800037711859,
+    "noop_avoided_mean": 0.0
+   },
+   "nodes-v2": {
+    "all": [
+     55.291666666666664,
+     10.351798403517428
+    ],
+    "last": [
+     67.63888888888889,
+     11.018734383195168
+    ],
+    "act_ms": 9.950999985449016,
+    "learn_ms_step": 24.085400043986738,
+    "noop_avoided_mean": 0.0
+   },
+   "nodes, no repeat only": {
+    "all": [
+     55.50000000000001,
+     10.582340627655217
+    ],
+    "last": [
+     67.63888888888889,
+     11.972225887591282
+    ],
+    "act_ms": 9.580899961292744,
+    "learn_ms_step": 24.000000092200935,
+    "noop_avoided_mean": 0.0
+   },
+   "selector": {
+    "all": [
+     47.95833333333334,
+     13.867314062161107
+    ],
+    "last": [
+     56.388888888888886,
+     16.220267017203355
+    ],
+    "act_ms": 9.170300094410777,
+    "learn_ms_step": 36.42779996152967,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + elect": {
+    "all": [
+     48.125,
+     13.88963418655695
+    ],
+    "last": [
+     56.80555555555556,
+     16.297448400983388
+    ],
+    "act_ms": 9.164399933069944,
+    "learn_ms_step": 36.0920499661006,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + no repeat": {
+    "all": [
+     47.95833333333334,
+     13.867314062161107
+    ],
+    "last": [
+     56.388888888888886,
+     16.220267017203355
+    ],
+    "act_ms": 9.178200038149953,
+    "learn_ms_step": 36.14219999872148,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + elect + no repeat": {
+    "all": [
+     48.125,
+     13.88963418655695
+    ],
+    "last": [
+     56.80555555555556,
+     16.297448400983388
+    ],
+    "act_ms": 9.083900018595159,
+    "learn_ms_step": 35.41225002845749,
+    "noop_avoided_mean": 0.0
+   }
+  },
+  "differences": {
+   "all: selector - best single (packets)": [
+    -10.791666666666666,
+    8.972175892725243
+   ],
+   "all: selector + elect - best single (packets)": [
+    -10.625,
+    8.988713249487404
+   ],
+   "all: selector + elect - selector": [
+    0.1666666666666668,
+    0.19221217547102898
+   ],
+   "all: selector + no repeat - best single (packets)": [
+    -10.791666666666666,
+    8.972175892725243
+   ],
+   "all: selector + no repeat - selector": [
+    0.0,
+    0.0
+   ],
+   "all: selector + elect + no repeat - best single (packets)": [
+    -10.625,
+    8.988713249487404
+   ],
+   "all: selector + elect + no repeat - selector": [
+    0.1666666666666668,
+    0.19221217547102898
+   ],
+   "last: selector - best single (packets)": [
+    -15.972222222222223,
+    11.787171829928665
+   ],
+   "last: selector + elect - best single (packets)": [
+    -15.555555555555555,
+    11.861924405339709
+   ],
+   "last: selector + elect - selector": [
+    0.4166666666666675,
+    0.598785804459253
+   ],
+   "last: selector + no repeat - best single (packets)": [
+    -15.972222222222223,
+    11.787171829928665
+   ],
+   "last: selector + no repeat - selector": [
+    0.0,
+    0.0
+   ],
+   "last: selector + elect + no repeat - best single (packets)": [
+    -15.555555555555555,
+    11.861924405339709
+   ],
+   "last: selector + elect + no repeat - selector": [
+    0.4166666666666675,
+    0.598785804459253
+   ]
+  },
+  "selectors": {
+   "selector": {
+    "shares": {
+     "order": 0.4083333333333333,
+     "refute": 0.33,
+     "nodes": 0.21041666666666667,
+     "bandit": 0.05125
+    },
+    "elected_series": 0,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 0,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": null
+   },
+   "selector + elect": {
+    "shares": {
+     "order": 0.41,
+     "refute": 0.33,
+     "nodes": 0.20916666666666667,
+     "bandit": 0.050833333333333335
+    },
+    "elected_series": 13,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 7,
+     "refute": 4,
+     "nodes": 2,
+     "bandit": 0
+    },
+    "elect_attempt_median": 63.0
+   },
+   "selector + no repeat": {
+    "shares": {
+     "order": 0.4083333333333333,
+     "refute": 0.33,
+     "nodes": 0.21041666666666667,
+     "bandit": 0.05125
+    },
+    "elected_series": 0,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 0,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": null
+   },
+   "selector + elect + no repeat": {
+    "shares": {
+     "order": 0.41,
+     "refute": 0.33,
+     "nodes": 0.20916666666666667,
+     "bandit": 0.050833333333333335
+    },
+    "elected_series": 13,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 7,
+     "refute": 4,
+     "nodes": 2,
+     "bandit": 0
+    },
+    "elect_attempt_median": 63.0
+   }
+  }
+ },
+ {
+  "cell": "PAI-Society leva_doppia, goal prize",
+  "methods": {
+   "packets": {
+    "all": [
+     99.79166666666669,
+     0.23085649327257382
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.508900080807507,
+    "learn_ms_step": 4.890949989203364,
+    "noop_avoided_mean": 0.0
+   },
+   "packets + no repeat": {
+    "all": [
+     100.0,
+     0.0
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.428249932359904,
+    "learn_ms_step": 4.959350044373423,
+    "noop_avoided_mean": 8.166666666666666
+   },
+   "refutation": {
+    "all": [
+     99.79166666666669,
+     0.23085649327257382
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.5567999798804522,
+    "learn_ms_step": 10.023550014011562,
+    "noop_avoided_mean": 0.0
+   },
+   "refutation + no repeat": {
+    "all": [
+     100.0,
+     0.0
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.4161999570205808,
+    "learn_ms_step": 9.97495005140081,
+    "noop_avoided_mean": 8.166666666666666
+   },
+   "conjecture-ucb": {
+    "all": [
+     90.375,
+     3.906979863758702
+    ],
+    "last": [
+     86.94444444444444,
+     6.87280586620465
+    ],
+    "act_ms": 0.1404000213369727,
+    "learn_ms_step": 5.1006999565288424,
+    "noop_avoided_mean": 0.0
+   },
+   "conjecture-ucb + no repeat": {
+    "all": [
+     99.58333333333333,
+     0.257602137240963
+    ],
+    "last": [
+     99.44444444444444,
+     0.4982593108577885
+    ],
+    "act_ms": 0.1428999239578843,
+    "learn_ms_step": 5.072649975772947,
+    "noop_avoided_mean": 234.04166666666666
+   },
+   "nodes-v2": {
+    "all": [
+     100.0,
+     0.0
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.3734999811276793,
+    "learn_ms_step": 9.970100014470518,
+    "noop_avoided_mean": 0.0
+   },
+   "nodes, no repeat only": {
+    "all": [
+     100.0,
+     0.0
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.3688000035472214,
+    "learn_ms_step": 9.78974997997284,
+    "noop_avoided_mean": 0.0
+   },
+   "selector": {
+    "all": [
+     99.75,
+     0.21284349688601265
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.4204999897629023,
+    "learn_ms_step": 15.231049968861043,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + elect": {
+    "all": [
+     99.75,
+     0.21284349688601265
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.4243500190787017,
+    "learn_ms_step": 13.604649982880801,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + no repeat": {
+    "all": [
+     99.95833333333334,
+     0.08196136242496127
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.3965999823994935,
+    "learn_ms_step": 15.029200003482401,
+    "noop_avoided_mean": 9.458333333333334
+   },
+   "selector + elect + no repeat": {
+    "all": [
+     99.95833333333334,
+     0.08196136242496127
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.3593999901786447,
+    "learn_ms_step": 5.783699976745993,
+    "noop_avoided_mean": 9.458333333333334
+   }
+  },
+  "differences": {
+   "all: selector - best single (packets + no repeat)": [
+    -0.2500000000000002,
+    0.21284349688601426
+   ],
+   "all: selector + elect - best single (packets + no repeat)": [
+    -0.2500000000000002,
+    0.21284349688601426
+   ],
+   "all: selector + elect - selector": [
+    0.0,
+    0.0
+   ],
+   "all: selector + no repeat - best single (packets + no repeat)": [
+    -0.0416666666666667,
+    0.08196136242495952
+   ],
+   "all: selector + no repeat - selector": [
+    0.2083333333333335,
+    0.1649633324156211
+   ],
+   "all: selector + elect + no repeat - best single (packets + no repeat)": [
+    -0.0416666666666667,
+    0.08196136242495952
+   ],
+   "all: selector + elect + no repeat - selector": [
+    0.2083333333333335,
+    0.1649633324156211
+   ],
+   "last: selector - best single (packets)": [
+    0.0,
+    0.0
+   ],
+   "last: selector + elect - best single (packets)": [
+    0.0,
+    0.0
+   ],
+   "last: selector + elect - selector": [
+    0.0,
+    0.0
+   ],
+   "last: selector + no repeat - best single (packets)": [
+    0.0,
+    0.0
+   ],
+   "last: selector + no repeat - selector": [
+    0.0,
+    0.0
+   ],
+   "last: selector + elect + no repeat - best single (packets)": [
+    0.0,
+    0.0
+   ],
+   "last: selector + elect + no repeat - selector": [
+    0.0,
+    0.0
+   ]
+  },
+  "selectors": {
+   "selector": {
+    "shares": {
+     "order": 0.8175,
+     "refute": 0.11208333333333333,
+     "nodes": 0.06791666666666667,
+     "bandit": 0.0025
+    },
+    "elected_series": 0,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 0,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": null
+   },
+   "selector + elect": {
+    "shares": {
+     "order": 0.8245833333333333,
+     "refute": 0.1075,
+     "nodes": 0.06541666666666666,
+     "bandit": 0.0025
+    },
+    "elected_series": 22,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 22,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": 43.5
+   },
+   "selector + no repeat": {
+    "shares": {
+     "order": 0.8625,
+     "refute": 0.075,
+     "nodes": 0.059166666666666666,
+     "bandit": 0.0033333333333333335
+    },
+    "elected_series": 0,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 0,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": null
+   },
+   "selector + elect + no repeat": {
+    "shares": {
+     "order": 0.8716666666666667,
+     "refute": 0.06958333333333333,
+     "nodes": 0.05541666666666667,
+     "bandit": 0.0033333333333333335
+    },
+    "elected_series": 24,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 24,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": 42.5
+   }
+  }
+ },
+ {
+  "cell": "PAI-Society masso_pesante, goal prize",
+  "methods": {
+   "packets": {
+    "all": [
+     90.66666666666666,
+     5.1682916381138195
+    ],
+    "last": [
+     92.63888888888889,
+     5.310188385511565
+    ],
+    "act_ms": 3.4495500149205327,
+    "learn_ms_step": 5.116600019391626,
+    "noop_avoided_mean": 0.0
+   },
+   "packets + no repeat": {
+    "all": [
+     98.625,
+     1.0521652402110304
+    ],
+    "last": [
+     98.88888888888889,
+     1.3317923676361214
+    ],
+    "act_ms": 2.019000006839633,
+    "learn_ms_step": 5.121299996972084,
+    "noop_avoided_mean": 96.875
+   },
+   "refutation": {
+    "all": [
+     91.33333333333333,
+     6.268554706959914
+    ],
+    "last": [
+     97.5,
+     3.098630689184379
+    ],
+    "act_ms": 3.422899986617267,
+    "learn_ms_step": 10.49280003644526,
+    "noop_avoided_mean": 0.0
+   },
+   "refutation + no repeat": {
+    "all": [
+     97.08333333333336,
+     4.0449180422248325
+    ],
+    "last": [
+     96.80555555555556,
+     5.192251050205891
+    ],
+    "act_ms": 1.9147000275552273,
+    "learn_ms_step": 10.485699982382357,
+    "noop_avoided_mean": 108.91666666666667
+   },
+   "conjecture-ucb": {
+    "all": [
+     34.75,
+     2.153909365275021
+    ],
+    "last": [
+     33.33333333333333,
+     2.6209728432146773
+    ],
+    "act_ms": 0.13880000915378332,
+    "learn_ms_step": 5.106399999931455,
+    "noop_avoided_mean": 0.0
+   },
+   "conjecture-ucb + no repeat": {
+    "all": [
+     41.0,
+     1.6776764260542598
+    ],
+    "last": [
+     39.16666666666666,
+     2.8527040690196452
+    ],
+    "act_ms": 0.13890000991523266,
+    "learn_ms_step": 5.077550013083965,
+    "noop_avoided_mean": 309.1666666666667
+   },
+   "nodes-v2": {
+    "all": [
+     97.20833333333333,
+     3.738405490229091
+    ],
+    "last": [
+     97.91666666666666,
+     3.7481635395192545
+    ],
+    "act_ms": 1.8577500013634562,
+    "learn_ms_step": 10.17045002663508,
+    "noop_avoided_mean": 0.0
+   },
+   "nodes, no repeat only": {
+    "all": [
+     96.74999999999999,
+     4.3023577010472325
+    ],
+    "last": [
+     97.5,
+     4.55084482420623
+    ],
+    "act_ms": 1.8989000236615539,
+    "learn_ms_step": 10.185199964325875,
+    "noop_avoided_mean": 0.0
+   },
+   "selector": {
+    "all": [
+     94.375,
+     2.5791147813002677
+    ],
+    "last": [
+     98.88888888888889,
+     0.8486241787273533
+    ],
+    "act_ms": 3.3503500162623823,
+    "learn_ms_step": 15.686500002630055,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + elect": {
+    "all": [
+     92.125,
+     6.81346039914206
+    ],
+    "last": [
+     95.27777777777779,
+     8.10277398773385
+    ],
+    "act_ms": 3.4269000170752406,
+    "learn_ms_step": 14.672799967229366,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + no repeat": {
+    "all": [
+     97.16666666666667,
+     1.7897812646411337
+    ],
+    "last": [
+     98.19444444444444,
+     1.9302745149154568
+    ],
+    "act_ms": 3.1450000824406743,
+    "learn_ms_step": 15.434099943377078,
+    "noop_avoided_mean": 138.20833333333334
+   },
+   "selector + elect + no repeat": {
+    "all": [
+     97.20833333333333,
+     1.6641637789993307
+    ],
+    "last": [
+     98.33333333333334,
+     1.7241571441814092
+    ],
+    "act_ms": 2.5954999728128314,
+    "learn_ms_step": 14.306699973531067,
+    "noop_avoided_mean": 138.66666666666666
+   }
+  },
+  "differences": {
+   "all: selector - best single (packets + no repeat)": [
+    -4.25,
+    2.7677363267778907
+   ],
+   "all: selector + elect - best single (packets + no repeat)": [
+    -6.5,
+    6.967640275836207
+   ],
+   "all: selector + elect - selector": [
+    -2.2499999999999996,
+    5.173814332772292
+   ],
+   "all: selector + no repeat - best single (packets + no repeat)": [
+    -1.4583333333333333,
+    2.109121722551402
+   ],
+   "all: selector + no repeat - selector": [
+    2.791666666666667,
+    2.5822961506616977
+   ],
+   "all: selector + elect + no repeat - best single (packets + no repeat)": [
+    -1.416666666666667,
+    1.9932163248649992
+   ],
+   "all: selector + elect + no repeat - selector": [
+    2.833333333333333,
+    2.540389221241364
+   ],
+   "last: selector - best single (packets + no repeat)": [
+    0.0,
+    1.7042842696336424
+   ],
+   "last: selector + elect - best single (packets + no repeat)": [
+    -3.6111111111111107,
+    8.329290681454985
+   ],
+   "last: selector + elect - selector": [
+    -3.6111111111111116,
+    7.624844404592893
+   ],
+   "last: selector + no repeat - best single (packets + no repeat)": [
+    -0.6944444444444443,
+    2.3894357860741104
+   ],
+   "last: selector + no repeat - selector": [
+    -0.6944444444444443,
+    2.0790595410964983
+   ],
+   "last: selector + elect + no repeat - best single (packets + no repeat)": [
+    -0.5555555555555554,
+    2.2196006400589963
+   ],
+   "last: selector + elect + no repeat - selector": [
+    -0.5555555555555554,
+    1.9214519119264153
+   ]
+  },
+  "selectors": {
+   "selector": {
+    "shares": {
+     "order": 0.44708333333333333,
+     "refute": 0.17666666666666667,
+     "nodes": 0.37333333333333335,
+     "bandit": 0.002916666666666667
+    },
+    "elected_series": 0,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 0,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": null
+   },
+   "selector + elect": {
+    "shares": {
+     "order": 0.47458333333333336,
+     "refute": 0.17291666666666666,
+     "nodes": 0.34958333333333336,
+     "bandit": 0.002916666666666667
+    },
+    "elected_series": 17,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 10,
+     "refute": 0,
+     "nodes": 7,
+     "bandit": 0
+    },
+    "elect_attempt_median": 53.0
+   },
+   "selector + no repeat": {
+    "shares": {
+     "order": 0.7508333333333334,
+     "refute": 0.11083333333333334,
+     "nodes": 0.135,
+     "bandit": 0.0033333333333333335
+    },
+    "elected_series": 0,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 0,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": null
+   },
+   "selector + elect + no repeat": {
+    "shares": {
+     "order": 0.75875,
+     "refute": 0.10583333333333333,
+     "nodes": 0.13208333333333333,
+     "bandit": 0.0033333333333333335
+    },
+    "elected_series": 20,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 20,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": 54.0
+   }
+  }
+ },
+ {
+  "cell": "PAI-Society masso_leva, goal prize",
+  "methods": {
+   "packets": {
+    "all": [
+     34.0,
+     6.483046094215451
+    ],
+    "last": [
+     34.02777777777777,
+     10.94792636884195
+    ],
+    "act_ms": 3.562399884685874,
+    "learn_ms_step": 5.166599992662668,
+    "noop_avoided_mean": 0.0
+   },
+   "packets + no repeat": {
+    "all": [
+     72.04166666666666,
+     8.314319178313491
+    ],
+    "last": [
+     71.25,
+     11.524363944815425
+    ],
+    "act_ms": 3.56330000795424,
+    "learn_ms_step": 5.0900999922305346,
+    "noop_avoided_mean": 453.7916666666667
+   },
+   "refutation": {
+    "all": [
+     39.208333333333336,
+     6.7411410873299635
+    ],
+    "last": [
+     44.30555555555556,
+     11.622623834339654
+    ],
+    "act_ms": 3.531700000166893,
+    "learn_ms_step": 10.5961998924613,
+    "noop_avoided_mean": 0.0
+   },
+   "refutation + no repeat": {
+    "all": [
+     65.66666666666666,
+     8.340645047304287
+    ],
+    "last": [
+     67.63888888888889,
+     11.122190498475334
+    ],
+    "act_ms": 3.513550036586821,
+    "learn_ms_step": 10.356300044804811,
+    "noop_avoided_mean": 504.75
+   },
+   "conjecture-ucb": {
+    "all": [
+     23.541666666666668,
+     2.1514117449000203
+    ],
+    "last": [
+     23.888888888888893,
+     3.3721174675977372
+    ],
+    "act_ms": 0.13780000153928995,
+    "learn_ms_step": 5.044349993113428,
+    "noop_avoided_mean": 0.0
+   },
+   "conjecture-ucb + no repeat": {
+    "all": [
+     26.25,
+     1.8728469842432107
+    ],
+    "last": [
+     29.02777777777778,
+     3.525057031951512
+    ],
+    "act_ms": 0.143399927765131,
+    "learn_ms_step": 5.0558000220917165,
+    "noop_avoided_mean": 566.4583333333334
+   },
+   "nodes-v2": {
+    "all": [
+     80.12499999999999,
+     6.539685873114275
+    ],
+    "last": [
+     85.83333333333334,
+     10.577101998420565
+    ],
+    "act_ms": 3.7320000119507313,
+    "learn_ms_step": 10.369899915531278,
+    "noop_avoided_mean": 0.0
+   },
+   "nodes, no repeat only": {
+    "all": [
+     71.125,
+     8.65068237451271
+    ],
+    "last": [
+     71.94444444444444,
+     14.349849603293855
+    ],
+    "act_ms": 3.7107999669387937,
+    "learn_ms_step": 10.390100069344044,
+    "noop_avoided_mean": 0.0
+   },
+   "selector": {
+    "all": [
+     57.62499999999999,
+     7.990627861724382
+    ],
+    "last": [
+     70.0,
+     11.484091141196732
+    ],
+    "act_ms": 3.5854000016115606,
+    "learn_ms_step": 16.03615004569292,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + elect": {
+    "all": [
+     57.12499999999999,
+     8.131473397707301
+    ],
+    "last": [
+     67.77777777777777,
+     11.353765486456492
+    ],
+    "act_ms": 3.600600059144199,
+    "learn_ms_step": 15.579449944198132,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + no repeat": {
+    "all": [
+     76.33333333333333,
+     5.9360984777168895
+    ],
+    "last": [
+     86.80555555555554,
+     8.266407447387703
+    ],
+    "act_ms": 3.524300060234964,
+    "learn_ms_step": 15.745599986985326,
+    "noop_avoided_mean": 289.875
+   },
+   "selector + elect + no repeat": {
+    "all": [
+     74.62500000000001,
+     6.060825814079391
+    ],
+    "last": [
+     81.80555555555556,
+     9.864239953544882
+    ],
+    "act_ms": 3.5191000206395984,
+    "learn_ms_step": 15.220899949781597,
+    "noop_avoided_mean": 294.9583333333333
+   }
+  },
+  "differences": {
+   "all: selector - best single (nodes-v2)": [
+    -22.5,
+    8.321177243769192
+   ],
+   "all: selector + elect - best single (nodes-v2)": [
+    -23.0,
+    8.109871214212411
+   ],
+   "all: selector + elect - selector": [
+    -0.5,
+    2.7121872630775328
+   ],
+   "all: selector + no repeat - best single (nodes-v2)": [
+    -3.791666666666664,
+    8.120997612258975
+   ],
+   "all: selector + no repeat - selector": [
+    18.708333333333336,
+    11.467988934008359
+   ],
+   "all: selector + elect + no repeat - best single (nodes-v2)": [
+    -5.499999999999997,
+    7.853740281281013
+   ],
+   "all: selector + elect + no repeat - selector": [
+    17.000000000000004,
+    11.481334978043197
+   ],
+   "last: selector - best single (nodes-v2)": [
+    -15.833333333333332,
+    14.166367038634235
+   ],
+   "last: selector + elect - best single (nodes-v2)": [
+    -18.055555555555554,
+    13.361307010684161
+   ],
+   "last: selector + elect - selector": [
+    -2.2222222222222223,
+    4.881605606524006
+   ],
+   "last: selector + no repeat - best single (nodes-v2)": [
+    0.9722222222222215,
+    14.613304698428243
+   ],
+   "last: selector + no repeat - selector": [
+    16.805555555555554,
+    15.430254522516135
+   ],
+   "last: selector + elect + no repeat - best single (nodes-v2)": [
+    -4.027777777777779,
+    16.508126050209995
+   ],
+   "last: selector + elect + no repeat - selector": [
+    11.805555555555557,
+    16.19033560401038
+   ]
+  },
+  "selectors": {
+   "selector": {
+    "shares": {
+     "order": 0.21416666666666667,
+     "refute": 0.12333333333333334,
+     "nodes": 0.6466666666666666,
+     "bandit": 0.015833333333333335
+    },
+    "elected_series": 0,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 0,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": null
+   },
+   "selector + elect": {
+    "shares": {
+     "order": 0.20791666666666667,
+     "refute": 0.12041666666666667,
+     "nodes": 0.6558333333333334,
+     "bandit": 0.015833333333333335
+    },
+    "elected_series": 16,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 0,
+     "refute": 0,
+     "nodes": 16,
+     "bandit": 0
+    },
+    "elect_attempt_median": 63.0
+   },
+   "selector + no repeat": {
+    "shares": {
+     "order": 0.34291666666666665,
+     "refute": 0.275,
+     "nodes": 0.37,
+     "bandit": 0.012083333333333333
+    },
+    "elected_series": 0,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 0,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": null
+   },
+   "selector + elect + no repeat": {
+    "shares": {
+     "order": 0.3475,
+     "refute": 0.27375,
+     "nodes": 0.36666666666666664,
+     "bandit": 0.012083333333333333
+    },
+    "elected_series": 16,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 7,
+     "refute": 3,
+     "nodes": 6,
+     "bandit": 0
+    },
+    "elect_attempt_median": 55.0
+   }
+  }
+ },
+ {
+  "cell": "PAI-Society leva_doppia, goal shaped",
+  "methods": {
+   "packets": {
+    "all": [
+     99.91666666666667,
+     0.11250848733416663
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.9317500409670174,
+    "learn_ms_step": 4.855699953623116,
+    "noop_avoided_mean": 0.0
+   },
+   "packets + no repeat": {
+    "all": [
+     99.95833333333334,
+     0.08225177039212715
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.870649983175099,
+    "learn_ms_step": 4.983799997717142,
+    "noop_avoided_mean": 7.166666666666667
+   },
+   "refutation": {
+    "all": [
+     99.91666666666667,
+     0.11250848733416663
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.922299969010055,
+    "learn_ms_step": 10.080700041726232,
+    "noop_avoided_mean": 0.0
+   },
+   "refutation + no repeat": {
+    "all": [
+     99.95833333333334,
+     0.08225177039212715
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.8527000211179256,
+    "learn_ms_step": 10.154449963010848,
+    "noop_avoided_mean": 7.166666666666667
+   },
+   "conjecture-ucb": {
+    "all": [
+     71.16666666666667,
+     3.2504545705071095
+    ],
+    "last": [
+     73.47222222222221,
+     5.722240425655377
+    ],
+    "act_ms": 0.14160003047436476,
+    "learn_ms_step": 5.0626000156626105,
+    "noop_avoided_mean": 0.0
+   },
+   "conjecture-ucb + no repeat": {
+    "all": [
+     99.04166666666669,
+     0.3418864105347477
+    ],
+    "last": [
+     99.30555555555557,
+     0.5429204462149194
+    ],
+    "act_ms": 0.15869998605921865,
+    "learn_ms_step": 5.061500007286668,
+    "noop_avoided_mean": 378.7916666666667
+   },
+   "nodes-v2": {
+    "all": [
+     99.91666666666667,
+     0.11269271880440124
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.9346000626683235,
+    "learn_ms_step": 9.965399978682399,
+    "noop_avoided_mean": 0.0
+   },
+   "nodes, no repeat only": {
+    "all": [
+     99.91666666666667,
+     0.11269271880440124
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.9313999800942838,
+    "learn_ms_step": 9.812299977056682,
+    "noop_avoided_mean": 0.0
+   },
+   "selector": {
+    "all": [
+     99.87499999999999,
+     0.1345396584835118
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.8700000364333391,
+    "learn_ms_step": 15.422599972225726,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + elect": {
+    "all": [
+     99.87499999999999,
+     0.1345396584835118
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.8803999992087483,
+    "learn_ms_step": 13.75659997574985,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + no repeat": {
+    "all": [
+     99.87499999999999,
+     0.18061238421916795
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.8630000413395464,
+    "learn_ms_step": 15.201450034510344,
+    "noop_avoided_mean": 8.375
+   },
+   "selector + elect + no repeat": {
+    "all": [
+     99.87499999999999,
+     0.18061238421916795
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.8643999937921762,
+    "learn_ms_step": 6.425200030207634,
+    "noop_avoided_mean": 8.416666666666666
+   }
+  },
+  "differences": {
+   "all: selector - best single (packets + no repeat)": [
+    -0.0833333333333334,
+    0.1637676835235411
+   ],
+   "all: selector + elect - best single (packets + no repeat)": [
+    -0.0833333333333334,
+    0.1637676835235411
+   ],
+   "all: selector + elect - selector": [
+    0.0,
+    0.0
+   ],
+   "all: selector + no repeat - best single (packets + no repeat)": [
+    -0.0833333333333334,
+    0.11333749800865173
+   ],
+   "all: selector + no repeat - selector": [
+    0.0,
+    0.20674624538946038
+   ],
+   "all: selector + elect + no repeat - best single (packets + no repeat)": [
+    -0.0833333333333334,
+    0.11333749800865173
+   ],
+   "all: selector + elect + no repeat - selector": [
+    0.0,
+    0.20674624538946038
+   ],
+   "last: selector - best single (packets)": [
+    0.0,
+    0.0
+   ],
+   "last: selector + elect - best single (packets)": [
+    0.0,
+    0.0
+   ],
+   "last: selector + elect - selector": [
+    0.0,
+    0.0
+   ],
+   "last: selector + no repeat - best single (packets)": [
+    0.0,
+    0.0
+   ],
+   "last: selector + no repeat - selector": [
+    0.0,
+    0.0
+   ],
+   "last: selector + elect + no repeat - best single (packets)": [
+    0.0,
+    0.0
+   ],
+   "last: selector + elect + no repeat - selector": [
+    0.0,
+    0.0
+   ]
+  },
+  "selectors": {
+   "selector": {
+    "shares": {
+     "order": 0.8308333333333333,
+     "refute": 0.10166666666666667,
+     "nodes": 0.06333333333333334,
+     "bandit": 0.004166666666666667
+    },
+    "elected_series": 0,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 0,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": null
+   },
+   "selector + elect": {
+    "shares": {
+     "order": 0.83875,
+     "refute": 0.09791666666666667,
+     "nodes": 0.059166666666666666,
+     "bandit": 0.004166666666666667
+    },
+    "elected_series": 23,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 23,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": 39.0
+   },
+   "selector + no repeat": {
+    "shares": {
+     "order": 0.85625,
+     "refute": 0.08333333333333333,
+     "nodes": 0.055,
+     "bandit": 0.005416666666666667
+    },
+    "elected_series": 0,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 0,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": null
+   },
+   "selector + elect + no repeat": {
+    "shares": {
+     "order": 0.8641666666666666,
+     "refute": 0.07875,
+     "nodes": 0.051666666666666666,
+     "bandit": 0.005416666666666667
+    },
+    "elected_series": 24,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 24,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": 39.0
+   }
+  }
+ },
+ {
+  "cell": "PAI-Society masso_pesante, goal shaped",
+  "methods": {
+   "packets": {
+    "all": [
+     99.83333333333334,
+     0.15082869324123796
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 2.0942999981343746,
+    "learn_ms_step": 5.041300086304545,
+    "noop_avoided_mean": 0.0
+   },
+   "packets + no repeat": {
+    "all": [
+     100.0,
+     0.0
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 2.0545999286696315,
+    "learn_ms_step": 5.014199996367097,
+    "noop_avoided_mean": 0.5416666666666666
+   },
+   "refutation": {
+    "all": [
+     99.83333333333334,
+     0.15082869324123796
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 2.1636999445036054,
+    "learn_ms_step": 10.320300003513694,
+    "noop_avoided_mean": 0.0
+   },
+   "refutation + no repeat": {
+    "all": [
+     100.0,
+     0.0
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 2.045599976554513,
+    "learn_ms_step": 10.296299937181175,
+    "noop_avoided_mean": 0.5416666666666666
+   },
+   "conjecture-ucb": {
+    "all": [
+     85.16666666666666,
+     3.042417822488756
+    ],
+    "last": [
+     88.47222222222223,
+     2.950165006861198
+    ],
+    "act_ms": 0.1425000373274088,
+    "learn_ms_step": 5.1998000126332045,
+    "noop_avoided_mean": 0.0
+   },
+   "conjecture-ucb + no repeat": {
+    "all": [
+     92.33333333333333,
+     0.7699706884752893
+    ],
+    "last": [
+     92.91666666666666,
+     1.7170524950721016
+    ],
+    "act_ms": 0.14960009139031172,
+    "learn_ms_step": 5.183500004932284,
+    "noop_avoided_mean": 384.2083333333333
+   },
+   "nodes-v2": {
+    "all": [
+     100.0,
+     0.0
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 2.0109000615775585,
+    "learn_ms_step": 9.933699970133603,
+    "noop_avoided_mean": 0.0
+   },
+   "nodes, no repeat only": {
+    "all": [
+     100.0,
+     0.0
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 2.007800037972629,
+    "learn_ms_step": 9.840199956670403,
+    "noop_avoided_mean": 0.0
+   },
+   "selector": {
+    "all": [
+     99.70833333333333,
+     0.21487411931821288
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.9581500091589987,
+    "learn_ms_step": 15.01599996117875,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + elect": {
+    "all": [
+     99.70833333333333,
+     0.21487411931821288
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.9363999599590898,
+    "learn_ms_step": 13.825199974235147,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + no repeat": {
+    "all": [
+     99.91666666666667,
+     0.11304632009097519
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.9475000444799662,
+    "learn_ms_step": 15.087200095877051,
+    "noop_avoided_mean": 0.5
+   },
+   "selector + elect + no repeat": {
+    "all": [
+     99.91666666666667,
+     0.11304632009097519
+    ],
+    "last": [
+     100.0,
+     0.0
+    ],
+    "act_ms": 1.9808499491773546,
+    "learn_ms_step": 5.566700012423098,
+    "noop_avoided_mean": 0.5
+   }
+  },
+  "differences": {
+   "all: selector - best single (packets + no repeat)": [
+    -0.29166666666666696,
+    0.2148741193182135
+   ],
+   "all: selector + elect - best single (packets + no repeat)": [
+    -0.29166666666666696,
+    0.2148741193182135
+   ],
+   "all: selector + elect - selector": [
+    0.0,
+    0.0
+   ],
+   "all: selector + no repeat - best single (packets + no repeat)": [
+    -0.0833333333333334,
+    0.1130463200909748
+   ],
+   "all: selector + no repeat - selector": [
+    0.2083333333333335,
+    0.19845731419011903
+   ],
+   "all: selector + elect + no repeat - best single (packets + no repeat)": [
+    -0.0833333333333334,
+    0.1130463200909748
+   ],
+   "all: selector + elect + no repeat - selector": [
+    0.2083333333333335,
+    0.19845731419011903
+   ],
+   "last: selector - best single (packets)": [
+    0.0,
+    0.0
+   ],
+   "last: selector + elect - best single (packets)": [
+    0.0,
+    0.0
+   ],
+   "last: selector + elect - selector": [
+    0.0,
+    0.0
+   ],
+   "last: selector + no repeat - best single (packets)": [
+    0.0,
+    0.0
+   ],
+   "last: selector + no repeat - selector": [
+    0.0,
+    0.0
+   ],
+   "last: selector + elect + no repeat - best single (packets)": [
+    0.0,
+    0.0
+   ],
+   "last: selector + elect + no repeat - selector": [
+    0.0,
+    0.0
+   ]
+  },
+  "selectors": {
+   "selector": {
+    "shares": {
+     "order": 0.7866666666666666,
+     "refute": 0.11875,
+     "nodes": 0.0925,
+     "bandit": 0.0020833333333333333
+    },
+    "elected_series": 0,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 0,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": null
+   },
+   "selector + elect": {
+    "shares": {
+     "order": 0.7925,
+     "refute": 0.115,
+     "nodes": 0.09041666666666667,
+     "bandit": 0.0020833333333333333
+    },
+    "elected_series": 21,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 21,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": 46.0
+   },
+   "selector + no repeat": {
+    "shares": {
+     "order": 0.8283333333333334,
+     "refute": 0.09916666666666667,
+     "nodes": 0.07041666666666667,
+     "bandit": 0.0020833333333333333
+    },
+    "elected_series": 0,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 0,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": null
+   },
+   "selector + elect + no repeat": {
+    "shares": {
+     "order": 0.835,
+     "refute": 0.095,
+     "nodes": 0.06791666666666667,
+     "bandit": 0.0020833333333333333
+    },
+    "elected_series": 22,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 22,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": 39.5
+   }
+  }
+ },
+ {
+  "cell": "PAI-Society masso_leva, goal shaped",
+  "methods": {
+   "packets": {
+    "all": [
+     40.291666666666664,
+     6.925883463720581
+    ],
+    "last": [
+     40.416666666666664,
+     11.519278485762975
+    ],
+    "act_ms": 3.643199917860329,
+    "learn_ms_step": 5.1500999834388494,
+    "noop_avoided_mean": 0.0
+   },
+   "packets + no repeat": {
+    "all": [
+     78.62499999999999,
+     6.95433478476634
+    ],
+    "last": [
+     79.58333333333333,
+     8.710356910632857
+    ],
+    "act_ms": 3.6410499596968293,
+    "learn_ms_step": 5.01980003900826,
+    "noop_avoided_mean": 426.7083333333333
+   },
+   "refutation": {
+    "all": [
+     50.45833333333333,
+     8.439098194086089
+    ],
+    "last": [
+     51.66666666666666,
+     11.047854349388782
+    ],
+    "act_ms": 3.5937000066041946,
+    "learn_ms_step": 10.571499937213957,
+    "noop_avoided_mean": 0.0
+   },
+   "refutation + no repeat": {
+    "all": [
+     82.91666666666666,
+     4.463372238859485
+    ],
+    "last": [
+     87.08333333333334,
+     5.814879116181391
+    ],
+    "act_ms": 3.576699993573129,
+    "learn_ms_step": 10.347100032959133,
+    "noop_avoided_mean": 434.5
+   },
+   "conjecture-ucb": {
+    "all": [
+     20.291666666666668,
+     1.6508509584916433
+    ],
+    "last": [
+     20.138888888888886,
+     3.108733645624328
+    ],
+    "act_ms": 0.14089990872889757,
+    "learn_ms_step": 5.113599938340485,
+    "noop_avoided_mean": 0.0
+   },
+   "conjecture-ucb + no repeat": {
+    "all": [
+     26.75,
+     1.5408328826391993
+    ],
+    "last": [
+     28.749999999999996,
+     3.0543052800324757
+    ],
+    "act_ms": 0.14779996126890182,
+    "learn_ms_step": 5.032900022342801,
+    "noop_avoided_mean": 583.0833333333334
+   },
+   "nodes-v2": {
+    "all": [
+     81.70833333333333,
+     6.6374392348848055
+    ],
+    "last": [
+     78.61111111111111,
+     11.775097945092108
+    ],
+    "act_ms": 3.827200038358569,
+    "learn_ms_step": 10.54965000366792,
+    "noop_avoided_mean": 0.0
+   },
+   "nodes, no repeat only": {
+    "all": [
+     86.25,
+     4.046165117650069
+    ],
+    "last": [
+     89.16666666666666,
+     5.790015470391816
+    ],
+    "act_ms": 3.792300005443394,
+    "learn_ms_step": 10.59640001039952,
+    "noop_avoided_mean": 0.0
+   },
+   "selector": {
+    "all": [
+     60.50000000000001,
+     5.789938720650581
+    ],
+    "last": [
+     78.75,
+     7.686804559279606
+    ],
+    "act_ms": 3.718299907632172,
+    "learn_ms_step": 16.16720005404204,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + elect": {
+    "all": [
+     60.66666666666667,
+     5.840478229087447
+    ],
+    "last": [
+     78.19444444444444,
+     7.804853021715812
+    ],
+    "act_ms": 3.73145000776276,
+    "learn_ms_step": 15.75100002810359,
+    "noop_avoided_mean": 0.0
+   },
+   "selector + no repeat": {
+    "all": [
+     80.45833333333333,
+     6.347304679366536
+    ],
+    "last": [
+     84.86111111111111,
+     6.771832903069232
+    ],
+    "act_ms": 3.607999999076128,
+    "learn_ms_step": 16.04310004040599,
+    "noop_avoided_mean": 275.5
+   },
+   "selector + elect + no repeat": {
+    "all": [
+     80.83333333333333,
+     6.231423871417975
+    ],
+    "last": [
+     85.97222222222221,
+     6.206543235584941
+    ],
+    "act_ms": 3.5790500114671886,
+    "learn_ms_step": 15.414849971421063,
+    "noop_avoided_mean": 269.2916666666667
+   }
+  },
+  "differences": {
+   "all: selector - best single (nodes, no repeat only)": [
+    -25.75,
+    7.384615714413716
+   ],
+   "all: selector + elect - best single (nodes, no repeat only)": [
+    -25.583333333333336,
+    7.52722537551073
+   ],
+   "all: selector + elect - selector": [
+    0.1666666666666659,
+    0.7571858717940032
+   ],
+   "all: selector + no repeat - best single (nodes, no repeat only)": [
+    -5.791666666666667,
+    7.7674749717695235
+   ],
+   "all: selector + no repeat - selector": [
+    19.958333333333332,
+    9.507090960958065
+   ],
+   "all: selector + elect + no repeat - best single (nodes, no repeat only)": [
+    -5.416666666666668,
+    7.677981958911569
+   ],
+   "all: selector + elect + no repeat - selector": [
+    20.333333333333332,
+    9.358177499073559
+   ],
+   "last: selector - best single (nodes, no repeat only)": [
+    -10.416666666666668,
+    8.688685330806829
+   ],
+   "last: selector + elect - best single (nodes, no repeat only)": [
+    -10.972222222222223,
+    9.271662984100573
+   ],
+   "last: selector + elect - selector": [
+    -0.5555555555555559,
+    2.4655047782813955
+   ],
+   "last: selector + no repeat - best single (nodes, no repeat only)": [
+    -4.3055555555555545,
+    8.535891699269559
+   ],
+   "last: selector + no repeat - selector": [
+    6.111111111111112,
+    11.460317668035048
+   ],
+   "last: selector + elect + no repeat - best single (nodes, no repeat only)": [
+    -3.1944444444444433,
+    8.122169230285788
+   ],
+   "last: selector + elect + no repeat - selector": [
+    7.222222222222223,
+    10.818536475059433
+   ]
+  },
+  "selectors": {
+   "selector": {
+    "shares": {
+     "order": 0.21583333333333332,
+     "refute": 0.14666666666666667,
+     "nodes": 0.62125,
+     "bandit": 0.01625
+    },
+    "elected_series": 0,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 0,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": null
+   },
+   "selector + elect": {
+    "shares": {
+     "order": 0.21208333333333335,
+     "refute": 0.14416666666666667,
+     "nodes": 0.6275,
+     "bandit": 0.01625
+    },
+    "elected_series": 17,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 1,
+     "refute": 1,
+     "nodes": 15,
+     "bandit": 0
+    },
+    "elect_attempt_median": 60.0
+   },
+   "selector + no repeat": {
+    "shares": {
+     "order": 0.38416666666666666,
+     "refute": 0.2225,
+     "nodes": 0.36791666666666667,
+     "bandit": 0.025416666666666667
+    },
+    "elected_series": 0,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 0,
+     "refute": 0,
+     "nodes": 0,
+     "bandit": 0
+    },
+    "elect_attempt_median": null
+   },
+   "selector + elect + no repeat": {
+    "shares": {
+     "order": 0.38375,
+     "refute": 0.215,
+     "nodes": 0.37583333333333335,
+     "bandit": 0.025416666666666667
+    },
+    "elected_series": 12,
+    "n_series": 24,
+    "elected_arms": {
+     "order": 5,
+     "refute": 1,
+     "nodes": 6,
+     "bandit": 0
+    },
+    "elect_attempt_median": 46.0
+   }
+  }
+ }
+]

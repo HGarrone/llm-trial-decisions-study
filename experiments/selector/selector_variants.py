@@ -20,4 +20,13 @@ VARIANTS = {
     "nodes-all-noop": dict(arms=("order", "nodes"), mode="nodes", node_extra={"guess_index": "all", "avoid_noop": True}),
     "nodes-all-pk-noop": dict(arms=("order", "nodes"), mode="nodes",
                               node_extra={"guess_index": "all", "from_packets": True, "avoid_noop": True}),
+    # selector fixes (2026-12-23): elect the winner (A), no repeat of an action that changed nothing for every arm (C)
+    "sel4v2e": dict(arms=ALL, elect=True, node_extra={"guess_index": "all", "from_packets": True, "avoid_noop": True}),
+    "sel4v2n": dict(arms=ALL, avoid_noop=True,
+                    node_extra={"guess_index": "all", "from_packets": True, "avoid_noop": True}),
+    "sel4v2en": dict(arms=ALL, elect=True, avoid_noop=True,
+                     node_extra={"guess_index": "all", "from_packets": True, "avoid_noop": True}),
+    "lock-order-n": dict(arms=("order",), mode="order", avoid_noop=True),       # packets + no repeat
+    "lock-refute-n": dict(arms=("order", "refute"), mode="refute", avoid_noop=True),
+    "lock-bandit-n": dict(arms=("order", "bandit"), mode="bandit", avoid_noop=True),
 }

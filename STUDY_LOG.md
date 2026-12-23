@@ -56,7 +56,21 @@ paper (`paper/main.pdf`) and, step by step, in the original development branch (
   - [x] Final measure, analysis `an_nodes_v2.py` (section 2).
   - [ ] N4 duration of a condition: not done (no time, no sign it is the bottleneck now).
 - [x] Paper: Section 8.1 "Improving the nodes" (Table 13), abstract, Section 7 remedy, discussion, future work, conclusion (2026-12-23).
-- [ ] Next, after the nodes: decomposer (packets as macro-actions, the selector starts again), with the numeric
+- [x] **Selector that follows a far better arm** (agreed and done 2026-12-23; README of `experiments/selector/`): (A) *elect*: an arm with probability of being
+      the best ≥ 95% after at least 10 attempts becomes the only active arm; (C) *no repeat* for every arm (the rule
+      N3 applied by the selector to whatever arm plays); the single methods also measured with C, for a fair
+      comparison. Threshold and minimum fixed before the runs, not tuned. Measure: success over all attempts and over
+      the last 30 (a selector may pay for the choice at the start, not at the end).
+  - [x] Options `elect`, `avoid_noop` in `selector_policy_n.py` (Qwen4, `COMPITO_25.md`), test
+        `test_selector_elect_noop.py`; with freeze the results are the same as before (chain world 600–601: same
+        actions, successes and choices).
+  - [x] Development check (PAI masso_leva series 100–123, third world 200–223): C raises the selector from 58.7 to
+        79.1% (prize) and from 60.4 to 85.5% (shaped); A changes almost nothing (+0.1 to +1.4): it fires in 12–19 of 24
+        series but late (around attempt 50), when Thompson sampling already plays mostly the best arm; no harm in the
+        third world (+0.1 ± 0.1).
+  - [x] Final measure on new series (chain worlds 800–823, PAI-Society 300–323, first world), analysis
+        `an_selector_fix.py` (section 2); paper Section 8.2.
+- [ ] Next: graph view and decomposer (packets as macro-actions, the selector starts again), with the numeric
       world as one of its tests (the author: a numeric-predictor world only together with other pieces).
 
 ## 2. Tests done (summary; numbers with U, k = 2)
@@ -81,6 +95,9 @@ paper (`paper/main.pdf`) and, step by step, in the original development branch (
 | Packets on the first world (never run there before) | 71.5 ± 5.3% against 64.8 (forecast-optimistic, best before), +6.7 ± 5.8; +10.6 ± 4.2 over conjecture-ucb | works: the "bandit-friendly" world is not a bandit's win |
 | Improved nodes, nodes-v2 = all answers + nodes from packets + no repeat of actions that changed nothing (new series, 2026-12-23) | PAI masso_leva prize 83.6 ± 4.6% (nodes 39.3, packets 34.5; +44.3 ± 6.6 over nodes); masso_leva shaped 70.3 ± 8.8 (+22.9 ± 12.8), with N3 alone 81.2 ± 5.4; masso_pesante 99.4 ± 0.3 (+6.0 ± 5.2); chain world 80.0 (+1.9 ± 4.8); third world 51.9 (−0.7 ± 8.6, the development gain of N2 did not repeat); same cost per step | works where actions can change nothing (PAI-Society); no gain in the synthetic worlds |
 | Selector with nodes-v2 among its arms | masso_leva prize 59.2 ± 7.9: +24.5 ± 8.4 over the four-arm selector but −24.4 ± 8.6 below nodes-v2 alone (nodes chosen 70%); masso_leva shaped −19.4 ± 8.0 below N3 alone; elsewhere within U | falls short when one arm is far better: Thompson sampling per attempt concentrates too slowly in 100 attempts |
+| No repeat of actions that changed nothing for every method and inside the selector (C; new series 800–823 / 300–323) | PAI boulder on lever: packets 34.0 → 72.0% (P), 40.3 → 78.6% (W); refutation 39.2 → 65.7, 50.5 → 82.9; selector 57.6 → 76.3 (+18.7 ± 11.5), 60.5 → 80.5 (+20.0 ± 9.5), within U of the best single method in every PAI case, also in the last 30 attempts (+1.0 ± 14.6, −4.3 ± 8.5); synthetic worlds unchanged | works: the fix of the PAI-Society failure belongs to all methods, not to the nodes |
+| Elect the winner (A: probability ≥ 95%, ≥ 10 attempts) | success −2.2 to +0.4 (within U) everywhere; fires late (attempt 40–63); learning 15 → 6 ms per transition where one arm clearly wins | no gain in success, saves time |
+| Selector in the third world (new series) | −10.8 ± 9.0 against packets, −16.0 ± 11.8 in the last 30; attempts split among packets 41%, refutation 33%, nodes 21% | falls short: packets learn from the pairs they try on purpose, and splitting the attempts slows down exactly that arm |
 | Order score of the selector (how much the refutation believes in order links) | does not fall when the order does not matter (0.52–0.62, rules off); 0.96 with a flat rule guess | not calibrated; the choice comes from the successes |
 | DecideKV 1.4.1 instead of the version used in the paper | conjectures differ by 0.09–0.11 on average, same sign 94–98%, 2.3 s instead of 3.3 s (3 states) | compatible, not identical |
 
@@ -90,8 +107,13 @@ Code: `experiments/action/`, `experiments/society/` (real case). Raw results: `e
 ## 3. Ideas not done
 
 - Nodes proposed by the trials: done as N2 (section 2), gain in development not confirmed on new series.
-- Selector that concentrates faster on a far better arm (freeze with nodes-v2, weaker prior, all arms avoiding
-  actions that changed nothing) — proposed 2026-12-23, waiting for the author's decision.
+- Selector that concentrates faster on a far better arm: done (A and C, section 2); a weaker prior (B) dropped,
+  as A covers it.
+- Shared deliberate exploration: the pairs tried on purpose by packets also run when another arm plays, so that
+  splitting the attempts does not slow packets down (cause of the third-world gap) — proposed 2026-12-23; it is one of
+  the gains expected from the shared graph (below).
+- A faster election (lower threshold) — not tried: it would be tuned on these results; to test on development
+  series first if wanted.
 - Learning how long a condition lasts, instead of assuming it counts only just before — postponed.
 - Chronos as a watcher of the planned path; a weighted forecaster — postponed (no sign of a gain).
 - Comparison with methods built for subtask graphs (MSGI) or with reinforcement learning — needed for credibility,
@@ -113,6 +135,18 @@ Code: `experiments/action/`, `experiments/society/` (real case). Raw results: `e
 - Decomposer (the author's idea, 2026-12-22): the packets found become new macro-actions, and the selector starts again
   on the richer set (selector -> method -> decomposer -> selector ...); a world split into elementary actions may need
   packets, the same world seen through the packets may be bandit-friendly — postponed until after the selector.
+- *Case library for the selector* (the author, 2026-12-23): for each arm a set of clear example problems on which it
+  is known to win; an LLM, DecideKV or an embedding space finds the example closest to the current problem, and that
+  sets the selector's starting prior (instead of the order score). Not started; to plan with the decomposer.
+- *One graph for all methods* (the author, 2026-12-23): start from all action nodes linked to all, cut links between
+  starting actions, give each link a probability (LLM conjecture), cut the links refuted by the trials and consolidate
+  the directed ones ("1 then 2"); packets become labelled subnetworks; links may mean "then", "and", "or". Most of it
+  exists, spread over refutation (link probabilities), packets (consolidated paths) and nodes (and/or conditions);
+  the gain would be one shared state (the arms of the selector learn separately today, ×3 cost), exploration of the
+  links neither cut nor consolidated, a picture readable by a person or an LLM, and work on sparse subnetworks:
+  save the fine graph, load only the coarse one (packets as single nodes) when working on it, then go back to the
+  fine graph and remove the links the coarse work showed useless; the arm may change by subnetwork. Planned as the
+  data structure of the decomposer (first step: a read-only graph view of the current methods), not a spin-off.
 - The LLM proposing new actions; a partner played by an LLM; reuse across similar tasks — not started.
 
 ## 4. Vocabulary
@@ -167,6 +201,14 @@ Code: `experiments/action/`, `experiments/society/` (real case). Raw results: `e
 - *N3* (`avoid_noop=True`, "no repeat"): within an attempt, an action that left the state exactly the same is not
   chosen again until the state changes; a random other action is played instead.
 - *nodes-v2*: N1 + N2 + N3. *nodes-noop*: N3 only. *sel4v2*: the four-arm selector with nodes-v2 as nodes arm.
+
+**Selector fixes** (options of `selector_policy_n.SelectorPolicy`)
+- *Elect* (`elect=True`, `elect_p=0.95`, `elect_min=10`): when an arm is the best with probability ≥ 95% (same draws
+  as freeze) and has played at least 10 attempts, it becomes the only arm that plays and learns.
+- *No repeat for every arm* (`avoid_noop=True`): the selector replaces an action that left the state exactly the same
+  with a random other one, whatever arm proposed it. Variants: `sel4v2e` (elect), `sel4v2n` (no repeat), `sel4v2en`
+  (both), `lock-order-n`, `lock-refute-n`, `lock-bandit-n` (single methods with no repeat).
+- *Last 30*: success in the last 30 of 100 attempts, after the selector has chosen.
 
 **Measures**
 - *Series*: one task repeated for 100 attempts. Series 200–223: used to develop the methods; 600–623: new, run once; 700–723 (chain worlds) and 200–223
