@@ -84,9 +84,52 @@ paper (`paper/main.pdf`) and, step by step, in the original development branch (
 - [x] Default selector agreed with the author: C always on, A on (no loss, saves time).
 - [x] Paper corrected (2026-12-23): Section 8.2 paragraph "Longer series", abstract, discussion, future work,
       conclusion; the third-world gap is no longer claimed.
-- [ ] **Incremental learning** (agreed 2026-12-23): refutation and nodes update their beliefs with each trial
-      instead of relearning from all trials, so that long tasks stay cheap (300 attempts: 2829 s against 213 s for
-      packets); together with the election. To plan with the shared graph.
+- [ ] **Cheaper learning on long tasks** (agreed 2026-12-23, revised 2026-12-26 after measuring):
+  - [x] Where the time goes (profiler, third world, selector A+C, hardest series 912 alone): 100 attempts 68 s,
+        200 attempts 146 s (with the profiler), 300 attempts 192 s without it: about linear, not quadratic.
+        About 70% is the per-step update done three times (packets, refutation, nodes each keep their own copy of the
+        same hypotheses); about 30% is the nodes' learning between attempts (two thirds `replay`, one third `learn`).
+        The refutation's update is already incremental (conjugate Bayesian regression). The 2829 s of the 300-attempt
+        run came from the arms learning together, from hopeless series where no arm is ever elected (912: 0 of 300),
+        and from 8 processes slowing each other (the same series 1.8× slower than alone). An earlier estimate
+        ("85–88% between attempts, quadratic", from wall time × 8) was wrong and is withdrawn.
+  - [x] 1a, exact sharing of the evidence between the packets and refutation arms: dropped. Their inputs are equal in
+        more than 99% of the steps, but the first difference comes early (attempt 10–23; the memory of an attempt uses
+        the most probable hypothesis, and packets shift the priors), and from then on the evidence differs: exact
+        sharing would hold only for the first attempts. An approximate sharing would change the results: a different
+        test, not started.
+  - [x] 1b, memory of the rows of `Evidence` in `learn` (`EvidenceCache` in `conditions.py`, Qwen4, `COMPITO_26.md`;
+        test `test_evidence_cache.py`; two lines by Claude in `node_policy.py`). Same results as before (nodes-v2 third
+        world 700–703, selector A+C at 300 attempts 900–901: same actions, successes, choices, elections). Time, one
+        series at a time: selector A+C series 912 at 300 attempts 190.6 → 175.7 s (−8%; repeat 175.6 s); nodes-v2
+        series 702 at 100 attempts 419.5 → 420.3 s (no gain: there the time is elsewhere, see next point).
+  - [x] Where nodes-v2 loses time (profiler, series 702): `replay` takes 386 of 432 s (89%), `learn` 3.7 s. From
+        attempt 53 the nodes change at almost every attempt, and every change replays the whole history. Cause, a
+        defect of `learn`: the same condition ("offer_treat needs sit_near") is added (its effect is clearly above
+        zero, z ≥ 2.5) and dropped at the next attempt (clearly below the "useful" threshold 0.6): a real but small
+        effect satisfies both rules, so it oscillates forever. This, not the extra candidates of N1, is why nodes-v2
+        was about five times slower than the nodes in the third world. A replay of only the actions whose result
+        changes would save at most a quarter (75% of the replayed rows belong to actions that change): not pursued.
+  - [x] *Consistent learning* (option `consistent_learn=True` of the nodes, `consistent=True` of `learn`, off by
+        default: no earlier result changes): add a condition only if the drop rule would keep it. It changes the
+        results, so it is measured on development series only (third world and chain world 200–223, PAI-Society
+        100–123; variants `nodes-v2c`, `sel4v2enc`) and left to the author's decision. Result (2026-12-26): no action
+        changes in the 48 synthetic series; PAI masso_leva prize +1.2 ± 1.4 (7 of 24 series play differently), shaped
+        +0.0 ± 0.1, heavy boulder 0; the selector is identical everywhere. On the oscillating series 702 it is 6.4×
+        faster (420 → 65 s) but wins 4 attempts instead of 20.
+  - [x] Why: the oscillating condition is true. offer_treat requires "near", which sit_near gives for 4 actions; the
+        nodes count a preparation only just before, so trials where sit_near came 2–4 steps earlier and worked are
+        counted against the condition: its measured effect is weakened (between 0 and 0.6), enough to add it, too
+        little to keep it. The oscillation is a symptom of the known limit "duration of a condition" (N4, not done).
+        Second option value `consistent_learn="keep"` (drop a condition only if it is also not significant; variants
+        `nodes-v2k`, `sel4v2enk`): series 702 134 s, 3 successes. So on that series the 20 successes came with the
+        replay storm itself: a replay rebuilds the estimates from scratch with the current conditions. One series is
+        an anecdote, not a measure.
+  - [ ] Decision for the author: (i) learn how long a condition lasts (N4), which removes the cause; (ii) study how
+        often to replay (every change, every m attempts, or on demand), measuring success and time on development
+        series; (iii) leave nodes-v2 as it is (correct but slow when it oscillates). Both options stay off.
+  - [ ] `replay` (two thirds of the between-attempt cost): an exact incremental form is not simple (when the nodes
+        change, the features of all past trials change); to take up with the shared graph.
 - [ ] Next: graph view and decomposer (packets as macro-actions, the selector starts again), with the numeric
       world as one of its tests (the author: a numeric-predictor world only together with other pieces).
 
@@ -152,6 +195,8 @@ Code: `experiments/action/`, `experiments/society/` (real case). Raw results: `e
 - Decomposer (the author's idea, 2026-12-22): the packets found become new macro-actions, and the selector starts again
   on the richer set (selector -> method -> decomposer -> selector ...); a world split into elementary actions may need
   packets, the same world seen through the packets may be bandit-friendly — postponed until after the selector.
+- *Hopeless series*: where every arm fails (third world series 912: 0 of 300), no arm is elected and all keep learning
+  to the end; a rule to stop or to switch would save time there, but changes the results: a separate test.
 - *Second-best fallback* (the author, 2026-12-23): when the chosen method converges to an unconvincing level, try the
   second in the ranking; a selector may err now and then to be faster. Not started.
 - *A selector that learns* (the author, 2026-12-23): today the selector starts from zero on every task and learns
@@ -224,6 +269,10 @@ Code: `experiments/action/`, `experiments/society/` (real case). Raw results: `e
 - *N3* (`avoid_noop=True`, "no repeat"): within an attempt, an action that left the state exactly the same is not
   chosen again until the state changes; a random other action is played instead.
 - *nodes-v2*: N1 + N2 + N3. *nodes-noop*: N3 only. *sel4v2*: the four-arm selector with nodes-v2 as nodes arm.
+
+- *EvidenceCache*: memory of the rows of the regression of `learn`, per set of conditions; same results, less time.
+- *Consistent learning* (`consistent_learn`): a condition is added only if the drop rule would keep it.
+- *Oscillation*: a condition added and dropped at alternate attempts; every change replays the whole history.
 
 **Selector fixes** (options of `selector_policy_n.SelectorPolicy`)
 - *Elect* (`elect=True`, `elect_p=0.95`, `elect_min=10`): when an arm is the best with probability ≥ 95% (same draws

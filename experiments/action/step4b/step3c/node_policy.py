@@ -1,7 +1,7 @@
 """Node policy: guesses single and double conditions from action links, then plans through the learned needs."""
 import numpy as np
 
-from conditions import ages, in_order, learn, route
+from conditions import EvidenceCache, ages, in_order, learn, route
 from packet_policy import PacketPolicy
 from tied_refute import tied_pred
 from world import goal_distance
@@ -49,7 +49,8 @@ def guard(k, need, done):
 class NodePolicy(PacketPolicy):
     """PacketPolicy that learns condition needs from failures and plans actions that satisfy them."""
 
-    def __init__(self, *args, conditions=None, guess_index=0, from_packets=False, start="empty", use_guard=True, raise_double=True, **kwargs):
+    def __init__(self, *args, conditions=None, guess_index=0, from_packets=False, start="empty", use_guard=True, raise_double=True,
+                 consistent_learn=False, **kwargs):
         super().__init__(*args, **kwargs)
         if guess_index == "all":
             self.cand = sorted(set().union(*(guess_candidates(g, self.ids) for g in conditions["guesses"])))
@@ -61,6 +62,8 @@ class NodePolicy(PacketPolicy):
         self.done = ()
         self.nqueue = []
         self.need_log = []
+        self.ev_cache = EvidenceCache()                             # rows of Evidence already built (exact)
+        self.consistent_learn = consistent_learn                    # True: no add/drop oscillation in learn()
         self.raise_double = raise_double                            # False: double alternatives are left to the guard
         self.use_guard = use_guard                                  # False: the nodes only raise the planner's belief
 
@@ -70,7 +73,8 @@ class NodePolicy(PacketPolicy):
         if self.from_packets:
             self.add_packet_candidates()
         if len(self.history) > 1:
-            new = learn(self.history, self.need, self.K, self.expected(), self.cand, z_link=self.z_link)
+            new = learn(self.history, self.need, self.K, self.expected(), self.cand, z_link=self.z_link,
+                        cache=self.ev_cache, consistent=self.consistent_learn)
             if new != self.need:
                 self.need_log.append({"attempt": len(self.history) - 1,
                                       "need": {self.ids[k]: [[self.ids[a] for a in alt] for alt in alts]

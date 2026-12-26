@@ -29,4 +29,13 @@ VARIANTS = {
     "lock-order-n": dict(arms=("order",), mode="order", avoid_noop=True),       # packets + no repeat
     "lock-refute-n": dict(arms=("order", "refute"), mode="refute", avoid_noop=True),
     "lock-bandit-n": dict(arms=("order", "bandit"), mode="bandit", avoid_noop=True),
+    # consistent learning of the nodes (2026-12-26): add a condition only if the drop rule would keep it
+    "nodes-v2c": dict(arms=("order", "nodes"), mode="nodes",
+                      node_extra={"guess_index": "all", "from_packets": True, "avoid_noop": True, "consistent_learn": True}),
+    "nodes-v2k": dict(arms=("order", "nodes"), mode="nodes",       # ... or keep a condition while it is significant
+                      node_extra={"guess_index": "all", "from_packets": True, "avoid_noop": True, "consistent_learn": "keep"}),
+    "sel4v2enk": dict(arms=ALL, elect=True, avoid_noop=True,
+                      node_extra={"guess_index": "all", "from_packets": True, "avoid_noop": True, "consistent_learn": "keep"}),
+    "sel4v2enc": dict(arms=ALL, elect=True, avoid_noop=True,
+                      node_extra={"guess_index": "all", "from_packets": True, "avoid_noop": True, "consistent_learn": True}),
 }

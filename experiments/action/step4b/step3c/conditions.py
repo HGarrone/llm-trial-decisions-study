@@ -68,29 +68,85 @@ def _depends_on(k, alts, need):
     return False
 
 
+def need_key(need):
+    """Hashable canonical form of a need dict (the order of the alternatives does not change Evidence)."""
+    return tuple(sorted((k, tuple(sorted(tuple(a) for a in alts))) for k, alts in need.items()))
+
+
+class EvidenceCache:
+    """Rows of Evidence already built, per need, for the attempts already walked (exact: same rows)."""
+
+    def __init__(self):
+        self.entries = {}     # need_key -> dict(att=[attempt objects], rows=[...], X=[...], Y=[...], S=[...])
+        self.used = set()
+
+    def begin(self):
+        """Call at the start of every learn(): drop the entries not used by the previous learn()."""
+        for key in list(self.entries):
+            if key not in self.used:
+                del self.entries[key]
+        self.used = set()
+
+    def _attempt_rows(self, attempt, need, K):
+        keys = sorted(need)
+        rows, X, Y, S = [], [], [], []
+        for r in walk([attempt], need):
+            if r[5]:
+                continue                       # recent rows are left out, as in Evidence
+            k, s, y, age, ok, _ = r
+            row = [1.0] + list((np.asarray(s, dtype=float) - 5.0) / 5.0)
+            row += [1.0 if j == k else 0.0 for j in range(K)]
+            row += [1.0 if (a == k and ok) else 0.0 for a in keys]
+            rows.append(r); X.append(row); Y.append(np.asarray(y, dtype=float)); S.append(np.asarray(s, dtype=float))
+        return rows, X, Y, S
+
+    def rows(self, history, need, K):
+        """(rows, X, Y, S) for all the attempts of history, as Evidence.__init__ builds them today."""
+        key = need_key(need)
+        self.used.add(key)
+        e = self.entries.get(key)
+        done = len(history) - 1                # the last attempt may still be growing: never keep it
+        if (e is None or len(e["att"]) > done
+                or any(e["att"][i] is not history[i] for i in range(len(e["att"])))):
+            e = {"att": [], "rows": [], "X": [], "Y": [], "S": []}
+            self.entries[key] = e
+        for i in range(len(e["att"]), done):
+            r, X, Y, S = self._attempt_rows(history[i], need, K)
+            e["rows"].extend(r); e["X"].extend(X); e["Y"].extend(Y); e["S"].extend(S)
+            e["att"].append(history[i])
+        if history:
+            r, X, Y, S = self._attempt_rows(history[-1], need, K)
+            return e["rows"] + r, e["X"] + X, e["Y"] + Y, e["S"] + S
+        return e["rows"], e["X"], e["Y"], e["S"]
+
+
 class Evidence:
     """Bayesian linear regression over the non recent rows of walk."""
 
-    def __init__(self, history, need, K, G, sd_drift=0.5, sd_base=2.0, sd_pair=2.0, noise=0.5):
+    def __init__(self, history, need, K, G, sd_drift=0.5, sd_base=2.0, sd_pair=2.0, noise=0.5, cache=None):
         self.need = need
         self.K = K
         self.noise = noise
         self.sd_pair = sd_pair
-        self.rows = [r for r in walk(history, need) if not r[5]]
+        if cache is None:
+            self.rows = [r for r in walk(history, need) if not r[5]]
+        else:
+            self.rows, X, Y, S = cache.rows(history, need, K)
         G = np.asarray(G, dtype=float)
         self.unit = G / np.maximum(np.linalg.norm(G, axis=1), 1e-9)[:, None]
         self.base = {}
         if not self.rows:
             return
         keys = sorted(need)
-        X, Y, S = [], [], []
-        for k, s, y, age, ok, _ in self.rows:
-            row = [1.0] + list((np.asarray(s, dtype=float) - 5.0) / 5.0)
-            row += [1.0 if j == k else 0.0 for j in range(K)]
-            row += [1.0 if (a == k and ok) else 0.0 for a in keys]
-            X.append(row)
-            Y.append(np.asarray(y, dtype=float))
-            S.append(np.asarray(s, dtype=float))
+        if cache is None:
+            X, Y, S = [], [], []
+            for k, s, y, age, ok, _ in self.rows:
+                row = [1.0] + list((np.asarray(s, dtype=float) - 5.0) / 5.0)
+                row += [1.0 if j == k else 0.0 for j in range(K)]
+                row += [1.0 if (a == k and ok) else 0.0 for a in keys]
+                X.append(row)
+                Y.append(np.asarray(y, dtype=float))
+                S.append(np.asarray(s, dtype=float))
         X = np.array(X)
         self._X = X
         Y = np.array(Y)
@@ -138,30 +194,34 @@ class Evidence:
         return best if bt >= t_min else None
 
 
-def learn(history, need, K, G, tested, z_link=2.5, n_min=2, useful=0.6):
-    """Learn a new need dict from history by dropping, splitting and adding alternatives."""
+def learn(history, need, K, G, tested, z_link=2.5, n_min=2, useful=0.6, cache=None, consistent=False):
+    """Learn a new need dict from history by dropping, splitting and adding alternatives.
+    consistent: avoid an add/drop oscillation of the same alternative. "add" (or True): add an alternative only if the
+    drop rule of step b would keep it. "keep": drop an alternative only if it is also not significant (z < z_link)."""
+    if cache is not None:
+        cache.begin()
     new = _copy(need)
     dropped = set()
     # a. split single alternatives first (a double prerequisite looks useless before it is split)
     for k in list(new.keys()):
         for alt in list(new[k]):
             if len(alt) == 1:
-                ev = Evidence(history, _without(new, k, alt), K, G)
+                ev = Evidence(history, _without(new, k, alt), K, G, cache=cache)
                 q = ev.split(k, alt[0])
                 if q is not None:
                     new[k][new[k].index(alt)] = (q, alt[0])
     # b. drop useless alternatives
     for k in list(new.keys()):
         for alt in list(new[k]):
-            ev = Evidence(history, _without(new, k, alt), K, G)
+            ev = Evidence(history, _without(new, k, alt), K, G, cache=cache)
             value, z, n = ev.test(k, alt)
-            if n >= 3 and value + 2 * (value / z if z else 1.0) < useful:
+            if n >= 3 and value + 2 * (value / z if z else 1.0) < useful and not (consistent == "keep" and z >= z_link):
                 dropped.add((k, alt))
                 new[k].remove(alt)
         if not new[k]:
             del new[k]
     # c. add new alternatives
-    ev = Evidence(history, new, K, G)
+    ev = Evidence(history, new, K, G, cache=cache)
     have = {(k, alt) for k in new for alt in new[k]}
     cand = {}
     for k, alt in tested:
@@ -172,7 +232,7 @@ def learn(history, need, K, G, tested, z_link=2.5, n_min=2, useful=0.6):
         if _depends_on(k, [alt], new):
             continue
         value, z, n = ev.test(k, alt)
-        if z >= z_link and n >= n_min:
+        if z >= z_link and n >= n_min and (consistent in (False, None, "keep") or value + 2 * (value / z if z else 1.0) >= useful):
             cand.setdefault(k, []).append((alt, z))
     for k, lst in cand.items():
         if not new.get(k):
