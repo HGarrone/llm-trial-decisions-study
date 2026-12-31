@@ -130,6 +130,45 @@ paper (`paper/main.pdf`) and, step by step, in the original development branch (
         series; (iii) leave nodes-v2 as it is (correct but slow when it oscillates). Both options stay off.
   - [ ] `replay` (two thirds of the between-attempt cost): an exact incremental form is not simple (when the nodes
         change, the features of all past trials change); to take up with the shared graph.
+- [x] **Duration of a condition (N4)** (agreed 2026-12-26, choice (i) above): every preparation action gets a
+      duration d in 1..4 (the alternative holds if its last action was done in order at most d actions before; d = 1
+      for all = the method of today); d is chosen by the log marginal likelihood of the nodes' regression, one action
+      at a time. Code: `conditions.py` (Qwen4, `COMPITO_27.md`), `node_policy.py` (Qwen4, `COMPITO_28.md`), pass-through
+      in `node_learn_policy.py` and `node_plan_policy.py`; option `learn_duration` (off by default); variants
+      `nodes-v2d`, `sel4v2end`. Checks: same results with the option off; learned durations against the true ones of
+      the third world (near 4, watching 2, relaxed 2, the others 1); series 702 (changes of the nodes, replays, time).
+      Development on 200–223 / 100–123, final measure on new series if promising. Done 2026-12-31: not promising.
+  - [x] Code: `conditions.py` (Qwen4: `dur` in `holds_alt`, `in_order`, `walk`, `route`, `Evidence`, `learn`; new
+        `Evidence.log_evidence`, `learn_durations`; test `test_durations.py`, where a condition lasting 3 is learned as
+        3), `node_policy.py` (Qwen4), `node_learn_policy.py` and `node_plan_policy.py` (Claude: `dur` passed on, replay
+        also when the durations change). The runners now also save the nodes arm's `need_log` and `dur_log`.
+  - [x] Option off = same results (nodes-v2 third world 700–703, selector A+C 300 attempts 900–901: same actions,
+        successes, choices).
+  - [x] Diagnostics (third world, series 200–207, 100 attempts): success 39.1 against 42.0 for nodes-v2 (series 202
+        61 → 29, 205 8 → 16, the others ±2); learned durations mostly 1, the true longer ones rarely found. On the
+        history of series 702 the evidence does pick the true duration of sit_near (4: −2200.0 against −2221.7 for 1),
+        but the trials that show a duration are rare: offer_treat came right after sit_near 76 times and 2–4 actions
+        later 5 times, because the planner puts the preparation just before. Learning a duration needs trials that
+        wait on purpose (like the deliberate pairs of the packets). Series 702 with durations: the oscillation is gone
+        (2 changes of the nodes instead of about 47, 39.7 s instead of 420 s), 8 successes instead of 20 (one series).
+  - [x] Development measure (third world and chain world 200–223, PAI masso_leva P/W and masso_pesante P 100–123),
+        paired differences with − without durations, all attempts / last 30: nodes-v2 third world +0.3 ± 5.3 /
+        −0.0 ± 6.1, chain world −0.1 ± 0.8 / +0.4 ± 2.9, PAI masso_leva P −3.3 ± 9.0 / +0.7 ± 14.0, W −2.7 ± 8.1 /
+        −4.2 ± 12.1, masso_pesante P +0.3 ± 0.4 / +1.4 ± 1.8; selector A+C third world −2.5 ± 2.3 / −1.0 ± 2.4,
+        chain world −0.2 ± 0.6 / −0.7 ± 1.1, PAI masso_leva P −9.4 ± 5.3 / −20.8 ± 10.6, W −2.2 ± 4.0 / −7.2 ± 8.0,
+        masso_pesante P −0.7 ± 1.0 / −1.0 ± 0.8. The PAI job took about twice as long (masso_leva P 1195 s against
+        554 s: four regressions per preparation per attempt, and a replay at every change of a duration).
+        Verdict: no gain, a loss for the selector where the boulder blocks the lever; not promising, so no final
+        measure (rule of the plan). The option stays off.
+  - [x] Cause, method or test? The method as built. (1) The durations are learned from trials that rarely show
+        them: the planner puts each preparation just before, so trials where it came 2–4 actions earlier are few
+        (5 against 76 on series 702); the evidence then picks d by chance on small numbers, and a wrong d > 1 makes
+        the guard skip a preparation that was needed. (2) In PAI-Society a macro-action is not a short step: a
+        duration counted in actions has less meaning there. The test is fair (same series, same job, same code with
+        the option off identical to before).
+  - [ ] Corrected test, proposed: trials that wait on purpose (like the deliberate pairs of the packets: do the
+        preparation, then 1–3 other actions, then the action) and a prior that keeps d = 1 unless the evidence is
+        strong (for example a Bayes factor above 10); then the same development measure. Waiting for the author.
 - [ ] Next: graph view and decomposer (packets as macro-actions, the selector starts again), with the numeric
       world as one of its tests (the author: a numeric-predictor world only together with other pieces).
 
@@ -195,6 +234,10 @@ Code: `experiments/action/`, `experiments/society/` (real case). Raw results: `e
 - Decomposer (the author's idea, 2026-12-22): the packets found become new macro-actions, and the selector starts again
   on the richer set (selector -> method -> decomposer -> selector ...); a world split into elementary actions may need
   packets, the same world seen through the packets may be bandit-friendly — postponed until after the selector.
+- *Persistence and shortest paths* (the author, 2026-12-26): with durations, planning looks like a shortest-path
+  problem solved by persistence: the shortest path is the one that holds whole, because each of its parts persists
+  long enough. To use in the graph phase (a path in the action graph is valid if every link persists until it is
+  used).
 - *Hopeless series*: where every arm fails (third world series 912: 0 of 300), no arm is elected and all keep learning
   to the end; a rule to stop or to switch would save time there, but changes the results: a separate test.
 - *Second-best fallback* (the author, 2026-12-23): when the chosen method converges to an unconvincing level, try the

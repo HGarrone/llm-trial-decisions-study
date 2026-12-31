@@ -50,7 +50,9 @@ def one(job):
             "watch": [{k: v for k, v in l.items() if k != "path"} for l in getattr(p, "watch_log", [])],
             "choice": getattr(p, "choice_log", None), "obs_ms": getattr(p, "observe_ms", None),
             "freeze": getattr(p, "freeze_log", None), "elect": getattr(p, "elect_log", None),
-            "noop_avoided": getattr(p, "noop_avoided", None)}
+            "noop_avoided": getattr(p, "noop_avoided", None),
+            "nodes_need": getattr(getattr(p, "arms", {}).get("nodes"), "need_log", None),
+            "nodes_dur": getattr(getattr(p, "arms", {}).get("nodes"), "dur_log", None)}
 def main():
     first, n, w = map(int, sys.argv[1:4]); os.makedirs("r4b", exist_ok=True)
     specs = [a.split("=", 1) for a in sys.argv[4:]]

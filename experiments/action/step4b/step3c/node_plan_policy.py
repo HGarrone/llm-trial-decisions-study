@@ -17,7 +17,7 @@ class NodePlanPolicy(NodePolicy):
         if need is not None and not holds(s, need):
             cat = 3
         elif j in self.need:
-            if in_order(j, ages(done), self.need):
+            if in_order(j, ages(done), self.need, getattr(self, "dur", None)):
                 cat = 0
             else:
                 cat = 2 if level == 3 else 1
@@ -54,7 +54,7 @@ class NodePlanPolicy(NodePolicy):
                     if d == 0:
                         return int(f)
                     children.append((d, f, s2, self.advance(mem, j, rules[j][0], rules[j][1]),
-                                     (((j, in_order(j, ages(done), self.need)),) + done)[:4]))
+                                     (((j, in_order(j, ages(done), self.need, getattr(self, "dur", None))),) + done)[:4]))
                     if d < best[0] - 1e-9:
                         best = (d, f)
             children.sort(key=lambda c: (c[0], c[1]))

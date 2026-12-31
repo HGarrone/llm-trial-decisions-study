@@ -1,7 +1,7 @@
 """Node policy: guesses single and double conditions from action links, then plans through the learned needs."""
 import numpy as np
 
-from conditions import EvidenceCache, ages, in_order, learn, route
+from conditions import EvidenceCache, ages, in_order, learn, learn_durations, route
 from packet_policy import PacketPolicy
 from tied_refute import tied_pred
 from world import goal_distance
@@ -40,9 +40,9 @@ def guess_need(cands):
     return need
 
 
-def guard(k, need, done):
+def guard(k, need, done, dur=None):
     """Actions to do before k so it can be done in order: route plus k."""
-    r = route(k, need, ages(done))
+    r = route(k, need, ages(done), dur=dur)
     return r + [k] if r is not None else [k]
 
 
@@ -50,7 +50,7 @@ class NodePolicy(PacketPolicy):
     """PacketPolicy that learns condition needs from failures and plans actions that satisfy them."""
 
     def __init__(self, *args, conditions=None, guess_index=0, from_packets=False, start="empty", use_guard=True, raise_double=True,
-                 consistent_learn=False, **kwargs):
+                 consistent_learn=False, learn_duration=False, **kwargs):
         super().__init__(*args, **kwargs)
         if guess_index == "all":
             self.cand = sorted(set().union(*(guess_candidates(g, self.ids) for g in conditions["guesses"])))
@@ -64,6 +64,9 @@ class NodePolicy(PacketPolicy):
         self.need_log = []
         self.ev_cache = EvidenceCache()                             # rows of Evidence already built (exact)
         self.consistent_learn = consistent_learn                    # True: no add/drop oscillation in learn()
+        self.learn_duration = learn_duration                        # True: learn how long each condition lasts
+        self.dur = {}
+        self.dur_log = []
         self.raise_double = raise_double                            # False: double alternatives are left to the guard
         self.use_guard = use_guard                                  # False: the nodes only raise the planner's belief
 
@@ -74,12 +77,19 @@ class NodePolicy(PacketPolicy):
             self.add_packet_candidates()
         if len(self.history) > 1:
             new = learn(self.history, self.need, self.K, self.expected(), self.cand, z_link=self.z_link,
-                        cache=self.ev_cache, consistent=self.consistent_learn)
+                        cache=self.ev_cache, consistent=self.consistent_learn, dur=self.dur)
             if new != self.need:
                 self.need_log.append({"attempt": len(self.history) - 1,
                                       "need": {self.ids[k]: [[self.ids[a] for a in alt] for alt in alts]
                                                for k, alts in new.items()}})
                 self.need = new
+            if self.learn_duration:
+                new_dur = learn_durations(self.history, self.need, self.K, self.expected(), self.dur,
+                                          cache=self.ev_cache)
+                if new_dur != self.dur:
+                    self.dur_log.append({"attempt": len(self.history) - 1,
+                                         "dur": {self.ids[a]: d for a, d in sorted(new_dur.items())}})
+                    self.dur = new_dur
             self.raise_links()
         self.done = ()
         self.nqueue = []
@@ -133,13 +143,13 @@ class NodePolicy(PacketPolicy):
         if self.nqueue:
             return int(self.nqueue.pop(0))
         k = super().act(s, goal)
-        seq = guard(k, self.need, self.done) if self.use_guard else [k]
+        seq = guard(k, self.need, self.done, self.dur) if self.use_guard else [k]
         self.nqueue = seq[1:]
         return int(seq[0])
 
     def observe(self, s, k, s_next, goal):
         """Record whether k was in order, update the belief, and clear the queue on a big regression."""
-        ok = in_order(int(k), ages(self.done), self.need)
+        ok = in_order(int(k), ages(self.done), self.need, self.dur)
         super().observe(s, k, s_next, goal)
         self.done = ((int(k), ok),) + self.done
         if goal_distance(s_next, goal, self.variables) - goal_distance(s, goal, self.variables) > self.margin:

@@ -36,6 +36,11 @@ VARIANTS = {
                       node_extra={"guess_index": "all", "from_packets": True, "avoid_noop": True, "consistent_learn": "keep"}),
     "sel4v2enk": dict(arms=ALL, elect=True, avoid_noop=True,
                       node_extra={"guess_index": "all", "from_packets": True, "avoid_noop": True, "consistent_learn": "keep"}),
+    # duration of a condition (2026-12-31): every preparation lasts d in 1..4 actions, learned from the trials
+    "nodes-v2d": dict(arms=("order", "nodes"), mode="nodes",
+                      node_extra={"guess_index": "all", "from_packets": True, "avoid_noop": True, "learn_duration": True}),
+    "sel4v2end": dict(arms=ALL, elect=True, avoid_noop=True,
+                      node_extra={"guess_index": "all", "from_packets": True, "avoid_noop": True, "learn_duration": True}),
     "sel4v2enc": dict(arms=ALL, elect=True, avoid_noop=True,
                       node_extra={"guess_index": "all", "from_packets": True, "avoid_noop": True, "consistent_learn": True}),
 }
