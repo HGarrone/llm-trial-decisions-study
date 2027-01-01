@@ -206,6 +206,9 @@ paper (`paper/main.pdf`) and, step by step, in the original development branch (
         threshold of ln 10 = 2.3 hardly acts; in PAI a "condition lasting d actions" is the wrong model (a
         macro-action is not a short step). Verdict: N4 with waiting trials and hysteresis is not promising either;
         options stay off, no final measure.
+  - [x] Note on the times of 2027-01-01: an idle Qwen4 server (about 12–15 GB of RAM) stayed up during all the
+        measures of the day (stop command that did not work); successes are unaffected (deterministic, identity
+        checks passed), times may be somewhat slower, equally for all variants compared.
   - [x] Code removed (2027-01-01, rule of the author: failed trials go to the log and the paper, not into the code):
         the durations, waiting trials, hysteresis and the consistent-learning options are gone from the code; it is
         in commit b092bfa for anyone who wants to rerun them. Results files and COMPITO files stay as records.
@@ -217,8 +220,50 @@ paper (`paper/main.pdf`) and, step by step, in the original development branch (
         it removes the instability, not the error; (3) inertia slows learning when the true duration differs from
         the belief; (4) it touches three parts (condition rule, planner, evidence regression: from yes/no to
         probabilities), with more room for errors and possibly more time.
-  - [ ] *Shared exploration* (priority of the author): probes and deliberate pairs of the packets also when another
-        arm plays; it is the reason the selector carried out only 2–3 probes. With the shared graph.
+  - [x] *Shared exploration, first design: exploration takes the whole attempt* (2027-01-01, first step of the
+        shared graph). When an active packet arm ("order", or "nodes") is in exploration, the attempt is given to it
+        whatever Thompson sampling chooses, and it counts for no arm (option `share_explore` of the selector, Qwen4
+        `COMPITO_30.md`; variant `sel4v2ens`). Option off = same choices, actions, successes (2 series). Development
+        measure, paired against sel4v2en, all / last 30: third world −0.2 ± 7.1 / +1.0 ± 9.5 (15.6 exploration
+        attempts per series), chain world +5.4 ± 7.1 / +7.6 ± 9.3 (6.6), PAI masso_leva P −5.2 ± 6.5 / −10.6 ± 12.3
+        (8.8), W −3.2 ± 4.2 / −4.0 ± 8.9 (4.5), masso_pesante P −1.7 ± 2.1 / −1.9 ± 2.5 (0.9); time per series about
+        equal (third world 7.6 → 8.2 s). In masso_leva P the exploration attempts succeed in 70 of 211 (about 33%
+        against about 80% for the selector), and the selector elects an arm in 14 series of 24 instead of 19, more
+        often packets (7), which are worse there than the nodes. Not promising: code removed (it is described here
+        and in `COMPITO_30.md`). Cause: the design, not the idea. The packets enter exploration after two failed
+        attempts of any arm, so whole attempts are taken from an arm that was doing well; the idea of the author is
+        that the pairs tried on purpose run *inside* the attempts of the other arms, sharing the cost.
+  - [x] *Shared exploration, second design: the pair inside the attempt* (agreed 2027-01-01): when a packet arm wants
+        to explore and another arm is chosen, the packet arm plays only its pair (preparation, action) at the start
+        of the attempt, then the chosen arm plays the rest, and the attempt counts for it (option `share_pairs`,
+        Qwen4 `COMPITO_31.md`; variant `sel4v2enp`). Option off = same results (2 series). Development measure,
+        paired against sel4v2en, all / last 30 (shared pairs per series): third world −0.2 ± 4.2 / +3.3 ± 5.9 (4.7),
+        chain world +3.7 ± 8.9 / +4.7 ± 10.1 (2.4), PAI masso_leva P −3.1 ± 6.2 / −11.4 ± 12.5 (1.5), W +0.1 ± 1.7 /
+        +1.5 ± 2.8 (0.7), masso_pesante P +0.0 ± 0.1 / +0.1 ± 0.3 (0.0). Times about equal (the masso_pesante base
+        was timed with three other methods running, so its time is not comparable). Not promising: code removed.
+        Cause: in the selector the packets rarely want to explore (0–5 pairs per series), so sharing their pairs
+        changes little; in masso_leva P one or two shared pairs change the path of 18 series of 24 and with it the
+        elected arm, and the losses of the last 30 come from a few series where an elected arm then fails (108:
+        27 → 1, 121: 29 → 2, 112: 30 → 13) while others gain (101: 16 → 30). This is the fragility of the election
+        (an elected arm that fails is never put in doubt again; open topic "second-best fallback"), not a cost of
+        the pairs.
+- [x] **What the arms know (diagnosis, 2027-01-01)**, asked by the author ("secondo me stiamo facendo male
+      qualcosa") before building a shared core. Third world, series 200–211, selector sel4v2en, at the end of the
+      series: mean posterior mass each arm's link belief (b works only right after a) puts on the true preparations
+      of the actions that need one / on wrong preparations / on any preparation of actions that need none: nodes
+      0.54 / 0.41 / 0.56, packets 0.55 / 0.40 / 0.54, refutation 0.51 / 0.41 / 0.49 (`experiments/selector/
+      an_arm_knowledge.py`; the nodes' own condition dict is not counted). Findings: (1) the arms know almost the
+      same, so one shared belief would change little, and the shared-core test was not built; (2) what they learn
+      is weak, about 0.5 on true and 0.4 on wrong preparations after 100 attempts: the link model describes badly
+      conditions with two possible preparations, conditions that last, and actions that need two conditions; (3)
+      success does not follow this knowledge (series 203: knowledge 0.33, 92 successes; series 200: 0.41, 1
+      success), and the elected arm is usually not the one that knows most: the methods win by finding a
+      sequence that works and repeating it. Lesson for the next design: the limit is what the methods can
+      represent, not how the arms choose or explore; a useful graph needs conditions as nodes (what produces a
+      condition, how long it lasts, who needs it) and should keep knowledge of the structure apart from memory
+      of the sequences that work. Method lessons: a diagnosis of the premise before each change; measures with
+      enough power (the system is chaotic: one or two different trials change the path of most series, so 24
+      series give ±5–12 points) or less chaotic measures such as the true links learned.
 - [ ] Next: graph view and decomposer (packets as macro-actions, the selector starts again), with the numeric
       world as one of its tests (the author: a numeric-predictor world only together with other pieces).
 

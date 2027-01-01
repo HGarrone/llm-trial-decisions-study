@@ -1277,7 +1277,7 @@ arm plays. In PAI-Society the selector still loses: the durations keep changing 
 each change sets the nodes arm back, so the selector elects an arm in 8 series of 24 instead of 19. Changing a
 duration only when the new one beats the current one by the same factor (hysteresis) does not help: with hundreds of
 trials the evidence of a model that fits the world badly swings by far more than $\ln 10$. A macro-action of
-PAI-Society is not a short step, and a duration counted in actions describes it badly. The options stay off.
+PAI-Society is not a short step, and a duration counted in actions describes it badly. None of the three designs was kept.
 
 \begin{table}[t]
 \centering\small
@@ -1305,6 +1305,24 @@ Heavy boulder, prize & nodes & $+0.3 \pm 0.4$ / $+1.4 \pm 1.8$ & $-1.4 \pm 4.0$ 
 \end{tabular}}
 \end{table}
 
+
+\paragraph{Shared exploration.} The packets find links by trying pairs on purpose, but in the selector they do so
+only when they play. We tried two ways of sharing this exploration on the development series. Giving the whole
+attempt to a packet arm that wants to explore, outside the selector's scores, changed success by $-0.2 \pm 7.1$
+(third world), $+5.4 \pm 7.1$ (chain world) and $-5.2 \pm 6.5$ points (boulder on the lever, prize). Letting the
+packet arm play only its pair at the start of an attempt chosen for another arm changed it by $-0.2 \pm 4.2$,
+$+3.7 \pm 8.9$ and $-3.1 \pm 6.2$ points. Neither helps: inside the selector the packets want to explore rarely (0 to 5
+pairs per series in the second design), and one or two different trials change the path of most series and the arm
+elected, so 24 series cannot show effects of a few points.
+
+\paragraph{What the arms know.} Before sharing one belief among the arms we measured what each knows at the end of
+twelve series of the third world. The probability each arm's belief puts on the true preparation of an action is
+about 0.5 (nodes 0.54, packets 0.55, refutation 0.51), against about 0.4 on wrong ones, and about 0.5 on some
+preparation for actions that need none. The arms know almost the same, and little: a link ``$b$ works only right
+after $a$'' describes badly a condition with two possible preparations, one that lasts, or an action that needs two.
+Success does not follow this knowledge either (one series with the least knowledge, 0.33, reached the goal 92 times;
+another with 0.41, once): the methods win by finding a sequence that works and repeating it. The limit is therefore
+what the methods can represent, more than how the selector chooses among them.
 
 \clearpage
 \section{Discussion}\label{sec:discussion}
@@ -1367,11 +1385,11 @@ exhausted and the same action no longer raises cooperation.
 \paragraph{Better nodes, faster selector.} Nodes proposed by the packets found did not help on new series
 (Section~\ref{sec:nodes2}), and neither did learning how long a condition lasts (Section~\ref{sec:selfix}); keeping
 every duration with its posterior weight, instead of choosing one, would remove the jumps but not a model that fits
-badly, and is still to be tried. The selector should share the deliberate exploration of its arms (the pairs tried on purpose
-by packets), so that splitting the attempts does not slow down the arm that needs it, and its arms should update their
-beliefs with each trial instead of relearning from all trials, so that long tasks stay cheap. One graph of the
-actions, holding the link probabilities of the refutation, the packets and the nodes, would give all arms one state
-and serve both aims.
+badly, and is still to be tried. The arms of the selector should update their beliefs with each trial instead of relearning from
+all trials, so that long tasks stay cheap. Sharing the exploration of the packets did not help (Section~\ref{sec:selfix}), and the arms already hold almost the same
+beliefs, so one shared state would change little. A graph that helps should hold the conditions themselves as nodes
+(what produces a condition, how long it lasts, which actions need it), keep the knowledge of the structure apart
+from the memory of the sequences that work, and let the ways of deciding read it.
 
 \paragraph{A decomposer.} The packets found by the trials could become new macro-actions, and the selector would start
 again on the richer set of actions. A task split into elementary actions may need packets; the same task seen through
