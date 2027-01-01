@@ -1257,6 +1257,54 @@ packets (24 series on 8 processes), because the refutation and the nodes relearn
 their cost grows faster than the number of attempts. Long tasks need the election and a learning that updates instead
 of starting again.
 
+\paragraph{Cheaper learning.} Keeping the rows of the nodes' regression that have not changed gives exactly the same
+results and saves 8\% of the time of the selector (series 912: 190.6 against 175.7\,s). Most of the cost of the nodes
+comes from elsewhere: on one series (702) they drop and add again, about 47 times, a true condition that lasts four
+actions, and each change makes them relearn from all trials (386 of 432\,s).
+
+\paragraph{How long a condition lasts.} We therefore let the nodes learn, for each preparation, how many actions its
+condition lasts ($d = 1$ to 4; $d = 1$ is the method of the previous sections), choosing $d$ by the marginal likelihood
+of their regression. On the development series this gave no gain and cost the selector
+$9.4 \pm 5.3$ points in the PAI-Society scenario where the boulder blocks the lever (Table~\ref{tab:duration}). The
+first design was at fault: the planner puts each preparation just before the action that needs it, so the trials
+rarely show a longer duration (on series 702, 76 times right before and 5 times two to four actions before). We added
+trials that wait on purpose, the preparation, then one to three neutral actions, then the action (every fourth
+attempt, at most six per preparation), and kept $d = 1$ unless a longer duration is ten times more likely (Bayes
+factor 10). The learned durations then come near the true ones in the third world, but success does not rise within
+$U$: the waiting trials cost about 15 of 100 attempts, and a planner that prepares just before gains little from
+knowing that a condition lasts longer. In the selector few of them are played, because they run only when the nodes
+arm plays. In PAI-Society the selector still loses: the durations keep changing (up to 28 times in 100 attempts), and
+each change sets the nodes arm back, so the selector elects an arm in 8 series of 24 instead of 19. Changing a
+duration only when the new one beats the current one by the same factor (hysteresis) does not help: with hundreds of
+trials the evidence of a model that fits the world badly swings by far more than $\ln 10$. A macro-action of
+PAI-Society is not a short step, and a duration counted in actions describes it badly. The options stay off.
+
+\begin{table}[t]
+\centering\small
+\caption{Learning how long a condition lasts: difference in success (points) with minus without, series 200--223
+(synthetic worlds) and 100--123 (PAI-Society), all attempts / last 30, $U$ with $k = 2$. First: durations alone.
+Waiting: trials that wait on purpose and a Bayes factor of 10. Hysteresis: a duration changes only if the new one
+beats the current one by the same factor.}
+\label{tab:duration}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccc}
+\toprule
+Case & Method & First & Waiting & Hysteresis \\
+\midrule
+Third world & nodes & $+0.3 \pm 5.3$ / $-0.0 \pm 6.1$ & $-7.9 \pm 9.8$ / $-6.5 \pm 11.3$ & $-7.7 \pm 9.7$ / $-8.2 \pm 11.4$ \\
+ & selector & $-2.5 \pm 2.3$ / $-1.0 \pm 2.4$ & $-3.8 \pm 5.5$ / $-4.3 \pm 7.7$ & $-4.5 \pm 5.4$ / $-4.6 \pm 7.9$ \\
+Chain world & nodes & $-0.1 \pm 0.8$ / $+0.4 \pm 2.9$ & $-5.4 \pm 5.3$ / $-2.8 \pm 5.8$ & $-5.3 \pm 5.3$ / $-2.6 \pm 5.7$ \\
+ & selector & $-0.2 \pm 0.6$ / $-0.7 \pm 1.1$ & $+3.3 \pm 5.8$ / $+5.1 \pm 9.2$ & $+3.3 \pm 5.8$ / $+5.1 \pm 9.2$ \\
+Boulder on lever, prize & nodes & $-3.3 \pm 9.0$ / $+0.7 \pm 14.0$ & $-2.5 \pm 11.8$ / $+6.5 \pm 16.2$ & $-1.2 \pm 11.4$ / $+4.0 \pm 18.1$ \\
+ & selector & $-9.4 \pm 5.3$ / $-20.8 \pm 10.6$ & $-12.4 \pm 7.2$ / $-21.9 \pm 10.3$ & $-13.2 \pm 8.5$ / $-21.1 \pm 12.2$ \\
+Boulder on lever, shaped & nodes & $-2.7 \pm 8.1$ / $-4.2 \pm 12.1$ & $+4.4 \pm 9.9$ / $+1.5 \pm 14.4$ & $+4.5 \pm 10.5$ / $-1.4 \pm 17.1$ \\
+ & selector & $-2.2 \pm 4.0$ / $-7.2 \pm 8.0$ & $-3.0 \pm 2.9$ / $-6.0 \pm 4.1$ & $-3.4 \pm 3.6$ / $-5.6 \pm 7.1$ \\
+Heavy boulder, prize & nodes & $+0.3 \pm 0.4$ / $+1.4 \pm 1.8$ & $-1.4 \pm 4.0$ / $+0.0 \pm 5.5$ & $-1.3 \pm 3.6$ / $+0.3 \pm 5.2$ \\
+ & selector & $-0.7 \pm 1.0$ / $-1.0 \pm 0.8$ & $-1.5 \pm 2.1$ / $-1.8 \pm 3.3$ & $-1.5 \pm 2.1$ / $-1.8 \pm 3.3$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 
 \clearpage
 \section{Discussion}\label{sec:discussion}
@@ -1303,7 +1351,7 @@ without planning over several steps. The first world turned out to be strongly b
 every goal in 84--100\% of the episodes), which favours learners of usefulness; Section~\ref{sec:chain} adds
 a world where this does not work. There the agent still knows which kinds of rules can exist. The packets
 (Section~\ref{sec:packets}) assume that a preparation counts only for the very next action and that an action has a single prerequisite; the nodes
-(Section~\ref{sec:nodes}) lift the second limit but not the first. All three chain worlds were written by the same author. PAI-Society (Section~\ref{sec:society}) is a program written
+(Section~\ref{sec:nodes}) lift the second limit; learning the duration of a condition did not lift the first (Section~\ref{sec:selfix}). All three chain worlds were written by the same author. PAI-Society (Section~\ref{sec:society}) is a program written
 for other purposes, but by the same author, and its macro-actions and observed quantities were chosen by us; the
 partner there always follows fixed rules. The selector (Section~\ref{sec:selector}) was compared with the best single
 method chosen after the runs, on series already used for the single methods, and its learning costs about three times
@@ -1317,8 +1365,9 @@ can help by asking or by trying. The agent repeats the action until the partner 
 exhausted and the same action no longer raises cooperation.
 
 \paragraph{Better nodes, faster selector.} Nodes proposed by the packets found did not help on new series
-(Section~\ref{sec:nodes2}); learning how long a condition lasts, instead of assuming that it counts only just before,
-is still to be tried. The selector should share the deliberate exploration of its arms (the pairs tried on purpose
+(Section~\ref{sec:nodes2}), and neither did learning how long a condition lasts (Section~\ref{sec:selfix}); keeping
+every duration with its posterior weight, instead of choosing one, would remove the jumps but not a model that fits
+badly, and is still to be tried. The selector should share the deliberate exploration of its arms (the pairs tried on purpose
 by packets), so that splitting the attempts does not slow down the arm that needs it, and its arms should update their
 beliefs with each trial instead of relearning from all trials, so that long tasks stay cheap. One graph of the
 actions, holding the link probabilities of the refutation, the packets and the nodes, would give all arms one state
