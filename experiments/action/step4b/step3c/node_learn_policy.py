@@ -56,7 +56,7 @@ class NodeLearnPolicy(NodePlanPolicy):
     def features(self, s, k):
         """Features of every hypothesis of k: in-order from the learned need when k is in self.need."""
         if k in self.need:
-            ok = in_order(k, ages(self.done), self.need, self.dur)
+            ok = in_order(k, ages(self.done), self.need)
             return node_features(s, k, self.memory, ok, self.K, self.grid,
                                  self.needs_conds, self.fades_conds, self.recency, self.fade_factor, self.F)
         return super().features(s, k)
@@ -68,7 +68,7 @@ class NodeLearnPolicy(NodePlanPolicy):
             self.memory = (-1, (), False)
             self.done = ()
             for s, k, y in attempt:
-                ok = in_order(k, ages(self.done), self.need, self.dur)
+                ok = in_order(k, ages(self.done), self.need)
                 X = self.features(s, k)
                 self.belief.observe(k, X, y)
                 pred, level, _, _ = self.rules_of(k, self.belief.map_index(k))
@@ -100,14 +100,12 @@ class NodeLearnPolicy(NodePlanPolicy):
     def start_episode(self, s, goal):
         """Reset the episode, learn from previous attempts, replay and raise links if the need changed."""
         old = {k: list(v) for k, v in self.need.items()}
-        old_dur = dict(self.dur)
         super().start_episode(s, goal)
-        if self.need != old or self.dur != old_dur:
+        if self.need != old:
             self.replay()
             self.believe()
             self.raise_links()
         self.memory = (-1, (), False)
         self.done = ()
-        if not getattr(self, "probing", False):                     # keep a waiting trial queued by NodePolicy
-            self.nqueue = []
+        self.nqueue = []
         self.noop = set()

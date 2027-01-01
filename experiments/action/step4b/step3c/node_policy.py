@@ -1,7 +1,7 @@
 """Node policy: guesses single and double conditions from action links, then plans through the learned needs."""
 import numpy as np
 
-from conditions import EvidenceCache, ages, in_order, learn, learn_durations, route
+from conditions import EvidenceCache, ages, in_order, learn, route
 from packet_policy import PacketPolicy
 from tied_refute import tied_pred
 from world import goal_distance
@@ -40,9 +40,9 @@ def guess_need(cands):
     return need
 
 
-def guard(k, need, done, dur=None):
+def guard(k, need, done):
     """Actions to do before k so it can be done in order: route plus k."""
-    r = route(k, need, ages(done), dur=dur)
+    r = route(k, need, ages(done))
     return r + [k] if r is not None else [k]
 
 
@@ -50,8 +50,7 @@ class NodePolicy(PacketPolicy):
     """PacketPolicy that learns condition needs from failures and plans actions that satisfy them."""
 
     def __init__(self, *args, conditions=None, guess_index=0, from_packets=False, start="empty", use_guard=True, raise_double=True,
-                 consistent_learn=False, learn_duration=False, wait_probes=False, probe_every=4, probe_max=6,
-                 probe_gaps=(1, 2, 3), dur_bf=1.0, dur_hyst=False, **kwargs):
+                 **kwargs):
         super().__init__(*args, **kwargs)
         if guess_index == "all":
             self.cand = sorted(set().union(*(guess_candidates(g, self.ids) for g in conditions["guesses"])))
@@ -64,21 +63,6 @@ class NodePolicy(PacketPolicy):
         self.nqueue = []
         self.need_log = []
         self.ev_cache = EvidenceCache()                             # rows of Evidence already built (exact)
-        self.consistent_learn = consistent_learn                    # True: no add/drop oscillation in learn()
-        self.learn_duration = learn_duration                        # True: learn how long each condition lasts
-        self.dur = {}
-        self.dur_log = []
-        self.wait_probes = wait_probes                              # True: queue waiting trials on purpose
-        self.probe_every = probe_every                              # start a probe every probe_every attempts
-        self.probe_max = probe_max                                  # probes per preparation action
-        self.probe_gaps = tuple(probe_gaps)                         # neutral actions between prep and action
-        self.dur_bf = dur_bf                                        # Bayes factor a duration must beat d = 1 by
-        self.dur_hyst = dur_hyst                                    # True: ... must beat the current d by
-        self.probing = False                                        # True while a waiting trial is being followed
-        self.probe_count = {}                                       # probes done per preparation action
-        self.probe_log = []                                         # record of the waiting trials started
-        self.probe_done = 0                                         # waiting trials followed to the end
-        self.probe_rng = np.random.default_rng(kwargs.get("seed", 0) + 5)
         self.raise_double = raise_double                            # False: double alternatives are left to the guard
         self.use_guard = use_guard                                  # False: the nodes only raise the planner's belief
 
@@ -89,49 +73,15 @@ class NodePolicy(PacketPolicy):
             self.add_packet_candidates()
         if len(self.history) > 1:
             new = learn(self.history, self.need, self.K, self.expected(), self.cand, z_link=self.z_link,
-                        cache=self.ev_cache, consistent=self.consistent_learn, dur=self.dur)
+                        cache=self.ev_cache)
             if new != self.need:
                 self.need_log.append({"attempt": len(self.history) - 1,
                                       "need": {self.ids[k]: [[self.ids[a] for a in alt] for alt in alts]
                                                for k, alts in new.items()}})
                 self.need = new
-            if self.learn_duration:
-                new_dur = learn_durations(self.history, self.need, self.K, self.expected(), self.dur,
-                                          cache=self.ev_cache, min_log_bf=float(np.log(self.dur_bf)),
-                                          against_current=self.dur_hyst)
-                if new_dur != self.dur:
-                    self.dur_log.append({"attempt": len(self.history) - 1,
-                                         "dur": {self.ids[a]: d for a, d in sorted(new_dur.items())}})
-                    self.dur = new_dur
             self.raise_links()
         self.done = ()
         self.nqueue = []
-        self.probing = False
-        if self.learn_duration and self.wait_probes and len(self.history) > 1 \
-                and (len(self.history) - 1) % self.probe_every == 0:
-            self.start_probe()
-
-    def start_probe(self):
-        """Queue a waiting trial: the preparation of an action, some neutral actions, then the action.
-        Returns the sequence, or None when no target or no enough neutral actions."""
-        preps = {alt[-1] for alts in self.need.values() for alt in alts}
-        targets = [(k, alt[-1]) for k in sorted(self.need) for alt in self.need[k]
-                   if len(alt) == 1 and self.probe_count.get(alt[0], 0) < self.probe_max]
-        if not targets:
-            return None
-        k, a = min(targets, key=lambda t: self.probe_count.get(t[1], 0))
-        n = self.probe_count.get(a, 0)
-        g = self.probe_gaps[n % len(self.probe_gaps)]
-        pool = [j for j in range(self.K) if j not in (a, k) and j not in self.need and j not in preps]
-        if len(pool) < g:
-            return None
-        fill = [int(j) for j in self.probe_rng.choice(pool, size=g, replace=False)]
-        seq = guard(a, self.need, (), self.dur) + fill + [k]
-        self.nqueue = [int(j) for j in seq]
-        self.probing = True
-        self.probe_count[a] = n + 1
-        self.probe_log.append({"attempt": len(self.history) - 1, "prep": self.ids[a], "action": self.ids[k], "gap": g})
-        return seq
 
     def add_packet_candidates(self):
         """Every consecutive pair (a, b) of every packet in self.packets becomes the single candidate (b, (a,))
@@ -180,23 +130,16 @@ class NodePolicy(PacketPolicy):
         if self.exploring and self.wrong < self.max_wrong:
             return super().act(s, goal)
         if self.nqueue:
-            a = int(self.nqueue.pop(0))
-            if not self.nqueue and self.probing:
-                self.probing = False
-                self.probe_done += 1
-            return a
+            return int(self.nqueue.pop(0))
         k = super().act(s, goal)
-        seq = guard(k, self.need, self.done, self.dur) if self.use_guard else [k]
+        seq = guard(k, self.need, self.done) if self.use_guard else [k]
         self.nqueue = seq[1:]
         return int(seq[0])
 
     def observe(self, s, k, s_next, goal):
         """Record whether k was in order, update the belief, and clear the queue on a big regression."""
-        ok = in_order(int(k), ages(self.done), self.need, self.dur)
+        ok = in_order(int(k), ages(self.done), self.need)
         super().observe(s, k, s_next, goal)
         self.done = ((int(k), ok),) + self.done
-        if goal_distance(s_next, goal, self.variables) - goal_distance(s, goal, self.variables) > self.margin \
-                and not self.probing:
+        if goal_distance(s_next, goal, self.variables) - goal_distance(s, goal, self.variables) > self.margin:
             self.nqueue = []
-        if not self.nqueue:
-            self.probing = False

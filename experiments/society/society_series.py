@@ -117,11 +117,7 @@ def run_series(job):
         runs.append(play(env, pol, perm, seed))
     return {"series": s, "runs": runs, "choice": getattr(pol, "choice_log", None), "obs_ms": getattr(pol, "observe_ms", None),
             "freeze": getattr(pol, "freeze_log", None), "elect": getattr(pol, "elect_log", None),
-            "noop_avoided": getattr(pol, "noop_avoided", None),
-            "nodes_need": getattr(getattr(pol, "arms", {}).get("nodes"), "need_log", None),
-            "nodes_dur": getattr(getattr(pol, "arms", {}).get("nodes"), "dur_log", None),
-            "nodes_probes": [len(getattr(getattr(pol, "arms", {}).get("nodes"), "probe_log", [])),
-                             getattr(getattr(pol, "arms", {}).get("nodes"), "probe_done", 0)]}
+            "noop_avoided": getattr(pol, "noop_avoided", None)}
 
 
 def summary(res):

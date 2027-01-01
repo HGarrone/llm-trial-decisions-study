@@ -206,6 +206,9 @@ paper (`paper/main.pdf`) and, step by step, in the original development branch (
         threshold of ln 10 = 2.3 hardly acts; in PAI a "condition lasting d actions" is the wrong model (a
         macro-action is not a short step). Verdict: N4 with waiting trials and hysteresis is not promising either;
         options stay off, no final measure.
+  - [x] Code removed (2027-01-01, rule of the author: failed trials go to the log and the paper, not into the code):
+        the durations, waiting trials, hysteresis and the consistent-learning options are gone from the code; it is
+        in commit b092bfa for anyone who wants to rerun them. Results files and COMPITO files stay as records.
   - [ ] *Weighted durations* (the author 2027-01-01: to try after the hysteresis; "ricordiamoci perché potrebbe
         peggiorare"): keep every d with its posterior weight, so "the condition still holds after t actions" is a
         probability, with inertia and no jumps (Bayesian model averaging). Why it may be worse: (1) the planner may
