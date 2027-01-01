@@ -108,5 +108,6 @@ class NodeLearnPolicy(NodePlanPolicy):
             self.raise_links()
         self.memory = (-1, (), False)
         self.done = ()
-        self.nqueue = []
+        if not getattr(self, "probing", False):                     # keep a waiting trial queued by NodePolicy
+            self.nqueue = []
         self.noop = set()

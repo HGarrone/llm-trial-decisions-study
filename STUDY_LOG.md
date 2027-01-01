@@ -166,9 +166,56 @@ paper (`paper/main.pdf`) and, step by step, in the original development branch (
         the guard skip a preparation that was needed. (2) In PAI-Society a macro-action is not a short step: a
         duration counted in actions has less meaning there. The test is fair (same series, same job, same code with
         the option off identical to before).
-  - [ ] Corrected test, proposed: trials that wait on purpose (like the deliberate pairs of the packets: do the
-        preparation, then 1–3 other actions, then the action) and a prior that keeps d = 1 unless the evidence is
-        strong (for example a Bayes factor above 10); then the same development measure. Waiting for the author.
+  - [x] Corrected test (agreed 2027-01-01; the author: the waiting trials were an obvious need of the first design).
+        *Waiting trials*: every `probe_every` = 4 attempts the nodes arm queues the preparation a of a learned
+        condition, then g = 1, 2, 3 neutral actions (not in the need, not preparations, chosen at random), then the
+        action k that needs a; at most `probe_max` = 6 per preparation. *Bayes-factor prior*: a d above 1 is kept only
+        if its log evidence beats d = 1 by ln 10 (`learn_durations(..., min_log_bf)`). Options `wait_probes`,
+        `probe_every`, `probe_max`, `probe_gaps`, `dur_bf` in `node_policy.py` (Qwen4, `COMPITO_29.md`, with test);
+        variants `nodes-v2w`, `sel4v2enw`. Two integration faults found by Claude with a trace and fixed (one line
+        each): `NodeLearnPolicy.start_episode` emptied the queue right after the probe was queued, and
+        `NodePlanPolicy.act` plans by itself and never read the queue (so at first 0 probes of 24 were carried out).
+        After the fix: option off = same results (8 series); third world 200–207: 5–22 probes carried out per
+        series, learned durations much nearer the true ones (say_name and eye_contact 2 in 4 series of 8, sit_near 4
+        in 2, the true 1s always 1; still wrong: calm_gesture mostly 1 instead of 2, two spurious long durations).
+  - [x] Development measure (same series and cases as above), paired differences with − without (nodes-v2 / sel4v2en),
+        all attempts / last 30: nodes-v2w third world −7.9 ± 9.8 / −6.5 ± 11.3, chain world −5.4 ± 5.3 / −2.8 ± 5.8,
+        PAI masso_leva P −2.5 ± 11.8 / +6.5 ± 16.2, W +4.4 ± 9.9 / +1.5 ± 14.4, masso_pesante P −1.4 ± 4.0 / +0.0 ±
+        5.5; sel4v2enw third world −3.8 ± 5.5 / −4.3 ± 7.7, chain world +3.3 ± 5.8 / +5.1 ± 9.2, PAI masso_leva P
+        −12.4 ± 7.2 / −21.9 ± 10.3, W −3.0 ± 2.9 / −6.0 ± 4.1, masso_pesante P −1.5 ± 2.1 / −1.8 ± 3.3. Probes carried
+        out per series: nodes alone about 15 of 19 (synthetic worlds) and 7 of 8 (PAI); in the selector only 2–3,
+        because a probe runs only when the nodes arm plays. Time per series about equal (third world 8.3 → 7.6 s),
+        except the selector in masso_leva P (3.1 → 5.3 s).
+  - [x] Cause, method or test? For the nodes alone: the probes cost about 15 of 100 attempts, and in these worlds a
+        right duration saves little (the planner already does the preparation just before), so no gain within U.
+        For the selector in PAI masso_leva: not the probes (1.6 per series) but durations that keep changing (2–28
+        changes in 100 attempts; pull 4, push 2, go_boulder 2–4): every change replays the nodes arm, which becomes
+        unstable: the selector elects an arm in 8 series of 24 against 19, the nodes arm in 3 against 10. The Bayes factor compared each d with
+        d = 1, not with the d already chosen, so near ties jump back and forth.
+  - [x] *Hysteresis* (the author 2027-01-01: "isteresi o una variazione pesata ... che abbia inerzia"): a duration
+        changes only if the new d beats the current d by a Bayes factor of 10 (`learn_durations(...,
+        against_current=True)`, option `dur_hyst`, Claude; variants `nodes-v2h`, `sel4v2enh`); same measure, paired
+        against nodes-v2 / sel4v2en, all / last 30: nodes-v2h third world −7.7 ± 9.7 / −8.2 ± 11.4, chain world
+        −5.3 ± 5.3 / −2.6 ± 5.7, PAI masso_leva P −1.2 ± 11.4 / +4.0 ± 18.1, W +4.5 ± 10.5 / −1.4 ± 17.1, masso_pesante
+        P −1.3 ± 3.6 / +0.3 ± 5.2; sel4v2enh third world −4.5 ± 5.4 / −4.6 ± 7.9, chain world +3.3 ± 5.8 / +5.1 ± 9.2,
+        PAI masso_leva P −13.2 ± 8.5 / −21.1 ± 12.2, W −3.4 ± 3.6 / −5.6 ± 7.1, masso_pesante P −1.5 ± 2.1 / −1.8 ±
+        3.3. Time per series as without hysteresis (within 1 s). In masso_leva P the value changes of the durations
+        fall only from 9.0 to 6.1 per series, the need changes stay about 10 (7 without durations), the selector
+        elects an arm in 7 series of 24 (19 without durations). Cause: the method. With hundreds of rows the log
+        evidence of a model that describes the world badly swings by tens of units from one attempt to the next, so a
+        threshold of ln 10 = 2.3 hardly acts; in PAI a "condition lasting d actions" is the wrong model (a
+        macro-action is not a short step). Verdict: N4 with waiting trials and hysteresis is not promising either;
+        options stay off, no final measure.
+  - [ ] *Weighted durations* (the author 2027-01-01: to try after the hysteresis; "ricordiamoci perché potrebbe
+        peggiorare"): keep every d with its posterior weight, so "the condition still holds after t actions" is a
+        probability, with inertia and no jumps (Bayesian model averaging). Why it may be worse: (1) the planner may
+        redo a preparation just in case, making sequences longer exactly where long durations should shorten them;
+        (2) if a duration counted in actions describes PAI badly, averaging wrong models gives a smooth wrong answer,
+        it removes the instability, not the error; (3) inertia slows learning when the true duration differs from
+        the belief; (4) it touches three parts (condition rule, planner, evidence regression: from yes/no to
+        probabilities), with more room for errors and possibly more time.
+  - [ ] *Shared exploration* (priority of the author): probes and deliberate pairs of the packets also when another
+        arm plays; it is the reason the selector carried out only 2–3 probes. With the shared graph.
 - [ ] Next: graph view and decomposer (packets as macro-actions, the selector starts again), with the numeric
       world as one of its tests (the author: a numeric-predictor world only together with other pieces).
 

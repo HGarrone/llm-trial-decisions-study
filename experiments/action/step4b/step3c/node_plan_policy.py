@@ -32,6 +32,12 @@ class NodePlanPolicy(NodePolicy):
         """First action of the best sequence planned on one sampled structure, through the learned needs."""
         if self.exploring and self.wrong < self.max_wrong:
             return PacketPolicy.act(self, s, goal)
+        if getattr(self, "probing", False) and self.nqueue:        # follow a waiting trial to its end
+            a = int(self.nqueue.pop(0))
+            if not self.nqueue:
+                self.probing = False
+                self.probe_done += 1
+            return a
         if not self.need:
             return TiedRefutePolicy.act(self, s, goal)
         K = self.K

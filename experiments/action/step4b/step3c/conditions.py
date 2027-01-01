@@ -261,22 +261,28 @@ def learn(history, need, K, G, tested, z_link=2.5, n_min=2, useful=0.6, cache=No
     return new
 
 
-def learn_durations(history, need, K, G, dur=None, max_d=4, cache=None):
+def learn_durations(history, need, K, G, dur=None, max_d=4, cache=None, min_log_bf=0.0, against_current=False):
     """For every action that is the last action of an alternative in need, choose its duration d in 1..max_d with
     the highest log evidence (other durations fixed; ties: the smaller d). One pass in sorted order of the actions.
+    A d above 1 is kept only if its log evidence beats that of d = 1 by at least min_log_bf (ln of a Bayes factor);
+    with against_current, the current d of the action (1 if none) takes the place of d = 1 (hysteresis).
     Returns a new dict with an entry for each such action."""
     new = dict(dur or {})
     preps = sorted({alt[-1] for alts in need.values() for alt in alts})
     for a in preps:
         best = None
         best_d = None
+        le1 = None
+        ref = int(new.get(a, 1)) if against_current else 1
         for d in range(1, max_d + 1):
             trial = dict(new)
             trial[a] = d
             le = Evidence(history, need, K, G, cache=cache, dur=trial).log_evidence()
+            if d == ref:
+                le1 = le
             if best is None or le > best:
                 best, best_d = le, d
-        new[a] = best_d
+        new[a] = best_d if best - le1 >= min_log_bf else ref
     return new
 
 

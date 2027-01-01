@@ -1,6 +1,6 @@
 import numpy as np
 
-from node_policy import NodePolicy, guess_candidates
+from node_policy import NodePolicy, guess_candidates, guard
 
 V = ["hunger", "trust", "calm", "attention", "cooperation"]
 rules = {"a2_wrong": -0.25, "a3_wrong": -0.25, "context_wrong": -0.25, "loss_factor": 1.0, "fade_factor": 0.6,
@@ -74,5 +74,26 @@ r2 = np.random.default_rng(23)
 a1 = [attempt(p1, r1) for _ in range(5)]
 a2 = [attempt(p2, r2) for _ in range(5)]
 assert a1 == a2, (a1, a2)
+
+# 5. wait_probes=True: start_probe builds a waiting trial
+p = make(learn_duration=True, wait_probes=True)
+p.need = {4: [(1,)]}
+p.history = [[], []]
+seq = p.start_probe()
+g0 = guard(1, p.need, (), p.dur)
+assert seq[:len(g0)] == g0, seq
+assert seq[len(g0) - 1] == 1, seq
+fill = seq[len(g0):len(seq) - 1]
+assert 1 <= len(fill) <= 3, fill
+for j in fill:
+    assert j not in (1, 4) and j not in p.need, fill
+assert seq[-1] == 4, seq
+assert p.probing, p.probing
+assert p.probe_count[1] == 1, p.probe_count
+assert p.nqueue == seq, (p.nqueue, seq)
+assert len(p.probe_log) == 1, p.probe_log
+for _ in range(p.probe_max - 1):
+    p.start_probe()
+assert p.start_probe() is None
 
 print("OK")
