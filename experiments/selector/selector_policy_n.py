@@ -33,7 +33,7 @@ class SelectorPolicy:
     def __init__(self, name, variables, ids, texts, rules, answers=None, seed=0, mode="select",
                  arms=("order", "bandit"), prior_weight=4.0, bias=0.05,
                  freeze=False, freeze_p=0.05, freeze_min=3, freeze_draws=400, elect=False, elect_p=0.95,
-                 elect_min=10, avoid_noop=False, node_kwargs=None,
+                 elect_min=10, avoid_noop=False, case_prior=None, packet_memory=None, node_kwargs=None,
                  **packet_kwargs):
         arms = list(arms)
         for a in arms:
@@ -84,6 +84,8 @@ class SelectorPolicy:
         self.elect_p = elect_p
         self.elect_min = elect_min
         self.avoid_noop = avoid_noop
+        self.case_prior = case_prior or {}
+        self.packet_memory = packet_memory
         self.rng = np.random.default_rng(seed + 1)
         self.frng = np.random.default_rng(seed + 2)
         self.noop = set()
@@ -167,6 +169,13 @@ class SelectorPolicy:
         self.current = None
         self.last_state = None
         self.noop = set()
+        if self.packet_memory:
+            index = {name: i for i, name in enumerate(self.arms["order"].ids)}
+            packs = {tuple(index[n] for n in p) for p in self.packet_memory if len(p) >= 2
+                     and all(n in index for n in p)}
+            for name in ("order", "nodes"):
+                if name in self.arms:
+                    self.arms[name].packets |= packs
 
     def order_score(self):
         """How much the order arm believes that some action works only right after another, in [0, 1]."""
@@ -195,7 +204,8 @@ class SelectorPolicy:
         best_t = None
         for arm in self.active:
             a, b = self.arm_prior(arm, q)
-            t = self.rng.beta(a + self.wins[arm], b + self.plays[arm] - self.wins[arm])
+            cw, cp = self.case_prior.get(arm, (0.0, 0.0))
+            t = self.rng.beta(a + self.wins[arm] + cw, b + self.plays[arm] - self.wins[arm] + (cp - cw))
             if arm == "order":
                 t += self.bias
             if best is None or t > best_t:
@@ -222,7 +232,9 @@ class SelectorPolicy:
         draws = []
         for arm in self.active:
             a, b = self.arm_prior(arm, q)
-            d = self.frng.beta(a + self.wins[arm], b + self.plays[arm] - self.wins[arm], size=self.freeze_draws)
+            cw, cp = self.case_prior.get(arm, (0.0, 0.0))
+            d = self.frng.beta(a + self.wins[arm] + cw, b + self.plays[arm] - self.wins[arm] + (cp - cw),
+                               size=self.freeze_draws)
             if arm == "order":
                 d = d + self.bias
             draws.append(d)

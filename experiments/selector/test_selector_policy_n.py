@@ -136,4 +136,23 @@ for kwargs in (dict(arms=("order", "xyz")), dict(arms=("bandit",)), dict(mode="r
     except ValueError:
         pass
 
+# 5. case_prior pseudo-counts: a strong prior on "bandit" makes choose() almost always pick it,
+#    without touching the real win/play counters
+p = make_n(arms=("order", "bandit"), case_prior={"bandit": [60.0, 60.0], "order": [0.0, 60.0]})
+picked = [p.choose() for _ in range(20)]
+assert sum(1 for c in picked if c == "bandit") >= 18, picked
+assert p.wins == {"order": 0, "bandit": 0}
+assert p.plays == {"order": 0, "bandit": 0}
+
+# 6. packet_memory: known packets of length >= 2 are added to the order and nodes arms' packets
+p = make_n(arms=("order", "bandit"), packet_memory=[["a", "c"], ["b", "z"], ["d"]])
+assert p.arms["order"].packets == {(0, 2)}, p.arms["order"].packets
+
+# 7. with the new options at their defaults the behaviour is unchanged
+p1 = make_n(seed=4)
+p2 = make_n(seed=4, case_prior=None, packet_memory=None)
+c1 = [p1.choose() for _ in range(15)]
+c2 = [p2.choose() for _ in range(15)]
+assert c1 == c2, (c1, c2)
+
 print("OK")

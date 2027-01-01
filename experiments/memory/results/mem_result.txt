@@ -1,0 +1,13 @@
+A   success all 100  39.7  first 30  20.8  last 30  54.3   ms/decision 7.37
+E   success all 100  55.0  first 30  37.8  last 30  64.7   ms/decision 7.19
+PC  success all 100  59.6  first 30  37.1  last 30  72.5   ms/decision 6.98
+F   success all 100  59.2  first 30  39.0  last 30  69.2   ms/decision 6.88
+E - A, all 100: +15.3 ± 12.1   (series better/worse/same 19/5/0)
+E - A, first 30: +16.9 ± 14.0   (series better/worse/same 16/6/2)
+E - A, last 30: +10.4 ± 14.5   (series better/worse/same 9/11/4)
+PC - A, all 100: +19.9 ± 10.1   (series better/worse/same 19/5/0)
+PC - A, first 30: +16.2 ± 10.9   (series better/worse/same 16/8/0)
+PC - A, last 30: +18.2 ± 12.4   (series better/worse/same 16/5/3)
+F - A, all 100: +19.5 ± 11.2   (series better/worse/same 19/5/0)
+F - A, first 30: +18.2 ± 13.3   (series better/worse/same 15/8/1)
+F - A, last 30: +14.9 ± 12.1   (series better/worse/same 15/5/4)

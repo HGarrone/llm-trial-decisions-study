@@ -297,8 +297,57 @@ paper (`paper/main.pdf`) and, step by step, in the original development branch (
 - [ ] (Closed 2027-01-01, not done) Next: graph view and decomposer (packets as macro-actions, the selector starts again), with the numeric
       world as one of its tests (the author: a numeric-predictor world only together with other pieces).
 
-- **Project closed (2027-01-01).** Article finished (graph of conditions in Section 8.3 and in the conclusion);
-      the only step left is the Zenodo v2.0 upload by the author, with the DOI to be recorded here and in the README.
+  - [x] Step 3, the graph as a review after the first round (the author's idea, 2027-01-01): the selector
+        (`sel4v2en`) plays 100 attempts as always; then it builds the graph once from all its attempts, with labels
+        given in hindsight (EM on the whole series, started from the trained effect model), and reviews it (failed
+        steps explained by a missing prerequisite or not, loops, AND/OR counts, pairs never tried); in 50 more
+        attempts it corrects the action of whatever arm plays (missing preparation first), the labels and the graph
+        updated every 10 attempts; optionally it probes 10 unexplored pairs. Code by Qwen4 (COMPITO_38, 39), kept in
+        the scratch folder. Third world, series 200–223, 150 attempts, first 100 identical in the three conditions
+        (checked). Round 2 success: control 66.3 ± 14.8%, graph guard 63.8 ± 14.5%, guard + probes 53.8 ± 12.6%;
+        paired with the control: guard −2.5 ± 3.0 points (7 series better, 10 worse), probes −12.6 ± 3.7 (0 better,
+        21 worse); 7.8 / 7.8 / 7.2 ms per decision; wall time 1013 s for the three together on 8 workers (the cost of
+        building the graph was not timed apart). Diagnosis: the hindsight labels are right in 72.0% of the steps, no
+        better than the trained model alone (73%): seeing the whole series adds nothing to the question "did this
+        step work". The graph explains 50 of 269 failed steps per series (219 unexplained), its prerequisites have
+        precision 0.30 and recall 0.16; it changes at 2.7 of 4 updates (stable, unlike step 2). The probes aim at the
+        actions with most unexplained failures, which are mostly label noise, and cost attempts. Cause: the labels,
+        not the way the graph is used. Verdict: no gain.
+  - [x] Graph as a readable memory (2027-01-01, representation only): arcs "a then b" counted in the winning
+        attempts; an arc is certain if it is in at least half of them (the target reached is the only thing observed
+        without error). Control series 200–223, 150 attempts: 3.6 certain arcs per series (23 series with wins), 45%
+        of them true preparations against 7% of all arcs played; union over the series 35 arcs, precision 0.29,
+        recall 0.77 (10 of 13 true preparations), against the LLM's guess (three answers) 81 pairs, precision 0.09,
+        recall 0.54. Script `an_route_graph.py` (scratch). **Decision of the author: the graphs are abandoned** (no
+        help on the uncertain actions); the article keeps the method found before 2027-01-01 and mentions the graph
+        tests briefly.
+- [x] **Memory of similar cases** (agreed 2027-01-01, run 2027-01-01 evening; result below). The learned
+      beliefs carry little on the links but probably much on the effects (same rules, partner scale only). Memory per
+      goal (6 goals, 4 training series each, 200–223, 100 attempts): effects = learned effect of every action
+      (`TiedBelief.effect_means`, most played arm, mean over the 4 series) in place of the LLM's guess of the effects,
+      same uncertainty; packets = union of the packets found, given ready at the start; cases = wins and plays of
+      every arm as pseudo-counts of the selector's Thompson sampling (`case_prior`, weight of one series). New series
+      224–247 (same goals, new partners), 100 attempts, conditions A (as now), E (effects), PC (packets + cases),
+      F (all three); paired against A on all 100, first 30 and last 30 attempts, U (k = 2), ms per decision, cost
+      of the training (24 × 100 attempts). Code: COMPITO_40 (`effect_means`, Qwen4), COMPITO_41 (`case_prior`,
+      `packet_memory` in the selector, Qwen4), runner option `_memory`, `make_memory.py`, `_an_memory.py`,
+      `run_memory.sh` (Claude); smoke test passed (8 attempts). If it improves it is kept and the project ends;
+      if not, the project ends.
+        **Result** (new series 224–247, 100 attempts, paired with A, U k = 2): A 39.7% (first 30: 20.8, last 30:
+        54.3); E 55.0%, +15.3 ± 12.1 (first 30 +16.9 ± 14.0, last 30 +10.4 ± 14.5); PC 59.6%, +19.9 ± 10.1 (+16.2 ±
+        10.9, +18.2 ± 12.4); F 59.2%, +19.5 ± 11.2 (+18.2 ± 13.3, +14.9 ± 12.1); 19 of 24 series better in each;
+        ms per decision 7.4 / 7.2 / 7.0 / 6.9. Training: 24 series × 100 attempts, 215 s wall time on 8 workers.
+        One goal (5) gains about 50 points with every memory; without it (20 series): E +8.3 ± 10.1, PC +15.1 ± 8.5,
+        F +13.7 ± 9.4. The selector elects an arm in 9/24 series at median attempt 63 (A), 17/24 at attempt 43 (F).
+        Finding: the memory works; packets and cases give the gain on every goal, the learned effects mainly where
+        the LLM's guess of the effects is poor (goal 5); F is not better than PC.
+        **Decision of the author: the full memory (F) is kept.** Code and results in `experiments/memory/` (with
+        README); reproduced from a fresh flat folder built from the repository: series 200–201 of the training and
+        224–225 of the four conditions give the same attempts and the same learned effects, the memory files are
+        identical, all unit tests pass. Paper: Section 8.3 (memory, Table 16), Section 8.4 (graph tests, one
+        paragraph), abstract, contributions, limitations, future work, conclusion.
+- **Project closed (2027-01-01).** The only step left is the Zenodo v2.0 upload by the author, with the DOI to be
+      recorded here and in the README.
 
 ## 2. Tests done (summary; numbers with U, k = 2)
 
@@ -332,6 +381,18 @@ Code: `experiments/action/`, `experiments/society/` (real case). Raw results: `e
 `step4b/step3c/results_cond_*.json`.
 
 ## 3. Ideas not done
+
+- **Graph review with the true labels of the simulator** (2027-01-01): would say whether the review could help if the
+  steps were labelled right; not done: the agent never has those labels; the author closed the graphs.
+- **Win/loss contrast to find the preparations** (2027-01-01): not done: confounded by time (the agent wins more as it
+  learns), no contrast in series that win almost always or never, a weak penalty for a missing preparation (−0.25 of
+  the effect), many pairs for few attempts, and circular when fed back (the winning routes are what the arms already
+  do).
+- **Graph with vector arcs in a space of state nodes** (the author, 2027-01-01): the direction from the estimated start
+  state to the target could guide the choice; not done: actions come as sequences and there is no clear way to treat
+  them as vectors.
+- **Graph memory as the start of similar cases** (2027-01-01): replaced by the memory of beliefs, packets and cases,
+  which keeps the effects (the graph keeps only 3.6 arcs per series).
 
 - Nodes proposed by the trials: done as N2 (section 2), gain in development not confirmed on new series.
 - Selector that concentrates faster on a far better arm: done (A and C, section 2); a weaker prior (B) dropped,
@@ -400,6 +461,13 @@ Code: `experiments/action/`, `experiments/society/` (real case). Raw results: `e
   `effects_cond.json`, `condition_world.py`.
 
 **Methods**
+- *Memory of similar cases*: what the selector learned on earlier series with the same goal, given at the start of a
+  new series: *effects* (learned effect of every action, `TiedBelief.effect_means`), *packets* (ready packets,
+  `packet_memory`), *cases* (wins and plays of every arm as pseudo-counts, `case_prior`); one file per goal
+  `mem_g<goal>.json` (`make_memory.py`). Conditions A (none), E, PC, F (all three, kept).
+- *Graph of conditions* (abandoned): AND/OR rules with durations learned by decision trees on labels "this step
+  worked" (subtask graph inference); tried as the core of the nodes, as a review after the first round, and as a
+  readable memory of the routes to the target (certain arcs: in at least half of the winning attempts).
 - *Conjecture*: the LLM's guess of the effect of every action, 125 typed questions in one pass (DecideKV).
 - *Refutation* (`TiedRefutePolicy`): keeps thousands of hypotheses on the rules of each action, weighs them against
   every trial, plans three actions ahead.

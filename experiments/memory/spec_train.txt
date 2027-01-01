@@ -1,0 +1,1 @@
+coM_train=selector_policy_n.SelectorPolicy:{"_world":"effects_cond.json","_effects":"results/q4_chain_0.json","_answers":"mix_chain_0","_pairs":"q4_chain_0","z_link":2.5,"_conds":"qc_cond","arms":["order","refute","nodes","bandit"],"elect":true,"avoid_noop":true,"node_kwargs":{"raise_double":false,"guess_index":"all","from_packets":true,"avoid_noop":true}}

@@ -88,3 +88,17 @@ class TiedBelief:
             v = v + S[:, 6] / S[6, 6] * (e - v[6])
             w[:, d] = v
         return w, g
+
+    def effect_means(self):
+        """The learned effect of every action, shape (K, 5): for action j, with h = map_index(j), output d is
+        p1 * m1 + (1 - p1) * m0, where m_g is weight 6 of the posterior mean for sign g and p1 the probability of
+        sign 1."""
+        out = np.zeros((self.K, 5))
+        for j in range(self.K):
+            h = self.map_index(j)
+            ss = self.sign_scores(j, h)
+            p1 = 1.0 / (1.0 + np.exp(ss[0] - ss[1]))
+            m0 = (self.Sigma[j][h, 0] @ self.b[j][h, 0])[6]
+            m1 = (self.Sigma[j][h, 1] @ self.b[j][h, 1])[6]
+            out[j] = p1 * m1 + (1.0 - p1) * m0
+        return out

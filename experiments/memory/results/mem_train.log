@@ -1,0 +1,7 @@
+coM_train 50.6 215 s
+goal 0 series [204, 210, 216, 222] packets 15 cases {'order': [22.0, 40.2], 'refute': [18.5, 38.8], 'nodes': [3.2, 16.2], 'bandit': [0.0, 3.8]}
+goal 1 series [205, 211, 217, 223] packets 12 cases {'refute': [4.5, 18.2], 'nodes': [5.5, 21.8], 'order': [29.5, 51.5], 'bandit': [0.0, 7.5]}
+goal 2 series [200, 206, 212, 218] packets 18 cases {'order': [15.5, 35.2], 'bandit': [0.0, 7.0], 'refute': [14.8, 36.0], 'nodes': [4.5, 20.8]}
+goal 3 series [201, 207, 213, 219] packets 11 cases {'nodes': [2.8, 13.5], 'refute': [24.2, 34.2], 'order': [31.0, 47.8], 'bandit': [0.0, 3.5]}
+goal 4 series [202, 208, 214, 220] packets 12 cases {'refute': [4.5, 18.5], 'nodes': [22.0, 36.8], 'order': [16.0, 36.8], 'bandit': [0.0, 7.0]}
+goal 5 series [203, 209, 215, 221] packets 4 cases {'bandit': [0.2, 1.5], 'refute': [52.2, 58.8], 'nodes': [20.8, 25.2], 'order': [8.0, 13.5]}

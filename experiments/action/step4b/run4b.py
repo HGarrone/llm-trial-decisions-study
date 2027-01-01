@@ -26,6 +26,12 @@ def one(job):
     tb = kw.pop("_table", None)
     if tb: kw["table"] = json.load(open(f"results/{tb}.json"))["causes"][str(s)]
     eff = load_effects(world); partners = make_partners(eff, s + 1)
+    mp = kw.pop("_memory", None); parts = kw.pop("_mem_parts", [])  # memory of similar cases (same goal), made by make_memory.py
+    if mp:
+        mp = mp.replace("{g}", str(s % len(eff["goals"]))); mem = json.load(open(mp))
+        if "effects" in parts: args.effect_prior = mp                 # learned effects instead of the LLM's guess
+        if "packets" in parts: kw["packet_memory"] = mem["packets"]
+        if "cases" in parts: kw["case_prior"] = mem["cases"]
     ans = json.load(open(f"results/{af}.json", encoding="utf8"))["runs"][0]["answers"]
     keep = {}
     if "conditions" in eff:                                       # third world: conditions between the actions
@@ -50,7 +56,8 @@ def one(job):
             "watch": [{k: v for k, v in l.items() if k != "path"} for l in getattr(p, "watch_log", [])],
             "choice": getattr(p, "choice_log", None), "obs_ms": getattr(p, "observe_ms", None),
             "freeze": getattr(p, "freeze_log", None), "elect": getattr(p, "elect_log", None),
-            "noop_avoided": getattr(p, "noop_avoided", None)}
+            "noop_avoided": getattr(p, "noop_avoided", None),
+            "effects": {a: {ids[j]: [float(v) for v in row] for j, row in enumerate(q.belief.effect_means())} for a, q in getattr(p, "arms", {}).items() if getattr(q, "belief", None) is not None}}
 def main():
     first, n, w = map(int, sys.argv[1:4]); os.makedirs("r4b", exist_ok=True)
     specs = [a.split("=", 1) for a in sys.argv[4:]]
