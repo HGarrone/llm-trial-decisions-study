@@ -1,4 +1,4 @@
-\begin{thebibliography}{39}
+\begin{thebibliography}{44}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -39,6 +39,12 @@ Alexander Capstick, Rahul~G. Krishnan, and Payam Barnaghi.
 Marc~Peter Deisenroth and Carl~Edward Rasmussen.
 \newblock {PILCO}: A model-based and data-efficient approach to policy search.
 \newblock In \emph{International Conference on Machine Learning}, 2011.
+
+\bibitem[Dempster et~al.(1977)Dempster, Laird, and Rubin]{dempster1977}
+Arthur~P. Dempster, Nan~M. Laird, and Donald~B. Rubin.
+\newblock Maximum likelihood from incomplete data via the {EM} algorithm.
+\newblock \emph{Journal of the Royal Statistical Society: Series B},
+  39\penalty0 (1):\penalty0 1--38, 1977.
 
 \bibitem[Dong et~al.(2025)Dong, Liu, Aloui, Tarokh, and Carlson]{care}
 Juncheng Dong, Yiling Liu, Ahmed Aloui, Vahid Tarokh, and David Carlson.
@@ -118,6 +124,12 @@ Kolby Nottingham, Prithviraj Ammanabrolu, Alane Suhr, Yejin Choi, Hannaneh
   coordination.
 \newblock \emph{arXiv preprint arXiv:2608.18490}, 2026.
 
+\bibitem[Pearl(1988)]{pearl1988}
+Judea Pearl.
+\newblock \emph{Probabilistic Reasoning in Intelligent Systems: Networks of
+  Plausible Inference}.
+\newblock Morgan Kaufmann, 1988.
+
 \bibitem[Pearl(2009)]{pearl2009}
 Judea Pearl.
 \newblock \emph{Causality: Models, Reasoning, and Inference}.
@@ -148,11 +160,26 @@ David Selby et~al.
 \newblock In \emph{NeurIPS Workshop on Bayesian Decision-making and
   Uncertainty}, 2024.
 
+\bibitem[Sohn et~al.(2018)Sohn, Oh, and Lee]{grprop}
+Sungryull Sohn, Junhyuk Oh, and Honglak Lee.
+\newblock Hierarchical reinforcement learning for zero-shot generalization with
+  subtask dependencies.
+\newblock In \emph{Advances in Neural Information Processing Systems 31
+  (NeurIPS)}, 2018.
+
 \bibitem[Sohn et~al.(2020)Sohn, Woo, Choi, and Lee]{msgi}
 Sungryull Sohn, Hyunjae Woo, Jongwook Choi, and Honglak Lee.
 \newblock Meta reinforcement learning with autonomous inference of subtask
   dependencies.
 \newblock \emph{arXiv preprint arXiv:2001.00248}, 2020.
+
+\bibitem[Sohn et~al.(2022)Sohn, Woo, Choi, Qiang, Gur, Faust, and Lee]{mtsgi}
+Sungryull Sohn, Hyunjae Woo, Jongwook Choi, Lyubing Qiang, Izzeddin Gur,
+  Aleksandra Faust, and Honglak Lee.
+\newblock Fast inference and transfer of compositional task structures for
+  few-shot task generalization.
+\newblock In \emph{Proceedings of the 38th Conference on Uncertainty in
+  Artificial Intelligence (UAI)}, volume 180 of \emph{PMLR}, 2022.
 
 \bibitem[{SToM authors}(2025)]{stom}
 {SToM authors}.
@@ -247,5 +274,11 @@ Ruijie Zheng, Ching-An Cheng, Hal Daum{\'e}~III, Furong Huang, and Andrey
 \newblock {PRISE}: {LLM}-style sequence compression for learning temporal
   action abstractions in control.
 \newblock \emph{arXiv preprint arXiv:2402.10450}, 2024.
+
+\bibitem[Zhu et~al.(2025)Zhu, Singh, Jia, and Thomason]{psalm}
+Wang Zhu, Ishika Singh, Robin Jia, and Jesse Thomason.
+\newblock Language models can infer action semantics for symbolic planners from
+  environment feedback.
+\newblock In \emph{Proceedings of NAACL 2025}, pages 8751--8773, 2025.
 
 \end{thebibliography}

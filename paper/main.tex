@@ -61,7 +61,10 @@ single one wins $34.8 \pm 6.1\%$) and $11.6 \pm 7.2$ points more than a selector
 When the improved nodes are far better than the other methods there, the selector first stays $24.4 \pm 8.6$ points
 below them; once every method, inside the selector too, stops repeating such actions, it is within the uncertainty of
 the best method in every case of the real task; in the synthetic world with conditions, given 300 attempts instead of
-100, it ends $9.2 \pm 8.8$ points above packets. On
+100, it ends $9.2 \pm 8.8$ points above packets. A graph of conditions with AND/OR rules, learned as in subtask graph
+inference, recovers the true rules better than any method here (81.7\% agreement against 72.6\%) when it knows which
+steps worked; with labels from a trained effect model it still leads (67.7\% against 57.1\%), but its rules are then too
+noisy to plan with. On
 the first world, packets also beat every bandit ($71.5 \pm 5.3\%$ against $64.8 \pm 4.1\%$).
 \end{abstract}
 
@@ -1324,6 +1327,62 @@ Success does not follow this knowledge either (one series with the least knowled
 another with 0.41, once): the methods win by finding a sequence that works and repeating it. The limit is therefore
 what the methods can represent, more than how the selector chooses among them.
 
+\subsection{A graph of conditions}\label{sec:graph}
+
+The arms learn links between pairs of actions. A graph whose nodes are also the conditions (what produces a
+condition, how long it lasts, which actions need it, with links ``then'', ``and'', ``or'') is what subtask graph
+inference~\cite{msgi} learns: the precondition of every action is an AND/OR rule over other subtasks, found by
+inductive logic programming, in practice a decision tree per action, and a planner such as GRProp~\cite{grprop}
+propagates the value of the goal back along the graph; a graph known in advance can serve as a prior~\cite{mtsgi},
+the role our LLM's guess plays. PSALM~\cite{psalm} has an LLM propose preconditions and effects and corrects them from
+the feedback of the environment. Our trials are interventions in the sense of causal graphs~\cite{pearl2009}, so a
+learned link is causal, and noisy AND and OR gates~\cite{pearl1988} are the classical way to give such rules a
+probability.
+
+\paragraph{Learning the rules.} For every step we take the features ``action $a$ was done, and worked, within the
+last $j$ steps'' ($j = 1$ to 4) and the label ``this action worked''; a decision tree per action gives an OR of AND
+alternatives, with durations. Links are directed (a literal $(a, j)$ in the rule of $b$ is the link $a \to b$; when
+both orders work the two links make one undirected link); we also tried \emph{pair nodes}, ``$a$ then $b$, both
+worked'', so that a rule can depend on the order of two preparations. Whether an action worked is not observed: it
+is the step whose change is nearer the action's effect than the ``wrong'' effect. Table~\ref{tab:graph} measures, on
+the trials of the selector in the third world, how often the learned rule agrees with the true one. With the true
+labels the tree agrees in 81.7\% of the steps, against 72.6\% for the conditions of the nodes and 57.1\% with no rule;
+93\% of the prerequisites it finds are right and it finds the durations (the treat after sitting near: four actions,
+as in the world). Pair nodes add nothing here: the order already counts through ``the preparation worked''. But the
+labels must be estimated, and one step shows little: the change depends on the state, the drift and the
+repetitions. From the LLM's guess of the effects the label is right in 34\% of the steps and the tree is worse than no
+rule; from the refutation's effect model, 64\%. An effect model trained on other series by expectation
+maximisation~\cite{dempster1977} (fit the effect on the steps believed to work, relabel, repeat) labels 73\% of the
+steps of new series right, and the tree then agrees in 67.7\% of the steps, against 57.1\% for the nodes and for no
+rule.
+
+\begin{table}[t]
+\centering\small
+\caption{A graph of conditions, third world, trials of the selector on series 200--211: agreement of the learned rule
+with the true one on the steps of actions that need something (no rule: 57.1\%), and precision of the prerequisites
+found. The labels say whether each step worked; ``trained'' is an effect model learned by EM on series 300--323.}
+\label{tab:graph}
+\begin{tabular}{lccc}
+\toprule
+Labels & Right labels & Agreement of the tree & Precision \\
+\midrule
+True (upper bound) & 100\% & 81.7\% & 0.93 \\
+LLM's guess of the effects & 34\% & 53.1\% & -- \\
+Refutation's effect model & 64\% & 61.0\% & 0.28 \\
+Trained effect model & 73\% & 67.7\% & 0.40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The graph as the core.} We then let the nodes take their conditions and durations from the tree, with the
+trained labels, and the planner read the durations. On series 200--223 this lowers success: nodes $-8.8 \pm 8.9$
+points (last 30: $-9.3 \pm 11.5$), selector $-6.7 \pm 6.4$ ($-5.3 \pm 9.6$), at about the same time per series (nodes
+9.5 against 8.3\,s). With labels right in 73\% of the steps the rules are too noisy to plan with: refitted after every
+attempt they change 19 to 58 times in 100 attempts, and about half of the prerequisites are wrong. The graph is the
+right representation and learns the structure better than the pairs when it knows which steps worked; seeing that,
+from one step of a world with state-dependent effects, is the limit, and it needs a trained effect model better than
+ours.
+
 \clearpage
 \section{Discussion}\label{sec:discussion}
 
@@ -1387,9 +1446,10 @@ exhausted and the same action no longer raises cooperation.
 every duration with its posterior weight, instead of choosing one, would remove the jumps but not a model that fits
 badly, and is still to be tried. The arms of the selector should update their beliefs with each trial instead of relearning from
 all trials, so that long tasks stay cheap. Sharing the exploration of the packets did not help (Section~\ref{sec:selfix}), and the arms already hold almost the same
-beliefs, so one shared state would change little. A graph that helps should hold the conditions themselves as nodes
-(what produces a condition, how long it lasts, which actions need it), keep the knowledge of the structure apart
-from the memory of the sequences that work, and let the ways of deciding read it.
+beliefs, so one shared state would change little. A graph with the conditions as nodes
+learns the structure better when it knows which steps worked (Section~\ref{sec:graph}); to plan with it, it needs a
+better trained effect model, rules that change only when the evidence is clear (for example noisy AND and OR gates
+with a posterior), and the knowledge of the structure kept apart from the memory of the sequences that work.
 
 \paragraph{A decomposer.} The packets found by the trials could become new macro-actions, and the selector would start
 again on the richer set of actions. A task split into elementary actions may need packets; the same task seen through
@@ -1424,6 +1484,13 @@ such an action win $83.6\%$ there, and with the same rule packets and the refuta
 two thirds or more; a selector that applies it to all its arms is within the uncertainty of the best method in every
 case of the real task. Where packets need many deliberate trials it needs more attempts: with 300 it ends above
 packets, at a learning cost that grows with the length of the task.
+
+What the methods learn about the structure is weak: after 100 attempts their link beliefs barely tell the true
+preparations from the wrong ones, and they win by finding sequences that work. A graph of conditions with AND/OR
+rules and durations recovers the structure better, but only when the agent can tell which steps worked; in a world
+whose effects depend on the state this needs an effect model trained beforehand, and with ours the rules were still
+too noisy to plan with. Telling success from failure at each step, not choosing among methods, is where the next gain
+lies.
 
 \paragraph{Code and data.} The experiments (worlds, effects tables, learners, policies, runners, the LLM guesses and
 the raw results) are in the \texttt{experiments/action} folder of

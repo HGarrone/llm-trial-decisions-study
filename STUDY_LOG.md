@@ -264,8 +264,41 @@ paper (`paper/main.pdf`) and, step by step, in the original development branch (
       of the sequences that work. Method lessons: a diagnosis of the premise before each change; measures with
       enough power (the system is chaotic: one or two different trials change the path of most series, so 24
       series give ±5–12 points) or less chaotic measures such as the true links learned.
-- [ ] Next: graph view and decomposer (packets as macro-actions, the selector starts again), with the numeric
+- [x] **Graph with conditions as nodes (last test of the project, 2027-01-01)**; the idea of the author (links
+      "then / and / or", conditions, packets as subnetworks), taken from the literature: subtask graph inference
+      (Sohn et al. 2020, MSGI: preconditions of each action as an AND/OR rule found by inductive logic programming, in
+      practice a decision tree per action). Code by Qwen4 (`COMPITO_32`–`37`, kept as records; the code is not in the
+      repository because the test failed). *Rules*: for every step, features "action a was done and worked within the
+      last j steps" (j = 1..4), label "the action worked"; one tree per action gives an OR of AND alternatives with
+      durations. *Pair nodes* (the author: a node for every two actions in a row, so that a→b and b→a differ): features
+      "a then b, both worked, ended within j steps". *Labels*: the action worked if the observed change is nearer its
+      effect than the "wrong" effect (−0.25 times it).
+  - [x] Step 1, diagnosis of the structure learned (third world, trials of the selector sel4v2en on series 200–211;
+        agreement of the learned rule with the true one on the steps of actions that need something; reference "no
+        rule" 0.571). True labels (upper bound): tree 0.817, conditions of the nodes of today 0.726; prerequisites
+        found: precision 0.93, recall 0.35, no rule for actions that need nothing, durations found (sit_near before
+        offer_treat: 4, true). Pair nodes: same numbers (0.817; with estimated labels 0.610): in this world the order
+        of two preparations already counts through "the preparation worked". Estimated labels: from the LLM's guess
+        of the effects, right in 34% of the steps, tree 0.531; from the refutation's effect model, 64%, tree 0.610;
+        from an effect model trained by EM (expectation–maximization: fit the effect on the steps believed to work,
+        relabel, repeat) on other series (300–323, 2348 attempts; labels 63% → 77% there), 73% on the new series,
+        tree **0.677** against 0.571 for the nodes and for no rule, precision 0.40. Finding: the AND/OR graph with
+        durations is the right representation; the limit is seeing from one step whether an action worked (the
+        effect depends on the state, the drift and the repetitions), which needs a trained effect model (the
+        author: an initial training must exist, and makes sense if it then improves similar problems).
+  - [x] Step 2, the graph as the core: the nodes take their conditions and durations from the tree (labels from the
+        trained effect model; option `graph_model`), the planner and the guard read the durations. Option off = same
+        results (2 series). Third world 200–223, paired: nodes −8.8 ± 8.9 / last 30 −9.3 ± 11.5 (time per series 8.3
+        → 9.5 s), selector −6.7 ± 6.4 / −5.3 ± 9.6 (7.6 → 7.6 s). Cause (series 200–207): the learned conditions
+        change 19–58 times in 100 attempts (the tree is refitted at every attempt, each change replays the nodes),
+        and about half of the prerequisites are wrong (right/wrong 2/4, 10/9, 12/11, 4/11, 10/13, 4/3, 6/13, 1/7):
+        with labels right in 73% of the steps the rules are too noisy to plan with. Verdict: not promising; as
+        agreed, the project closes here.
+- [ ] (Closed 2027-01-01, not done) Next: graph view and decomposer (packets as macro-actions, the selector starts again), with the numeric
       world as one of its tests (the author: a numeric-predictor world only together with other pieces).
+
+- **Project closed (2027-01-01).** Article finished (graph of conditions in Section 8.3 and in the conclusion);
+      the only step left is the Zenodo v2.0 upload by the author, with the DOI to be recorded here and in the README.
 
 ## 2. Tests done (summary; numbers with U, k = 2)
 
